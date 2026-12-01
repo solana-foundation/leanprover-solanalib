@@ -334,7 +334,7 @@ def evalExit (rs : RegMap) (ss : StackState) (isV1 : Bool) :
       .br6 (frame.callerSavedRegisters.getD 0 0)
   let sp' := if isV1 then ss.stackPointer - 2 * stackFrameSize else ss.stackPointer
   (frame.targetPc, rs',
-   { callDepth := ss.callDepth - 1, stackPointer := sp', callFrames := ss.callFrames.dropLast })
+   { callDepth := ss.callDepth - 1, stackPointer := sp', callFrames := ss.callFrames })
 
 /-! ## Step -/
 
