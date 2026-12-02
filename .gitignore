@@ -16,3 +16,7 @@ __pycache__/
 
 # Fresh native resolutions are local, including workspace and shared-crate locks.
 /tools/library-conformance/rust/**/Cargo.lock
+/Math/Conformance/rust/Cargo.lock
+/Math/Conformance/rust-points/Cargo.lock
+/Math/Conformance/**/target/
+/Token2022Verification/Conformance/**/target/

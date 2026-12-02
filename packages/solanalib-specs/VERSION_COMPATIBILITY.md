@@ -8,7 +8,7 @@ Neither source review nor passing finite tests establish a Rust implementation p
 
 ## Select a model for a resolved build
 
-Every one of the 599 registered model entries has an applicability record.
+Every one of the 615 registered model entries has an applicability record.
 The lookup distinguishes exact reviewed releases from explicitly declared compatible ranges.
 Compatible ranges assume preservation of the modeled behavior, including relevant dependency
 operations and implementation-specific results; SemVer is evidence for that assumption, not a proof.
@@ -657,6 +657,18 @@ conditions and source arguments for each alternative, including resolved depende
 | `shared-token::mint` (supporting); no source-call registration | Through `pinocchio-token::state::account::Account::mint`; `pinocchio-token-2022::state::account::Account::mint` | Inherits mathematical applicability; no caller identity is copied |
 | `shared-token::owner` (supporting); no source-call registration | Through `pinocchio-token::state::account::Account::owner`; `pinocchio-token-2022::state::account::Account::owner` | Inherits mathematical applicability; no caller identity is copied |
 | `shared-token::state` (supporting); no source-call registration | Through `pinocchio-token::state::account::Account::state`; `pinocchio-token-2022::state::account::Account::state` | Inherits mathematical applicability; no caller identity is copied |
+
+### Solanalib.Specs.Curve25519Dalek.Capabilities.catalog
+
+| Model (role) | Applicable package releases and source mapping | Build profile |
+| --- | --- | --- |
+| `curve25519-dalek::scalar::Scalar::add` (partial) | none | No applicable reviewed profile |
+| `curve25519-dalek::scalar::Scalar::from_bytes_mod_order` (partial) | none | No applicable reviewed profile |
+| `curve25519-dalek::scalar::Scalar::from_bytes_mod_order_wide` (partial) | none | No applicable reviewed profile |
+| `curve25519-dalek::scalar::Scalar::from_canonical_bytes` (partial) | none | No applicable reviewed profile |
+| `curve25519-dalek::scalar::Scalar::mul` (partial) | none | No applicable reviewed profile |
+| `curve25519-dalek::scalar::Scalar::neg` (partial) | none | No applicable reviewed profile |
+| `curve25519-dalek::scalar::Scalar::sub` (partial) | none | No applicable reviewed profile |
 
 ### Solanalib.Specs.Pinocchio.Capabilities.catalog
 
@@ -1315,6 +1327,20 @@ conditions and source arguments for each alternative, including resolved depende
 | same model | solana-zero-copy compatible >=1.0.1, <2.0.0; reviewed references 1.0.1; registry https://github.com/rust-lang/crates.io-index; `solana_zero_copy::unaligned::<impl core::convert::From<solana_zero_copy::unaligned::U16> for u16>::from` (called item `core::convert::From::from`) | reviewed-1-0-1: No behavior-changing build restriction |
 | `solana-zero-copy::unaligned::U64::into_u64` (full) | solana-zero-copy compatible >=1.0.0, <2.0.0; reviewed references 1.0.0–1.3.0; registry https://github.com/rust-lang/crates.io-index; `solana_zero_copy::unaligned::<impl core::convert::From<solana_zero_copy::unaligned::U64> for u64>::from` (called item `core::convert::From::from`) | solana-zero-copy-reviewed: No behavior-changing build restriction |
 
+### Solanalib.Specs.SolanaZkSdk.Capabilities.catalog
+
+| Model (role) | Applicable package releases and source mapping | Build profile |
+| --- | --- | --- |
+| `solana-zk-sdk::sigma_proofs::batched_grouped_ciphertext_validity::handles_2::BatchedGroupedCiphertext2HandlesValidityProof::verify` (partial) | none | No applicable reviewed profile |
+| `solana-zk-sdk::sigma_proofs::batched_grouped_ciphertext_validity::handles_3::BatchedGroupedCiphertext3HandlesValidityProof::verify` (partial) | none | No applicable reviewed profile |
+| `solana-zk-sdk::sigma_proofs::ciphertext_ciphertext_equality::CiphertextCiphertextEqualityProof::verify` (partial) | none | No applicable reviewed profile |
+| `solana-zk-sdk::sigma_proofs::ciphertext_commitment_equality::CiphertextCommitmentEqualityProof::verify` (partial) | none | No applicable reviewed profile |
+| `solana-zk-sdk::sigma_proofs::grouped_ciphertext_validity::handles_2::GroupedCiphertext2HandlesValidityProof::verify` (partial) | none | No applicable reviewed profile |
+| `solana-zk-sdk::sigma_proofs::grouped_ciphertext_validity::handles_3::GroupedCiphertext3HandlesValidityProof::verify` (partial) | none | No applicable reviewed profile |
+| `solana-zk-sdk::sigma_proofs::percentage_with_cap::PercentageWithCapProof::verify` (partial) | none | No applicable reviewed profile |
+| `solana-zk-sdk::sigma_proofs::pubkey_validity::PubkeyValidityProof::verify` (partial) | none | No applicable reviewed profile |
+| `solana-zk-sdk::sigma_proofs::zero_ciphertext::ZeroCiphertextProof::verify` (partial) | none | No applicable reviewed profile |
+
 ### Solanalib.Specs.SplAssociatedTokenAccountClient.Capabilities.catalog
 
 | Model (role) | Applicable package releases and source mapping | Build profile |
@@ -1778,6 +1804,18 @@ The target, feature and dependency assumptions of each contract remain.
 | `bytemuck::bytes_of` | full | 1.25.2 | `Solanalib.Specs.Bytemuck.bytes_of_contract` |
 | `bytemuck::try_from_bytes` | full | 1.25.0 | `Solanalib.Specs.Bytemuck.try_from_bytes_contract` |
 | `bytemuck::zeroable::Zeroable::zeroed` | full | 1.25.0, 1.25.2 | `Solanalib.Specs.Bytemuck.zeroable.Zeroable.zeroed_contract` |
+
+### curve25519-dalek
+
+| Function | Role | Registered releases | Contract |
+| --- | --- | --- | --- |
+| `<&curve25519_dalek::scalar::Scalar as core::ops::Add<&curve25519_dalek::scalar::Scalar>>::add` | partial | 4.1.3 | `Solanalib.Specs.Curve25519Dalek.Scalar.add_contract` |
+| `<&curve25519_dalek::scalar::Scalar as core::ops::Mul<&curve25519_dalek::scalar::Scalar>>::mul` | partial | 4.1.3 | `Solanalib.Specs.Curve25519Dalek.Scalar.mul_contract` |
+| `<&curve25519_dalek::scalar::Scalar as core::ops::Neg>::neg` | partial | 4.1.3 | `Solanalib.Specs.Curve25519Dalek.Scalar.neg_contract` |
+| `<&curve25519_dalek::scalar::Scalar as core::ops::Sub<&curve25519_dalek::scalar::Scalar>>::sub` | partial | 4.1.3 | `Solanalib.Specs.Curve25519Dalek.Scalar.sub_contract` |
+| `curve25519_dalek::scalar::Scalar::from_bytes_mod_order` | partial | 4.1.3 | `Solanalib.Specs.Curve25519Dalek.Scalar.from_bytes_mod_order_contract` |
+| `curve25519_dalek::scalar::Scalar::from_bytes_mod_order_wide` | partial | 4.1.3 | `Solanalib.Specs.Curve25519Dalek.Scalar.from_bytes_mod_order_wide_contract` |
+| `curve25519_dalek::scalar::Scalar::from_canonical_bytes` | partial | 4.1.3 | `Solanalib.Specs.Curve25519Dalek.Scalar.from_canonical_bytes_contract` |
 
 ### pinocchio
 
@@ -2268,6 +2306,20 @@ The target, feature and dependency assumptions of each contract remain.
 | --- | --- | --- | --- |
 | `solana_zero_copy::unaligned::<impl core::convert::From<solana_zero_copy::unaligned::U16> for u16>::from` | full | 1.0.1, 1.1.1 | `Solanalib.Specs.SolanaZeroCopy.unaligned.U16.into_u16_contract` |
 | `solana_zero_copy::unaligned::<impl core::convert::From<solana_zero_copy::unaligned::U64> for u64>::from` | full | 1.0.1–1.2.0 ([review](#unaligned-u64-into-u64)) | `Solanalib.Specs.SolanaZeroCopy.unaligned.U64.into_u64_contract` |
+
+### solana-zk-sdk
+
+| Function | Role | Registered releases | Contract |
+| --- | --- | --- | --- |
+| `solana_zk_sdk::sigma_proofs::batched_grouped_ciphertext_validity::handles_2::BatchedGroupedCiphertext2HandlesValidityProof::verify` | partial | 8.0.1 | `Solanalib.Specs.SolanaZkSdk.BatchedGroupedValidity2.verify_contract` |
+| `solana_zk_sdk::sigma_proofs::batched_grouped_ciphertext_validity::handles_3::BatchedGroupedCiphertext3HandlesValidityProof::verify` | partial | 8.0.1 | `Solanalib.Specs.SolanaZkSdk.BatchedGroupedValidity3.verify_contract` |
+| `solana_zk_sdk::sigma_proofs::ciphertext_ciphertext_equality::CiphertextCiphertextEqualityProof::verify` | partial | 8.0.1 | `Solanalib.Specs.SolanaZkSdk.CiphertextCiphertextEqualityProof.verify_contract` |
+| `solana_zk_sdk::sigma_proofs::ciphertext_commitment_equality::CiphertextCommitmentEqualityProof::verify` | partial | 8.0.1 | `Solanalib.Specs.SolanaZkSdk.CiphertextCommitmentEqualityProof.verify_contract` |
+| `solana_zk_sdk::sigma_proofs::grouped_ciphertext_validity::handles_2::GroupedCiphertext2HandlesValidityProof::verify` | partial | 8.0.1 | `Solanalib.Specs.SolanaZkSdk.GroupedValidity2.verify_contract` |
+| `solana_zk_sdk::sigma_proofs::grouped_ciphertext_validity::handles_3::GroupedCiphertext3HandlesValidityProof::verify` | partial | 8.0.1 | `Solanalib.Specs.SolanaZkSdk.GroupedValidity3.verify_contract` |
+| `solana_zk_sdk::sigma_proofs::percentage_with_cap::PercentageWithCapProof::verify` | partial | 8.0.1 | `Solanalib.Specs.SolanaZkSdk.PercentageWithCapProof.verify_contract` |
+| `solana_zk_sdk::sigma_proofs::pubkey_validity::PubkeyValidityProof::verify` | partial | 8.0.1 | `Solanalib.Specs.SolanaZkSdk.PubkeyValidityProof.verify_contract` |
+| `solana_zk_sdk::sigma_proofs::zero_ciphertext::ZeroCiphertextProof::verify` | partial | 8.0.1 | `Solanalib.Specs.SolanaZkSdk.ZeroCiphertextProof.verify_contract` |
 
 ### spl-associated-token-account-client
 

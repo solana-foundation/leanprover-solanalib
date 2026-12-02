@@ -29,7 +29,8 @@ def unpublished(name):
 
 def public_sources():
     modules = {}
-    for package in [ROOT, *sorted((ROOT / 'packages').glob('*'))]:
+    for package in [ROOT, ROOT / 'Math', ROOT / 'Token2022Verification',
+                    *sorted((ROOT / 'packages').glob('*'))]:
         paths = sorted((package / 'Solanalib').rglob('*.lean'))
         if (package / 'Solanalib.lean').is_file():
             paths.append(package / 'Solanalib.lean')

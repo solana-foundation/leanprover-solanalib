@@ -1,0 +1,365 @@
+{
+  "abstractions": {
+    "library::solana_zk_sdk": {
+      "order": 175,
+      "modules": {
+        "Solanalib.Specs.SolanaZkSdk": "468dac7fef013c9c1e99b27a1a050480e81b5489920111fc22aefaa66431ef58",
+        "Solanalib.Specs.SolanaZkSdk.BatchedGroupedValidity2": "05177d5d2a51057e7c0f3f8ae85741a1bb0dc00b487cdca4a85bc50ca003ce67",
+        "Solanalib.Specs.SolanaZkSdk.BatchedGroupedValidity3": "eca324759cbf92db4ca4b3c2cd58bf5a6a6736ce3b753e553caa18aaa4572c85",
+        "Solanalib.Specs.SolanaZkSdk.Capabilities": "6ab37667b7d018223d69d9ccad812e6704e0e44833715263e9ab9295ff896d6d",
+        "Solanalib.Specs.SolanaZkSdk.CiphertextCiphertextEquality": "b70b22d155e3e8a947af4a1f643851978996300d9c2ce3d2636343d6e3eccbfc",
+        "Solanalib.Specs.SolanaZkSdk.CiphertextCommitmentEquality": "7fd37fce9fe647e90d5d6da70cdf331e9c1cf330fb51b3e07b66d4c200149d8f",
+        "Solanalib.Specs.SolanaZkSdk.Contracts": "600f8d73fc7ca08aee5e5aec20e275785bb8cebc18eda8e934866dc20876953f",
+        "Solanalib.Specs.SolanaZkSdk.GroupedValidity2": "43ce339fd4b1910048a4779ba27d43ebd10c6f0343ac0088fd9a3eb59c4f9d99",
+        "Solanalib.Specs.SolanaZkSdk.GroupedValidity3": "4e68a827446c0faede131c621b1902cad0f5db98bf1f41fe59533a118231e144",
+        "Solanalib.Specs.SolanaZkSdk.PercentageWithCap": "0aeff069d4f31ae51e3949fdda3782cba038922efd340e5a573cf674a285c48e",
+        "Solanalib.Specs.SolanaZkSdk.PubkeyValidity": "ebcff12ba54550392bf91f1b1bfbea8c2530667122205a28a2465f3d28d2d6c5",
+        "Solanalib.Specs.SolanaZkSdk.PubkeyValidityDirect": "9cc6aec113c1ddeb7e6d2777128bb0b7042f5e7d6b9546d1b4b301eed4ad7a73",
+        "Solanalib.Specs.SolanaZkSdk.SigmaCommon": "35f55c087d979a7507bc61fa6097f1ad3e7268b3b831e7c80c27fe849282c54f",
+        "Solanalib.Specs.SolanaZkSdk.SigmaContracts": "f784ba9fc159c9a78f0680759538256dc8dabff528fab7afeb4ae51744a983fe",
+        "Solanalib.Specs.SolanaZkSdk.ZeroCiphertextDirect": "cc5a96db5ffd85440afebc6632fa82210132297db4fae85a3e0132c0ca32b1b1"
+      },
+      "source_ids": [
+        "functional-zk::solana-zk-sdk-8.0.1::src/sigma_proofs/pubkey_validity.rs",
+        "functional-zk::solana-zk-sdk-8.0.1::src/transcript.rs",
+        "functional-zk::solana-zk-sdk-8.0.1::src/sigma_proofs/errors.rs",
+        "functional-zk::solana-zk-sdk-8.0.1::src/sigma_proofs/zero_ciphertext.rs",
+        "functional-zk::solana-zk-sdk-8.0.1::src/sigma_proofs/ciphertext_commitment_equality.rs",
+        "functional-zk::solana-zk-sdk-8.0.1::src/sigma_proofs/ciphertext_ciphertext_equality.rs",
+        "functional-zk::solana-zk-sdk-8.0.1::src/sigma_proofs/grouped_ciphertext_validity/handles_2.rs",
+        "functional-zk::solana-zk-sdk-8.0.1::src/sigma_proofs/grouped_ciphertext_validity/handles_3.rs",
+        "functional-zk::solana-zk-sdk-8.0.1::src/sigma_proofs/batched_grouped_ciphertext_validity/handles_2.rs",
+        "functional-zk::solana-zk-sdk-8.0.1::src/sigma_proofs/batched_grouped_ciphertext_validity/handles_3.rs",
+        "functional-zk::solana-zk-sdk-8.0.1::src/sigma_proofs/percentage_with_cap.rs",
+        "functional-zk::solana-zk-sdk-8.0.1::src/encryption/elgamal.rs",
+        "functional-zk::solana-zk-sdk-8.0.1::src/encryption/grouped_elgamal.rs",
+        "functional-zk::solana-zk-sdk-8.0.1::src/encryption/pedersen.rs"
+      ],
+      "argument": "@review:source-notes/functional-zk-verifiers.md#review-546d851adb116463",
+      "limitations": ["@text:8a7d2210e3fbdf94"]
+    }
+  },
+  "packages": {
+    "solana-zk-sdk-8.0.1": {
+      "order": 144,
+      "repository": "https://github.com/solana-program/zk-elgamal-proof",
+      "revision": "509d67bb656a61f1be121a66afebb4338401ffb0",
+      "path_prefix": "zk-sdk/"
+    }
+  },
+  "interfaces": {
+    "functional-zk::solana-zk-sdk-8.0.1::src/sigma_proofs/pubkey_validity.rs": {
+      "order": 596,
+      "crate": "solana-zk-sdk-8.0.1",
+      "path": "src/sigma_proofs/pubkey_validity.rs",
+      "sha256": "c5a4f934741a977d32ca0d75c2d532f6287caa21d054cc64f821f7323bbe46a6"
+    },
+    "functional-zk::solana-zk-sdk-8.0.1::src/transcript.rs": {
+      "order": 597,
+      "crate": "solana-zk-sdk-8.0.1",
+      "path": "src/transcript.rs",
+      "sha256": "ab8581cf738f41a0b6c9d38c7e69ebb5738865c49ca0c97ac062a04ac1a02e2a"
+    },
+    "functional-zk::solana-zk-sdk-8.0.1::src/sigma_proofs/errors.rs": {
+      "order": 598,
+      "crate": "solana-zk-sdk-8.0.1",
+      "path": "src/sigma_proofs/errors.rs",
+      "sha256": "5ec3ae4f1f558f79261cf58d26f00a6973f77639f4b2f3a1912b3b9363462eed"
+    },
+    "functional-zk::solana-zk-sdk-8.0.1::src/sigma_proofs/zero_ciphertext.rs": {
+      "order": 608,
+      "crate": "solana-zk-sdk-8.0.1",
+      "path": "src/sigma_proofs/zero_ciphertext.rs",
+      "sha256": "d3923a4164754ea64dd8d71b965680075cc0d7ae686607766346010be1909e4b"
+    },
+    "functional-zk::solana-zk-sdk-8.0.1::src/sigma_proofs/ciphertext_commitment_equality.rs": {
+      "order": 609,
+      "crate": "solana-zk-sdk-8.0.1",
+      "path": "src/sigma_proofs/ciphertext_commitment_equality.rs",
+      "sha256": "18054fc034a3679a2c2b49fb8e918391215f71a1a2859a2e08422282e351a614"
+    },
+    "functional-zk::solana-zk-sdk-8.0.1::src/sigma_proofs/ciphertext_ciphertext_equality.rs": {
+      "order": 610,
+      "crate": "solana-zk-sdk-8.0.1",
+      "path": "src/sigma_proofs/ciphertext_ciphertext_equality.rs",
+      "sha256": "527f5e0acb388416bf60e942b2d2bff5db3bc8f4aba02dafce35bab3ecff72e0"
+    },
+    "functional-zk::solana-zk-sdk-8.0.1::src/sigma_proofs/grouped_ciphertext_validity/handles_2.rs": {
+      "order": 611,
+      "crate": "solana-zk-sdk-8.0.1",
+      "path": "src/sigma_proofs/grouped_ciphertext_validity/handles_2.rs",
+      "sha256": "63ec1acbd24e20d2b38ab604d8b380b597ab4b96564225a3d263cda502508ec8"
+    },
+    "functional-zk::solana-zk-sdk-8.0.1::src/sigma_proofs/grouped_ciphertext_validity/handles_3.rs": {
+      "order": 612,
+      "crate": "solana-zk-sdk-8.0.1",
+      "path": "src/sigma_proofs/grouped_ciphertext_validity/handles_3.rs",
+      "sha256": "41ad29b0aabe0cffaf967c9c08210f472213968ec39720e424bd74ba2cbcb56e"
+    },
+    "functional-zk::solana-zk-sdk-8.0.1::src/sigma_proofs/batched_grouped_ciphertext_validity/handles_2.rs": {
+      "order": 613,
+      "crate": "solana-zk-sdk-8.0.1",
+      "path": "src/sigma_proofs/batched_grouped_ciphertext_validity/handles_2.rs",
+      "sha256": "b27b481bc51b121fe0d891ae65459a7c8fb087898a1f326902f7b04169ce98a9"
+    },
+    "functional-zk::solana-zk-sdk-8.0.1::src/sigma_proofs/batched_grouped_ciphertext_validity/handles_3.rs": {
+      "order": 614,
+      "crate": "solana-zk-sdk-8.0.1",
+      "path": "src/sigma_proofs/batched_grouped_ciphertext_validity/handles_3.rs",
+      "sha256": "911e6c22b5dd54e43a5b0c177e915512ebb53f5b8bb2d828445dd7f016dd82f9"
+    },
+    "functional-zk::solana-zk-sdk-8.0.1::src/sigma_proofs/percentage_with_cap.rs": {
+      "order": 615,
+      "crate": "solana-zk-sdk-8.0.1",
+      "path": "src/sigma_proofs/percentage_with_cap.rs",
+      "sha256": "dba162e280ab48e2d42a29813b6f039f5d992b9cb43ae69628b806203e582082"
+    },
+    "functional-zk::solana-zk-sdk-8.0.1::src/encryption/elgamal.rs": {
+      "order": 616,
+      "crate": "solana-zk-sdk-8.0.1",
+      "path": "src/encryption/elgamal.rs",
+      "sha256": "e8b800c12ed0b0d26ab01869a34abe01d997dbdb99ffc6932cf7d1a2e8cf4d0f"
+    },
+    "functional-zk::solana-zk-sdk-8.0.1::src/encryption/grouped_elgamal.rs": {
+      "order": 617,
+      "crate": "solana-zk-sdk-8.0.1",
+      "path": "src/encryption/grouped_elgamal.rs",
+      "sha256": "04387ad83b9ea20e0370480cf8186e7825c9a50ea6a1e9157712e466c51ee04e"
+    },
+    "functional-zk::solana-zk-sdk-8.0.1::src/encryption/pedersen.rs": {
+      "order": 618,
+      "crate": "solana-zk-sdk-8.0.1",
+      "path": "src/encryption/pedersen.rs",
+      "sha256": "2a579669200f55ef758c6efa0d670173b304ef17d543dcb4419a1fcef00566fc"
+    }
+  },
+  "models": {
+    "solana-zk-sdk::sigma_proofs::pubkey_validity::PubkeyValidityProof::verify": {
+      "order": 606,
+      "contract": "Solanalib.Specs.SolanaZkSdk.PubkeyValidityProof.verify_contract",
+      "witness_kind": "FamilyReference",
+      "kind": "partial",
+      "assumptions": ["@text:4a88c0c0d404bd57"],
+      "model_gaps": ["@text:8a7d2210e3fbdf94"],
+      "remaining_requirements": ["@text:050f1ac77985a787"]
+    },
+    "solana-zk-sdk::sigma_proofs::zero_ciphertext::ZeroCiphertextProof::verify": {
+      "order": 607,
+      "contract": "Solanalib.Specs.SolanaZkSdk.ZeroCiphertextProof.verify_contract",
+      "witness_kind": "FamilyReference",
+      "kind": "partial",
+      "assumptions": ["@text:0fe913c881734151"],
+      "model_gaps": ["@text:8a7d2210e3fbdf94"],
+      "remaining_requirements": ["@text:050f1ac77985a787"]
+    },
+    "solana-zk-sdk::sigma_proofs::ciphertext_commitment_equality::CiphertextCommitmentEqualityProof::verify": {
+      "order": 608,
+      "contract": "Solanalib.Specs.SolanaZkSdk.CiphertextCommitmentEqualityProof.verify_contract",
+      "witness_kind": "FamilyReference",
+      "kind": "partial",
+      "assumptions": ["@text:0fe913c881734151"],
+      "model_gaps": ["@text:8a7d2210e3fbdf94"],
+      "remaining_requirements": ["@text:050f1ac77985a787"]
+    },
+    "solana-zk-sdk::sigma_proofs::ciphertext_ciphertext_equality::CiphertextCiphertextEqualityProof::verify": {
+      "order": 609,
+      "contract": "Solanalib.Specs.SolanaZkSdk.CiphertextCiphertextEqualityProof.verify_contract",
+      "witness_kind": "FamilyReference",
+      "kind": "partial",
+      "assumptions": ["@text:0fe913c881734151"],
+      "model_gaps": ["@text:8a7d2210e3fbdf94"],
+      "remaining_requirements": ["@text:050f1ac77985a787"]
+    },
+    "solana-zk-sdk::sigma_proofs::grouped_ciphertext_validity::handles_2::GroupedCiphertext2HandlesValidityProof::verify": {
+      "order": 610,
+      "contract": "Solanalib.Specs.SolanaZkSdk.GroupedValidity2.verify_contract",
+      "witness_kind": "FamilyReference",
+      "kind": "partial",
+      "assumptions": ["@text:0fe913c881734151"],
+      "model_gaps": ["@text:8a7d2210e3fbdf94"],
+      "remaining_requirements": ["@text:050f1ac77985a787"]
+    },
+    "solana-zk-sdk::sigma_proofs::grouped_ciphertext_validity::handles_3::GroupedCiphertext3HandlesValidityProof::verify": {
+      "order": 611,
+      "contract": "Solanalib.Specs.SolanaZkSdk.GroupedValidity3.verify_contract",
+      "witness_kind": "FamilyReference",
+      "kind": "partial",
+      "assumptions": ["@text:0fe913c881734151"],
+      "model_gaps": ["@text:8a7d2210e3fbdf94"],
+      "remaining_requirements": ["@text:050f1ac77985a787"]
+    },
+    "solana-zk-sdk::sigma_proofs::batched_grouped_ciphertext_validity::handles_2::BatchedGroupedCiphertext2HandlesValidityProof::verify": {
+      "order": 612,
+      "contract": "Solanalib.Specs.SolanaZkSdk.BatchedGroupedValidity2.verify_contract",
+      "witness_kind": "FamilyReference",
+      "kind": "partial",
+      "assumptions": ["@text:0fe913c881734151"],
+      "model_gaps": ["@text:8a7d2210e3fbdf94"],
+      "remaining_requirements": ["@text:050f1ac77985a787"]
+    },
+    "solana-zk-sdk::sigma_proofs::batched_grouped_ciphertext_validity::handles_3::BatchedGroupedCiphertext3HandlesValidityProof::verify": {
+      "order": 613,
+      "contract": "Solanalib.Specs.SolanaZkSdk.BatchedGroupedValidity3.verify_contract",
+      "witness_kind": "FamilyReference",
+      "kind": "partial",
+      "assumptions": ["@text:0fe913c881734151"],
+      "model_gaps": ["@text:8a7d2210e3fbdf94"],
+      "remaining_requirements": ["@text:050f1ac77985a787"]
+    },
+    "solana-zk-sdk::sigma_proofs::percentage_with_cap::PercentageWithCapProof::verify": {
+      "order": 614,
+      "contract": "Solanalib.Specs.SolanaZkSdk.PercentageWithCapProof.verify_contract",
+      "witness_kind": "FamilyReference",
+      "kind": "partial",
+      "assumptions": ["@text:0fe913c881734151"],
+      "model_gaps": ["@text:8a7d2210e3fbdf94"],
+      "remaining_requirements": ["@text:050f1ac77985a787"]
+    }
+  },
+  "api": {
+    "solana-zk-sdk@8.0.1::PubkeyValidityProof::verify": {
+      "order": 798,
+      "source_id": "functional-zk::solana-zk-sdk-8.0.1::src/sigma_proofs/pubkey_validity.rs",
+      "line": 88,
+      "anchor_text": "pub fn verify(",
+      "scope": "@review:source-notes/functional-zk-verifiers.md#review-546d851adb116463",
+      "binding_obligations": ["@text:4a88c0c0d404bd57"],
+      "rust_names": ["solana_zk_sdk::sigma_proofs::pubkey_validity::PubkeyValidityProof::verify"],
+      "models": ["solana-zk-sdk::sigma_proofs::pubkey_validity::PubkeyValidityProof::verify"],
+      "clients": [
+        "SolanalibTest.Specs.SolanaZkSdk.PubkeyValidity.identity_key_precedes_identity_commitment",
+        "SolanalibTest.Specs.SolanaZkSdk.PubkeyValidity.identity_commitment_precedes_decoding",
+        "SolanalibTest.Specs.SolanaZkSdk.PubkeyValidity.decompression_failure_keeps_challenge_state",
+        "SolanalibTest.Specs.SolanaZkSdk.PubkeyValidity.decompression_precedes_algebraic_failure",
+        "SolanalibTest.Specs.SolanaZkSdk.PubkeyValidity.algebraic_failure_keeps_challenge_state",
+        "SolanalibTest.Specs.SolanaZkSdk.PubkeyValidity.success_keeps_challenge_state",
+        "SolanalibTest.Specs.SolanaZkSdk.PubkeyValidity.source_msm_arguments",
+        "SolanalibTest.Specs.SolanaZkSdk.PubkeyValidity.rollback_is_not_the_error_result",
+        "SolanalibTest.Specs.SolanaZkSdk.PubkeyValidity.successful_scenario_exists"
+      ]
+    },
+    "solana-zk-sdk@8.0.1::ZeroCiphertextProof::verify": {
+      "order": 799,
+      "source_id": "functional-zk::solana-zk-sdk-8.0.1::src/sigma_proofs/zero_ciphertext.rs",
+      "line": 94,
+      "anchor_text": "pub fn verify(",
+      "scope": "@review:source-notes/functional-zk-verifiers.md#review-546d851adb116463",
+      "binding_obligations": ["@text:0fe913c881734151"],
+      "rust_names": ["solana_zk_sdk::sigma_proofs::zero_ciphertext::ZeroCiphertextProof::verify"],
+      "models": ["solana-zk-sdk::sigma_proofs::zero_ciphertext::ZeroCiphertextProof::verify"],
+      "clients": []
+    },
+    "solana-zk-sdk@8.0.1::CiphertextCommitmentEqualityProof::verify": {
+      "order": 800,
+      "source_id": "functional-zk::solana-zk-sdk-8.0.1::src/sigma_proofs/ciphertext_commitment_equality.rs",
+      "line": 135,
+      "anchor_text": "pub fn verify(",
+      "scope": "@review:source-notes/functional-zk-verifiers.md#review-546d851adb116463",
+      "binding_obligations": ["@text:0fe913c881734151"],
+      "rust_names": [
+        "solana_zk_sdk::sigma_proofs::ciphertext_commitment_equality::CiphertextCommitmentEqualityProof::verify"
+      ],
+      "models": [
+        "solana-zk-sdk::sigma_proofs::ciphertext_commitment_equality::CiphertextCommitmentEqualityProof::verify"
+      ],
+      "clients": []
+    },
+    "solana-zk-sdk@8.0.1::CiphertextCiphertextEqualityProof::verify": {
+      "order": 801,
+      "source_id": "functional-zk::solana-zk-sdk-8.0.1::src/sigma_proofs/ciphertext_ciphertext_equality.rs",
+      "line": 143,
+      "anchor_text": "pub fn verify(",
+      "scope": "@review:source-notes/functional-zk-verifiers.md#review-546d851adb116463",
+      "binding_obligations": ["@text:0fe913c881734151"],
+      "rust_names": [
+        "solana_zk_sdk::sigma_proofs::ciphertext_ciphertext_equality::CiphertextCiphertextEqualityProof::verify"
+      ],
+      "models": [
+        "solana-zk-sdk::sigma_proofs::ciphertext_ciphertext_equality::CiphertextCiphertextEqualityProof::verify"
+      ],
+      "clients": []
+    },
+    "solana-zk-sdk@8.0.1::GroupedCiphertext2HandlesValidityProof::verify": {
+      "order": 802,
+      "source_id": "functional-zk::solana-zk-sdk-8.0.1::src/sigma_proofs/grouped_ciphertext_validity/handles_2.rs",
+      "line": 141,
+      "anchor_text": "pub fn verify(",
+      "scope": "@review:source-notes/functional-zk-verifiers.md#review-546d851adb116463",
+      "binding_obligations": ["@text:0fe913c881734151"],
+      "rust_names": [
+        "solana_zk_sdk::sigma_proofs::grouped_ciphertext_validity::handles_2::GroupedCiphertext2HandlesValidityProof::verify"
+      ],
+      "models": [
+        "solana-zk-sdk::sigma_proofs::grouped_ciphertext_validity::handles_2::GroupedCiphertext2HandlesValidityProof::verify"
+      ],
+      "clients": []
+    },
+    "solana-zk-sdk@8.0.1::GroupedCiphertext3HandlesValidityProof::verify": {
+      "order": 803,
+      "source_id": "functional-zk::solana-zk-sdk-8.0.1::src/sigma_proofs/grouped_ciphertext_validity/handles_3.rs",
+      "line": 159,
+      "anchor_text": "pub fn verify(",
+      "scope": "@review:source-notes/functional-zk-verifiers.md#review-546d851adb116463",
+      "binding_obligations": ["@text:0fe913c881734151"],
+      "rust_names": [
+        "solana_zk_sdk::sigma_proofs::grouped_ciphertext_validity::handles_3::GroupedCiphertext3HandlesValidityProof::verify"
+      ],
+      "models": [
+        "solana-zk-sdk::sigma_proofs::grouped_ciphertext_validity::handles_3::GroupedCiphertext3HandlesValidityProof::verify"
+      ],
+      "clients": []
+    },
+    "solana-zk-sdk@8.0.1::BatchedGroupedCiphertext2HandlesValidityProof::verify": {
+      "order": 804,
+      "source_id": "functional-zk::solana-zk-sdk-8.0.1::src/sigma_proofs/batched_grouped_ciphertext_validity/handles_2.rs",
+      "line": 103,
+      "anchor_text": "pub fn verify(",
+      "scope": "@review:source-notes/functional-zk-verifiers.md#review-546d851adb116463",
+      "binding_obligations": ["@text:0fe913c881734151"],
+      "rust_names": [
+        "solana_zk_sdk::sigma_proofs::batched_grouped_ciphertext_validity::handles_2::BatchedGroupedCiphertext2HandlesValidityProof::verify"
+      ],
+      "models": [
+        "solana-zk-sdk::sigma_proofs::batched_grouped_ciphertext_validity::handles_2::BatchedGroupedCiphertext2HandlesValidityProof::verify"
+      ],
+      "clients": []
+    },
+    "solana-zk-sdk@8.0.1::BatchedGroupedCiphertext3HandlesValidityProof::verify": {
+      "order": 805,
+      "source_id": "functional-zk::solana-zk-sdk-8.0.1::src/sigma_proofs/batched_grouped_ciphertext_validity/handles_3.rs",
+      "line": 107,
+      "anchor_text": "pub fn verify(",
+      "scope": "@review:source-notes/functional-zk-verifiers.md#review-546d851adb116463",
+      "binding_obligations": ["@text:0fe913c881734151"],
+      "rust_names": [
+        "solana_zk_sdk::sigma_proofs::batched_grouped_ciphertext_validity::handles_3::BatchedGroupedCiphertext3HandlesValidityProof::verify"
+      ],
+      "models": [
+        "solana-zk-sdk::sigma_proofs::batched_grouped_ciphertext_validity::handles_3::BatchedGroupedCiphertext3HandlesValidityProof::verify"
+      ],
+      "clients": []
+    },
+    "solana-zk-sdk@8.0.1::PercentageWithCapProof::verify": {
+      "order": 806,
+      "source_id": "functional-zk::solana-zk-sdk-8.0.1::src/sigma_proofs/percentage_with_cap.rs",
+      "line": 408,
+      "anchor_text": "pub fn verify(",
+      "scope": "@review:source-notes/functional-zk-verifiers.md#review-546d851adb116463",
+      "binding_obligations": ["@text:0fe913c881734151"],
+      "rust_names": ["solana_zk_sdk::sigma_proofs::percentage_with_cap::PercentageWithCapProof::verify"],
+      "models": ["solana-zk-sdk::sigma_proofs::percentage_with_cap::PercentageWithCapProof::verify"],
+      "clients": []
+    }
+  },
+  "applicability": {
+    "solana-zk-sdk::sigma_proofs::pubkey_validity::PubkeyValidityProof::verify": {"order": 606, "profiles": []},
+    "solana-zk-sdk::sigma_proofs::zero_ciphertext::ZeroCiphertextProof::verify": {"order": 607, "profiles": []},
+    "solana-zk-sdk::sigma_proofs::ciphertext_commitment_equality::CiphertextCommitmentEqualityProof::verify": {"order": 608, "profiles": []},
+    "solana-zk-sdk::sigma_proofs::ciphertext_ciphertext_equality::CiphertextCiphertextEqualityProof::verify": {"order": 609, "profiles": []},
+    "solana-zk-sdk::sigma_proofs::grouped_ciphertext_validity::handles_2::GroupedCiphertext2HandlesValidityProof::verify": {"order": 610, "profiles": []},
+    "solana-zk-sdk::sigma_proofs::grouped_ciphertext_validity::handles_3::GroupedCiphertext3HandlesValidityProof::verify": {"order": 611, "profiles": []},
+    "solana-zk-sdk::sigma_proofs::batched_grouped_ciphertext_validity::handles_2::BatchedGroupedCiphertext2HandlesValidityProof::verify": {"order": 612, "profiles": []},
+    "solana-zk-sdk::sigma_proofs::batched_grouped_ciphertext_validity::handles_3::BatchedGroupedCiphertext3HandlesValidityProof::verify": {"order": 613, "profiles": []},
+    "solana-zk-sdk::sigma_proofs::percentage_with_cap::PercentageWithCapProof::verify": {"order": 614, "profiles": []}
+  }
+}

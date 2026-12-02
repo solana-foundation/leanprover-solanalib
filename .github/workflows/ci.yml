@@ -44,6 +44,7 @@ jobs:
           python3 -B -m unittest discover -s tools/model-audit -p 'test_review_seals.py'
           python3 -B -m unittest discover -s tools/model-audit -p 'test_sdk_seals.py'
           python3 -B -m unittest discover -s tools/model-audit -p 'test_registry_data.py'
+          python3 -B -m unittest discover -s tools/model-audit -p 'test_math_notices.py'
 
   build:
     runs-on: ubuntu-latest
@@ -59,13 +60,13 @@ jobs:
             ~/.elan
             .lake/packages
             .lake/build
-          key: root-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lakefile.lean', 'lake-manifest.json') }}-${{ hashFiles('*.lean', 'examples/**/*.lean', 'packages/**/*.lean') }}
+          key: root-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lakefile.lean', 'lake-manifest.json') }}-${{ hashFiles('*.lean', 'examples/**/*.lean', 'packages/**/*.lean', 'Math/**/*.lean', 'Token2022Verification/**/*.lean') }}
           restore-keys: |
             root-${{ runner.os }}-${{ runner.arch }}-
       - uses: ./.github/actions/setup-lean
       - name: Resolve the pinned dependencies and public Mathlib cache
         run: |
-          lake update
+          lake env lean --version
           lake exe cache get Mathlib.Tactic.Linter.Style Mathlib.Tactic.Linter.Header
       - name: Build the sBPF exploration, the worked example and the oracle
         run: |
@@ -143,7 +144,7 @@ jobs:
             ~/.elan
             .lake/packages
             .lake/build
-          key: sdk-${{ matrix.group }}-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lakefile.lean', 'lake-manifest.json', 'scripts/ci-sdk-groups.json') }}-${{ hashFiles('packages/**/*.lean') }}
+          key: sdk-${{ matrix.group }}-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lakefile.lean', 'lake-manifest.json', 'scripts/ci-sdk-groups.json') }}-${{ hashFiles('packages/**/*.lean', 'Math/**/*.lean', 'Token2022Verification/**/*.lean') }}
           restore-keys: |
             sdk-${{ matrix.group }}-${{ runner.os }}-${{ runner.arch }}-
       - uses: ./.github/actions/setup-lean
@@ -165,7 +166,7 @@ jobs:
             ~/.elan
             .lake/packages
             .lake/build
-          key: sdk-audit-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lakefile.lean', 'lake-manifest.json') }}-${{ hashFiles('packages/**/*.lean') }}
+          key: sdk-audit-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lakefile.lean', 'lake-manifest.json') }}-${{ hashFiles('packages/**/*.lean', 'Math/**/*.lean', 'Token2022Verification/**/*.lean') }}
           restore-keys: |
             sdk-audit-${{ runner.os }}-${{ runner.arch }}-
       - uses: ./.github/actions/setup-lean
@@ -197,7 +198,7 @@ jobs:
             ~/.elan
             .lake/packages
             .lake/build
-          key: library-replay-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lakefile.lean', 'lake-manifest.json') }}-${{ hashFiles('*.lean', 'examples/**/*.lean', 'packages/**/*.lean', 'tools/*-conformance/**/*.lean') }}
+          key: library-replay-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lakefile.lean', 'lake-manifest.json') }}-${{ hashFiles('*.lean', 'examples/**/*.lean', 'packages/**/*.lean', 'Math/**/*.lean', 'Token2022Verification/**/*.lean', 'tools/*-conformance/**/*.lean') }}
           restore-keys: |
             library-replay-${{ runner.os }}-${{ runner.arch }}-
       - uses: ./.github/actions/setup-lean
@@ -207,6 +208,7 @@ jobs:
           lake --wfail build Solanalib.SBPF SolanalibTest.SBPF SolanalibTest.Examples sbpf-oracle Solanalib.Runtime SolanalibTest.Runtime SolanalibTest.Conformance.Runtime Solanalib.Contracts
           python3 scripts/ci-sdk-groups.py --build all
           lake --wfail build SolanalibTest.Conformance.Library solanalib-library-conformance solanalib-selection-control
+          python3 tools/model-audit/check_math.py --cache
           python3 scripts/check-lean-loading.py
       - name: Replay every registered checker with authenticated, explicitly recorded omissions
         run: |

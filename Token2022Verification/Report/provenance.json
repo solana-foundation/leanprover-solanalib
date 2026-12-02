@@ -1,0 +1,827 @@
+{
+  "schema_version": 1,
+  "scope": "Nine sigma verifiers and their direct Lean implementations, A–D results and selected Dalek operations.",
+  "validation_receipt": {
+    "file": "Token2022Verification/Evidence/zk-verifier-validation.json",
+    "sha256": "8ded60f176a550cb12a01a2afe94ec443a39df122f5dc1077c52857e3a67918f"
+  },
+  "families": [
+    {
+      "id": "public-key-validity",
+      "title": "Public-key validity",
+      "documented_equation_runs": 1,
+      "obligations": {
+        "A": [
+          "Solanalib.Math.SolanaZkSdk.PubkeyValidity.verify_direct_pointA"
+        ],
+        "B": [
+          "Solanalib.Math.SolanaZkSdk.PubkeyValidity.verify_direct_pointB"
+        ],
+        "C": [
+          "Solanalib.Math.SolanaZkSdk.PubkeyValidity.verify_direct_pointC_key",
+          "Solanalib.Math.SolanaZkSdk.PubkeyValidity.verify_direct_pointC_announcement"
+        ],
+        "D": [
+          "Solanalib.Math.SolanaZkSdk.PubkeyValidity.honest_accepts_iff",
+          "Solanalib.Math.SolanaZkSdk.PubkeyValidity.honest_keypair_accepts_iff"
+        ]
+      }
+    },
+    {
+      "id": "zero-ciphertext",
+      "title": "Zero ciphertext",
+      "documented_equation_runs": 2,
+      "obligations": {
+        "A": [
+          "Solanalib.Math.SolanaZkSdk.ZeroCiphertext.verify_direct_pointA"
+        ],
+        "B": [
+          "Solanalib.Math.SolanaZkSdk.ZeroCiphertext.verify_direct_pointB"
+        ],
+        "C": [
+          "Solanalib.Specs.SolanaZkSdk.ZeroCiphertextProof.verify_reject_of_public_identity",
+          "Solanalib.Specs.SolanaZkSdk.ZeroCiphertextProof.verify_not_ok_of_announcement_identity"
+        ],
+        "D": [
+          "Solanalib.Math.SolanaZkSdk.ZeroCiphertext.verify_direct_honest_iff",
+          "Solanalib.Math.SolanaZkSdk.ZeroCiphertext.verify_direct_honest_opening_iff"
+        ]
+      }
+    },
+    {
+      "id": "ciphertext-commitment-equality",
+      "title": "Ciphertext–commitment equality",
+      "documented_equation_runs": 3,
+      "obligations": {
+        "A": [
+          "Solanalib.Math.SolanaZkSdk.CiphertextCommitmentEquality.verify_direct_pointA_three"
+        ],
+        "B": [
+          "Solanalib.Math.SolanaZkSdk.CiphertextCommitmentEquality.verify_direct_pointB"
+        ],
+        "C": [
+          "Solanalib.Specs.SolanaZkSdk.CiphertextCommitmentEqualityProof.verify_reject_of_guard"
+        ],
+        "D": [
+          "Solanalib.Math.SolanaZkSdk.CiphertextCommitmentEquality.honest_verify_iff",
+          "Solanalib.Math.SolanaZkSdk.CiphertextCommitmentEquality.honest_verify_iff_nonzero_generator"
+        ]
+      }
+    },
+    {
+      "id": "ciphertext-ciphertext-equality",
+      "title": "Ciphertext–ciphertext equality",
+      "documented_equation_runs": 4,
+      "obligations": {
+        "A": [
+          "Solanalib.Math.SolanaZkSdk.CiphertextCiphertextEquality.verify_direct_pointA_four"
+        ],
+        "B": [
+          "Solanalib.Math.SolanaZkSdk.CiphertextCiphertextEquality.verify_direct_pointB"
+        ],
+        "C": [
+          "Solanalib.Specs.SolanaZkSdk.CiphertextCiphertextEqualityProof.verify_reject_of_guard"
+        ],
+        "D": [
+          "Solanalib.Math.SolanaZkSdk.CiphertextCiphertextEquality.verify_honest_ok_iff",
+          "Solanalib.Math.SolanaZkSdk.CiphertextCiphertextEquality.verify_honest_ok_iff_nonzero_generator"
+        ]
+      }
+    },
+    {
+      "id": "grouped-validity-two",
+      "title": "Grouped validity with two handles",
+      "documented_equation_runs": 3,
+      "obligations": {
+        "A": [
+          "Solanalib.Math.SolanaZkSdk.GroupedValidity2.verify_pointA"
+        ],
+        "B": [
+          "Solanalib.Math.SolanaZkSdk.GroupedValidity2.verify_pointB"
+        ],
+        "C": [
+          "Solanalib.Specs.SolanaZkSdk.GroupedValidity2.verify_reject_public",
+          "Solanalib.Specs.SolanaZkSdk.GroupedValidity2.verify_reject_announcement"
+        ],
+        "D": [
+          "Solanalib.Math.SolanaZkSdk.GroupedValidity2.honest_verify_iff"
+        ]
+      }
+    },
+    {
+      "id": "grouped-validity-three",
+      "title": "Grouped validity with three handles",
+      "documented_equation_runs": 4,
+      "obligations": {
+        "A": [
+          "Solanalib.Math.SolanaZkSdk.GroupedValidity3.verify_pointA"
+        ],
+        "B": [
+          "Solanalib.Math.SolanaZkSdk.GroupedValidity3.verify_pointB"
+        ],
+        "C": [
+          "Solanalib.Specs.SolanaZkSdk.GroupedValidity3.verify_reject_of_identity",
+          "Solanalib.Specs.SolanaZkSdk.GroupedValidity3.verify_reject_of_identity_announcement"
+        ],
+        "D": [
+          "Solanalib.Math.SolanaZkSdk.GroupedValidity3.honest_verify_iff"
+        ]
+      }
+    },
+    {
+      "id": "batched-grouped-validity-two",
+      "title": "Batched grouped validity with two handles",
+      "documented_equation_runs": 3,
+      "obligations": {
+        "A": [
+          "Solanalib.Math.SolanaZkSdk.BatchedGroupedValidity2.accepts_of_verify_ok"
+        ],
+        "B": [
+          "Solanalib.Math.SolanaZkSdk.BatchedGroupedValidity2.verify_ok_of_accepts"
+        ],
+        "C": [
+          "Solanalib.Specs.SolanaZkSdk.BatchedGroupedValidity2.verify_reject_public_identity",
+          "Solanalib.Specs.SolanaZkSdk.BatchedGroupedValidity2.verify_reject_announcement"
+        ],
+        "D": [
+          "Solanalib.Math.SolanaZkSdk.BatchedGroupedValidity2.honest_verify_iff"
+        ]
+      }
+    },
+    {
+      "id": "batched-grouped-validity-three",
+      "title": "Batched grouped validity with three handles",
+      "documented_equation_runs": 4,
+      "obligations": {
+        "A": [
+          "Solanalib.Math.SolanaZkSdk.BatchedGroupedValidity3.verify_pointA"
+        ],
+        "B": [
+          "Solanalib.Math.SolanaZkSdk.BatchedGroupedValidity3.verify_of_accepts"
+        ],
+        "C": [
+          "Solanalib.Specs.SolanaZkSdk.BatchedGroupedValidity3.verify_reject_of_identity",
+          "Solanalib.Specs.SolanaZkSdk.BatchedGroupedValidity3.verify_reject_of_identity_announcement"
+        ],
+        "D": [
+          "Solanalib.Math.SolanaZkSdk.BatchedGroupedValidity3.honest_verify_iff"
+        ]
+      }
+    },
+    {
+      "id": "percentage-with-cap",
+      "title": "Percentage with cap",
+      "documented_equation_runs": 3,
+      "obligations": {
+        "A": [
+          "Solanalib.Math.SolanaZkSdk.PercentageWithCap.verify_direct_pointA"
+        ],
+        "B": [
+          "Solanalib.Math.SolanaZkSdk.PercentageWithCap.verify_direct_pointB"
+        ],
+        "C": [
+          "Solanalib.Specs.SolanaZkSdk.PercentageWithCapProof.verifyDirect_reject_public_identity",
+          "Solanalib.Specs.SolanaZkSdk.PercentageWithCapProof.verifyDirect_reject_announcement_identity"
+        ],
+        "D": [
+          "Solanalib.Math.SolanaZkSdk.PercentageWithCap.verify_direct_honest_iff",
+          "Solanalib.Math.SolanaZkSdk.PercentageWithCap.verify_direct_honest_max_iff",
+          "Solanalib.Math.SolanaZkSdk.PercentageWithCap.verify_direct_honest_eq_iff"
+        ]
+      }
+    }
+  ],
+  "sources": {
+    "Token2022Verification/Solanalib/Math/SolanaZkSdk/BatchedGroupedValidity2.lean": "9f9b6b93aa7d9372d87dff479ed7449fc84660b121ac6a5b151f8d037eef4b62",
+    "Token2022Verification/Solanalib/Math/SolanaZkSdk/BatchedGroupedValidity2Honest.lean": "709d63e0d0bdd4f86653b7f04cfa662c428bce993313abf3efdcf45d9702d859",
+    "Token2022Verification/Solanalib/Math/SolanaZkSdk/BatchedGroupedValidity3.lean": "8027717497d3ee50e325349a194c6afc2abf87ee210317da499b429ec36e4b5c",
+    "Token2022Verification/Solanalib/Math/SolanaZkSdk/BatchedGroupedValidity3Honest.lean": "f7adf888ba6f5bb57028c9c73e33ecef0b9d88e85c9345997034166636a30fa9",
+    "Token2022Verification/Solanalib/Math/SolanaZkSdk/CiphertextCiphertextEqualityDirect.lean": "d99afb238332b060038afc8d58c2fc3a2b7be84b10b001938f8851b693c82824",
+    "Token2022Verification/Solanalib/Math/SolanaZkSdk/CiphertextCiphertextEqualityHonest.lean": "00c141bb3094b042f2610117c513a76941928a5084eb101ff299128cf7392794",
+    "Token2022Verification/Solanalib/Math/SolanaZkSdk/CiphertextCommitmentEquality.lean": "37d2a5462e436983920fc3e8ee5b7bbcfc005386805a78423a6461ae809009e1",
+    "Token2022Verification/Solanalib/Math/SolanaZkSdk/CiphertextCommitmentEqualityHonest.lean": "16a414ab81509a4000f00b58c1e4f73f0ddaa2decc11ab5181c3247e10f3fb45",
+    "Token2022Verification/Solanalib/Math/SolanaZkSdk/GroupedValidity2.lean": "d797ef6a93ea5a27c6b342e348328f8391aeb2466791bb559e317283caea413c",
+    "Token2022Verification/Solanalib/Math/SolanaZkSdk/GroupedValidity2Honest.lean": "aa0bf995081dc3b58164376c26d0b17af9e90ad7b0e3f51f6e665ae81caa2b88",
+    "Token2022Verification/Solanalib/Math/SolanaZkSdk/GroupedValidity3.lean": "8abe144a65c055e44ebef686fd9487fbb91476c6c6bd3b35cbb596862448b020",
+    "Token2022Verification/Solanalib/Math/SolanaZkSdk/PercentageWithCapDirect.lean": "39862d3d54981df4e8e92d8bca448dddea1a93d00844e849be8fdf133b106b3c",
+    "Token2022Verification/Solanalib/Math/SolanaZkSdk/PercentageWithCapHonest.lean": "e7d32dfc29281fdf065aba22ea3622fc6286165880e63857a4aa9130a8e8d590",
+    "Token2022Verification/Solanalib/Math/SolanaZkSdk/PubkeyCompleteness.lean": "e6b9dd2fe5f46685fde5e2e92de72b3ac97a2d17074d84edd35c4ff1259bd3ae",
+    "Token2022Verification/Solanalib/Math/SolanaZkSdk/PubkeyCompletenessHonest.lean": "e2c23e575923b2fedd1947bc3e1d62054a522d2e599dcb81abcbfc04d77ae6a8",
+    "Token2022Verification/Solanalib/Math/SolanaZkSdk/PubkeyDirect.lean": "4e82b67ad5005b16859f8b34571337a96ab70b3ccf759fc65a48296273beaa0f",
+    "Token2022Verification/Solanalib/Math/SolanaZkSdk/ZeroCiphertextConstructor.lean": "d0c5668602130f02099bb89590f4f073c1adef4665f2196b9443bddfb1149333",
+    "Token2022Verification/Solanalib/Math/SolanaZkSdk/ZeroCiphertextDirect.lean": "e7ea532c454d18904e15629afbf187141de1bc0b944f6e7c1355f8b3374d53f2",
+    "Token2022Verification/Solanalib/Math/SolanaZkSdk/ZeroCiphertextHonest.lean": "42d00f8bb3012f21e0378827f87c330dc682fa59caed1fdf4d3f8448fe0e0b6c",
+    "Token2022Verification/Solanalib/Specs/SolanaZkSdk/BatchedGroupedValidity2.lean": "05177d5d2a51057e7c0f3f8ae85741a1bb0dc00b487cdca4a85bc50ca003ce67",
+    "Token2022Verification/Solanalib/Specs/SolanaZkSdk/BatchedGroupedValidity3.lean": "eca324759cbf92db4ca4b3c2cd58bf5a6a6736ce3b753e553caa18aaa4572c85",
+    "Token2022Verification/Solanalib/Specs/SolanaZkSdk/CiphertextCiphertextEquality.lean": "b70b22d155e3e8a947af4a1f643851978996300d9c2ce3d2636343d6e3eccbfc",
+    "Token2022Verification/Solanalib/Specs/SolanaZkSdk/CiphertextCommitmentEquality.lean": "7fd37fce9fe647e90d5d6da70cdf331e9c1cf330fb51b3e07b66d4c200149d8f",
+    "Token2022Verification/Solanalib/Specs/SolanaZkSdk/GroupedValidity2.lean": "43ce339fd4b1910048a4779ba27d43ebd10c6f0343ac0088fd9a3eb59c4f9d99",
+    "Token2022Verification/Solanalib/Specs/SolanaZkSdk/GroupedValidity3.lean": "4e68a827446c0faede131c621b1902cad0f5db98bf1f41fe59533a118231e144",
+    "Token2022Verification/Solanalib/Specs/SolanaZkSdk/PercentageWithCap.lean": "0aeff069d4f31ae51e3949fdda3782cba038922efd340e5a573cf674a285c48e",
+    "Token2022Verification/Solanalib/Specs/SolanaZkSdk/ZeroCiphertextDirect.lean": "cc5a96db5ffd85440afebc6632fa82210132297db4fae85a3e0132c0ca32b1b1"
+  },
+  "declarations": [
+    {
+      "anchor": "public-key-validity-a-1",
+      "name": "Solanalib.Math.SolanaZkSdk.PubkeyValidity.verify_direct_pointA",
+      "source": "Token2022Verification/Solanalib/Math/SolanaZkSdk/PubkeyDirect.lean",
+      "first_line": 62,
+      "last_line": 70,
+      "start_character": 3390,
+      "end_character": 3975,
+      "signature_sha256": "e45496b7d21356d9c2df269975e41d94c0e79b3faf5f4ccf1b22035f82bb3723"
+    },
+    {
+      "anchor": "public-key-validity-b-1",
+      "name": "Solanalib.Math.SolanaZkSdk.PubkeyValidity.verify_direct_pointB",
+      "source": "Token2022Verification/Solanalib/Math/SolanaZkSdk/PubkeyCompleteness.lean",
+      "first_line": 76,
+      "last_line": 86,
+      "start_character": 3983,
+      "end_character": 4668,
+      "signature_sha256": "81bb52dfb48acf445b33fc7312cafebf30e441eb30035f0849680bc35ec1a18e"
+    },
+    {
+      "anchor": "public-key-validity-c-1",
+      "name": "Solanalib.Math.SolanaZkSdk.PubkeyValidity.verify_direct_pointC_key",
+      "source": "Token2022Verification/Solanalib/Math/SolanaZkSdk/PubkeyCompleteness.lean",
+      "first_line": 23,
+      "last_line": 28,
+      "start_character": 938,
+      "end_character": 1312,
+      "signature_sha256": "5776be469253d6aacbd0262812bda4cf74092d60f01c723d3cc4a6d6ab7349d3"
+    },
+    {
+      "anchor": "public-key-validity-c-2",
+      "name": "Solanalib.Math.SolanaZkSdk.PubkeyValidity.verify_direct_pointC_announcement",
+      "source": "Token2022Verification/Solanalib/Math/SolanaZkSdk/PubkeyCompleteness.lean",
+      "first_line": 34,
+      "last_line": 37,
+      "start_character": 1600,
+      "end_character": 1892,
+      "signature_sha256": "18f86717d4d570f9b5db9a79ed56161d0dac62feac262e0c8c8c5cf125448447"
+    },
+    {
+      "anchor": "public-key-validity-d-1",
+      "name": "Solanalib.Math.SolanaZkSdk.PubkeyValidity.honest_accepts_iff",
+      "source": "Token2022Verification/Solanalib/Math/SolanaZkSdk/PubkeyCompletenessHonest.lean",
+      "first_line": 87,
+      "last_line": 97,
+      "start_character": 4869,
+      "end_character": 5507,
+      "signature_sha256": "479048bd937e126bc82c45dd279e5256ba0b7bc69d48d504c4d2b663ef22ef60"
+    },
+    {
+      "anchor": "public-key-validity-d-2",
+      "name": "Solanalib.Math.SolanaZkSdk.PubkeyValidity.honest_keypair_accepts_iff",
+      "source": "Token2022Verification/Solanalib/Math/SolanaZkSdk/PubkeyCompletenessHonest.lean",
+      "first_line": 106,
+      "last_line": 115,
+      "start_character": 5958,
+      "end_character": 6614,
+      "signature_sha256": "d899b617dd6e412ad2a8e992a28e5161eedf43c670eaa9c7efd77ca2c73cbfac"
+    },
+    {
+      "anchor": "zero-ciphertext-a-1",
+      "name": "Solanalib.Math.SolanaZkSdk.ZeroCiphertext.verify_direct_pointA",
+      "source": "Token2022Verification/Solanalib/Math/SolanaZkSdk/ZeroCiphertextDirect.lean",
+      "first_line": 117,
+      "last_line": 133,
+      "start_character": 6568,
+      "end_character": 7631,
+      "signature_sha256": "6296a94ef7818c18ba4851e4abd0f5a66fb7c27efa53a57936c3e5597865a675"
+    },
+    {
+      "anchor": "zero-ciphertext-b-1",
+      "name": "Solanalib.Math.SolanaZkSdk.ZeroCiphertext.verify_direct_pointB",
+      "source": "Token2022Verification/Solanalib/Math/SolanaZkSdk/ZeroCiphertextHonest.lean",
+      "first_line": 54,
+      "last_line": 63,
+      "start_character": 2914,
+      "end_character": 3526,
+      "signature_sha256": "f9890e142d1b647bcbf0e147a595cb3a12a2b6bf62835cb0091d302c38bb7f1a"
+    },
+    {
+      "anchor": "zero-ciphertext-c-1",
+      "name": "Solanalib.Specs.SolanaZkSdk.ZeroCiphertextProof.verify_reject_of_public_identity",
+      "source": "Token2022Verification/Solanalib/Specs/SolanaZkSdk/ZeroCiphertextDirect.lean",
+      "first_line": 125,
+      "last_line": 128,
+      "start_character": 6022,
+      "end_character": 6366,
+      "signature_sha256": "38ebda500693bee3a64713174830ba18bf23e39729f530c0fecb2e08d75fdc51"
+    },
+    {
+      "anchor": "zero-ciphertext-c-2",
+      "name": "Solanalib.Specs.SolanaZkSdk.ZeroCiphertextProof.verify_not_ok_of_announcement_identity",
+      "source": "Token2022Verification/Solanalib/Specs/SolanaZkSdk/ZeroCiphertextDirect.lean",
+      "first_line": 143,
+      "last_line": 146,
+      "start_character": 7259,
+      "end_character": 7565,
+      "signature_sha256": "8daefafc9f332be8032d0a17dc6ba7cb67e12857091a3df63b024ed87929f3b5"
+    },
+    {
+      "anchor": "zero-ciphertext-d-1",
+      "name": "Solanalib.Math.SolanaZkSdk.ZeroCiphertext.verify_direct_honest_iff",
+      "source": "Token2022Verification/Solanalib/Math/SolanaZkSdk/ZeroCiphertextHonest.lean",
+      "first_line": 71,
+      "last_line": 81,
+      "start_character": 4000,
+      "end_character": 4700,
+      "signature_sha256": "382fa075005ae7961d3b8fd2860b87c83328c332beb49c5af92c83f709a6dd01"
+    },
+    {
+      "anchor": "zero-ciphertext-d-2",
+      "name": "Solanalib.Math.SolanaZkSdk.ZeroCiphertext.verify_direct_honest_opening_iff",
+      "source": "Token2022Verification/Solanalib/Math/SolanaZkSdk/ZeroCiphertextHonest.lean",
+      "first_line": 92,
+      "last_line": 104,
+      "start_character": 5319,
+      "end_character": 6082,
+      "signature_sha256": "7a339294b2a4290fa2929529ffaf6902e26e872dd7a9932c02c7a6cd5b9cc671"
+    },
+    {
+      "anchor": "ciphertext-commitment-equality-a-1",
+      "name": "Solanalib.Math.SolanaZkSdk.CiphertextCommitmentEquality.verify_direct_pointA_three",
+      "source": "Token2022Verification/Solanalib/Math/SolanaZkSdk/CiphertextCommitmentEquality.lean",
+      "first_line": 247,
+      "last_line": 265,
+      "start_character": 13004,
+      "end_character": 14444,
+      "signature_sha256": "4a6ef32184268c6ab4732c343860df94646eb15c3695dec5d27530451cbf2e6a"
+    },
+    {
+      "anchor": "ciphertext-commitment-equality-b-1",
+      "name": "Solanalib.Math.SolanaZkSdk.CiphertextCommitmentEquality.verify_direct_pointB",
+      "source": "Token2022Verification/Solanalib/Math/SolanaZkSdk/CiphertextCommitmentEquality.lean",
+      "first_line": 228,
+      "last_line": 239,
+      "start_character": 11573,
+      "end_character": 12480,
+      "signature_sha256": "188b71420cfd8a6beedcac829aa8fd9c62ee10948a5f8c27330fbee6c7b87c4e"
+    },
+    {
+      "anchor": "ciphertext-commitment-equality-c-1",
+      "name": "Solanalib.Specs.SolanaZkSdk.CiphertextCommitmentEqualityProof.verify_reject_of_guard",
+      "source": "Token2022Verification/Solanalib/Specs/SolanaZkSdk/CiphertextCommitmentEquality.lean",
+      "first_line": 207,
+      "last_line": 213,
+      "start_character": 10515,
+      "end_character": 11082,
+      "signature_sha256": "93664cff8cdb95e6f439bb0de1cb4f38bc0a43fbd4c718c98cb69415c5c70a67"
+    },
+    {
+      "anchor": "ciphertext-commitment-equality-d-1",
+      "name": "Solanalib.Math.SolanaZkSdk.CiphertextCommitmentEquality.honest_verify_iff",
+      "source": "Token2022Verification/Solanalib/Math/SolanaZkSdk/CiphertextCommitmentEqualityHonest.lean",
+      "first_line": 71,
+      "last_line": 78,
+      "start_character": 3853,
+      "end_character": 4433,
+      "signature_sha256": "51e59df3302fffce0a213043de5bc9a016976deb18577a0deb8a131772a3ebf7"
+    },
+    {
+      "anchor": "ciphertext-commitment-equality-d-2",
+      "name": "Solanalib.Math.SolanaZkSdk.CiphertextCommitmentEquality.honest_verify_iff_nonzero_generator",
+      "source": "Token2022Verification/Solanalib/Math/SolanaZkSdk/CiphertextCommitmentEqualityHonest.lean",
+      "first_line": 112,
+      "last_line": 120,
+      "start_character": 6464,
+      "end_character": 7099,
+      "signature_sha256": "97c5023c79537c72a28bbbeeafcb958b1f95e5b5ec1f43a641e7be007901df7b"
+    },
+    {
+      "anchor": "ciphertext-ciphertext-equality-a-1",
+      "name": "Solanalib.Math.SolanaZkSdk.CiphertextCiphertextEquality.verify_direct_pointA_four",
+      "source": "Token2022Verification/Solanalib/Math/SolanaZkSdk/CiphertextCiphertextEqualityDirect.lean",
+      "first_line": 249,
+      "last_line": 264,
+      "start_character": 14134,
+      "end_character": 15263,
+      "signature_sha256": "67ac0b6c28ce70b1cf3c7b4a77add7099be0dbbbc8eed195f5d7011ab8e797da"
+    },
+    {
+      "anchor": "ciphertext-ciphertext-equality-b-1",
+      "name": "Solanalib.Math.SolanaZkSdk.CiphertextCiphertextEquality.verify_direct_pointB",
+      "source": "Token2022Verification/Solanalib/Math/SolanaZkSdk/CiphertextCiphertextEqualityDirect.lean",
+      "first_line": 229,
+      "last_line": 242,
+      "start_character": 12669,
+      "end_character": 13678,
+      "signature_sha256": "7cc231ac247fa517ada356bc4e7451a055db1717e78d221b62b524ae9b692178"
+    },
+    {
+      "anchor": "ciphertext-ciphertext-equality-c-1",
+      "name": "Solanalib.Specs.SolanaZkSdk.CiphertextCiphertextEqualityProof.verify_reject_of_guard",
+      "source": "Token2022Verification/Solanalib/Specs/SolanaZkSdk/CiphertextCiphertextEquality.lean",
+      "first_line": 234,
+      "last_line": 240,
+      "start_character": 11741,
+      "end_character": 12358,
+      "signature_sha256": "3487c68d15a2f3333c810dba63391433f0b7a7ba3a14de05dc290de2ad5845b9"
+    },
+    {
+      "anchor": "ciphertext-ciphertext-equality-d-1",
+      "name": "Solanalib.Math.SolanaZkSdk.CiphertextCiphertextEquality.verify_honest_ok_iff",
+      "source": "Token2022Verification/Solanalib/Math/SolanaZkSdk/CiphertextCiphertextEqualityHonest.lean",
+      "first_line": 73,
+      "last_line": 83,
+      "start_character": 3882,
+      "end_character": 4658,
+      "signature_sha256": "af2b7174cb38002100b54756f9bd1099dfb9984d506247691019ce979f113773"
+    },
+    {
+      "anchor": "ciphertext-ciphertext-equality-d-2",
+      "name": "Solanalib.Math.SolanaZkSdk.CiphertextCiphertextEquality.verify_honest_ok_iff_nonzero_generator",
+      "source": "Token2022Verification/Solanalib/Math/SolanaZkSdk/CiphertextCiphertextEqualityHonest.lean",
+      "first_line": 114,
+      "last_line": 124,
+      "start_character": 6507,
+      "end_character": 7279,
+      "signature_sha256": "c0bb9901b003bf0b162e396d0369a88b1481faa4881aff0b42e6a860770f7cb1"
+    },
+    {
+      "anchor": "grouped-validity-two-a-1",
+      "name": "Solanalib.Math.SolanaZkSdk.GroupedValidity2.verify_pointA",
+      "source": "Token2022Verification/Solanalib/Math/SolanaZkSdk/GroupedValidity2.lean",
+      "first_line": 277,
+      "last_line": 289,
+      "start_character": 13937,
+      "end_character": 14756,
+      "signature_sha256": "441cd26b0578756ed27c810ee3f348d8c272c4293e622b03958fbc45940c890a"
+    },
+    {
+      "anchor": "grouped-validity-two-b-1",
+      "name": "Solanalib.Math.SolanaZkSdk.GroupedValidity2.verify_pointB",
+      "source": "Token2022Verification/Solanalib/Math/SolanaZkSdk/GroupedValidity2.lean",
+      "first_line": 336,
+      "last_line": 348,
+      "start_character": 17675,
+      "end_character": 18466,
+      "signature_sha256": "43385786f2a39c2c2ba34c56478a24e99292653cafd2bc3884d73e2c61e0f652"
+    },
+    {
+      "anchor": "grouped-validity-two-c-1",
+      "name": "Solanalib.Specs.SolanaZkSdk.GroupedValidity2.verify_reject_public",
+      "source": "Token2022Verification/Solanalib/Specs/SolanaZkSdk/GroupedValidity2.lean",
+      "first_line": 174,
+      "last_line": 177,
+      "start_character": 8231,
+      "end_character": 8537,
+      "signature_sha256": "ac66e8bcde1f2e35e77db1ec6118e484d077f585062a8b0cfda3cf46ef1aea9d"
+    },
+    {
+      "anchor": "grouped-validity-two-c-2",
+      "name": "Solanalib.Specs.SolanaZkSdk.GroupedValidity2.verify_reject_announcement",
+      "source": "Token2022Verification/Solanalib/Specs/SolanaZkSdk/GroupedValidity2.lean",
+      "first_line": 194,
+      "last_line": 198,
+      "start_character": 9361,
+      "end_character": 9678,
+      "signature_sha256": "c1da465fe73c85e212e4abe297b96f2a2f4a1af9efe49864e0321308581a4e27"
+    },
+    {
+      "anchor": "grouped-validity-two-d-1",
+      "name": "Solanalib.Math.SolanaZkSdk.GroupedValidity2.honest_verify_iff",
+      "source": "Token2022Verification/Solanalib/Math/SolanaZkSdk/GroupedValidity2Honest.lean",
+      "first_line": 97,
+      "last_line": 112,
+      "start_character": 5447,
+      "end_character": 6363,
+      "signature_sha256": "d6060763c55bca016bd55a9f238e1de2af30cb778cf5ef0ccb57d6c664979ed1"
+    },
+    {
+      "anchor": "grouped-validity-three-a-1",
+      "name": "Solanalib.Math.SolanaZkSdk.GroupedValidity3.verify_pointA",
+      "source": "Token2022Verification/Solanalib/Math/SolanaZkSdk/GroupedValidity3.lean",
+      "first_line": 383,
+      "last_line": 396,
+      "start_character": 20825,
+      "end_character": 21729,
+      "signature_sha256": "5c60a94e8d9ef8ae7922012cadbf1d282968b35c9344d4ff6cf60b329262fd1b"
+    },
+    {
+      "anchor": "grouped-validity-three-b-1",
+      "name": "Solanalib.Math.SolanaZkSdk.GroupedValidity3.verify_pointB",
+      "source": "Token2022Verification/Solanalib/Math/SolanaZkSdk/GroupedValidity3.lean",
+      "first_line": 361,
+      "last_line": 375,
+      "start_character": 19363,
+      "end_character": 20317,
+      "signature_sha256": "6241886d89c068c63d4042d43fc042c149b957e2ab28ca647c52e282d12e72dc"
+    },
+    {
+      "anchor": "grouped-validity-three-c-1",
+      "name": "Solanalib.Specs.SolanaZkSdk.GroupedValidity3.verify_reject_of_identity",
+      "source": "Token2022Verification/Solanalib/Specs/SolanaZkSdk/GroupedValidity3.lean",
+      "first_line": 162,
+      "last_line": 166,
+      "start_character": 7559,
+      "end_character": 7936,
+      "signature_sha256": "f0badb99d8f56b02cf26c3ed0d9cc39652e6f50397ab6ffa4516a25e2288e852"
+    },
+    {
+      "anchor": "grouped-validity-three-c-2",
+      "name": "Solanalib.Specs.SolanaZkSdk.GroupedValidity3.verify_reject_of_identity_announcement",
+      "source": "Token2022Verification/Solanalib/Specs/SolanaZkSdk/GroupedValidity3.lean",
+      "first_line": 182,
+      "last_line": 187,
+      "start_character": 8833,
+      "end_character": 9251,
+      "signature_sha256": "e9ffa48354581806afdfdad2028a6189090ab8848f639d855e99f412cb745dd8"
+    },
+    {
+      "anchor": "grouped-validity-three-d-1",
+      "name": "Solanalib.Math.SolanaZkSdk.GroupedValidity3.honest_verify_iff",
+      "source": "Token2022Verification/Solanalib/Math/SolanaZkSdk/GroupedValidity3.lean",
+      "first_line": 442,
+      "last_line": 458,
+      "start_character": 24571,
+      "end_character": 25622,
+      "signature_sha256": "7096eb0ad5d61404e2d0ffab58997014498e1127185c7c9fd4858f5425c9175d"
+    },
+    {
+      "anchor": "batched-grouped-validity-two-a-1",
+      "name": "Solanalib.Math.SolanaZkSdk.BatchedGroupedValidity2.accepts_of_verify_ok",
+      "source": "Token2022Verification/Solanalib/Math/SolanaZkSdk/BatchedGroupedValidity2.lean",
+      "first_line": 184,
+      "last_line": 209,
+      "start_character": 10805,
+      "end_character": 12532,
+      "signature_sha256": "62124543af4eacd8a7269530204c64cb52a8ecd9a408a2a3ea5ea856260eb32d"
+    },
+    {
+      "anchor": "batched-grouped-validity-two-b-1",
+      "name": "Solanalib.Math.SolanaZkSdk.BatchedGroupedValidity2.verify_ok_of_accepts",
+      "source": "Token2022Verification/Solanalib/Math/SolanaZkSdk/BatchedGroupedValidity2.lean",
+      "first_line": 126,
+      "last_line": 139,
+      "start_character": 6782,
+      "end_character": 7811,
+      "signature_sha256": "17c73160f3336de3707d8613e99adc1ffacc02ef849f739ade1e92456d914328"
+    },
+    {
+      "anchor": "batched-grouped-validity-two-c-1",
+      "name": "Solanalib.Specs.SolanaZkSdk.BatchedGroupedValidity2.verify_reject_public_identity",
+      "source": "Token2022Verification/Solanalib/Specs/SolanaZkSdk/BatchedGroupedValidity2.lean",
+      "first_line": 86,
+      "last_line": 89,
+      "start_character": 3871,
+      "end_character": 4182,
+      "signature_sha256": "e0306b6ffc545b3e274665751b4820e10dc64eb990219314434816000cf0e757"
+    },
+    {
+      "anchor": "batched-grouped-validity-two-c-2",
+      "name": "Solanalib.Specs.SolanaZkSdk.BatchedGroupedValidity2.verify_reject_announcement",
+      "source": "Token2022Verification/Solanalib/Specs/SolanaZkSdk/BatchedGroupedValidity2.lean",
+      "first_line": 140,
+      "last_line": 144,
+      "start_character": 7298,
+      "end_character": 7654,
+      "signature_sha256": "f4c94e2fb115d7434fa7d5a01acef8c6a0754f48fa8fbe9f5a2a6d39bc6a200b"
+    },
+    {
+      "anchor": "batched-grouped-validity-two-d-1",
+      "name": "Solanalib.Math.SolanaZkSdk.BatchedGroupedValidity2.honest_verify_iff",
+      "source": "Token2022Verification/Solanalib/Math/SolanaZkSdk/BatchedGroupedValidity2Honest.lean",
+      "first_line": 60,
+      "last_line": 77,
+      "start_character": 3194,
+      "end_character": 4424,
+      "signature_sha256": "07f09c7783c947ecd08912cdf3886a87a50314969cc49f2e7800072ac5c2e1f7"
+    },
+    {
+      "anchor": "batched-grouped-validity-three-a-1",
+      "name": "Solanalib.Math.SolanaZkSdk.BatchedGroupedValidity3.verify_pointA",
+      "source": "Token2022Verification/Solanalib/Math/SolanaZkSdk/BatchedGroupedValidity3.lean",
+      "first_line": 183,
+      "last_line": 195,
+      "start_character": 10893,
+      "end_character": 11934,
+      "signature_sha256": "23e7e96e0d7c2e4e6cf5de43b4f84c1c26cee36b2f229ef824526c83c9bbf012"
+    },
+    {
+      "anchor": "batched-grouped-validity-three-b-1",
+      "name": "Solanalib.Math.SolanaZkSdk.BatchedGroupedValidity3.verify_of_accepts",
+      "source": "Token2022Verification/Solanalib/Math/SolanaZkSdk/BatchedGroupedValidity3.lean",
+      "first_line": 121,
+      "last_line": 135,
+      "start_character": 6651,
+      "end_character": 7737,
+      "signature_sha256": "47d63e2c125cc72ecfc57eb8cfaae4cc08d7cd3dbc1b8bfa476a8e82bb5f0d5c"
+    },
+    {
+      "anchor": "batched-grouped-validity-three-c-1",
+      "name": "Solanalib.Specs.SolanaZkSdk.BatchedGroupedValidity3.verify_reject_of_identity",
+      "source": "Token2022Verification/Solanalib/Specs/SolanaZkSdk/BatchedGroupedValidity3.lean",
+      "first_line": 94,
+      "last_line": 98,
+      "start_character": 4387,
+      "end_character": 4800,
+      "signature_sha256": "4ef8ab32d600a63108f4f99293980b3795d3ebdf9e5507f76fa0557584179d3c"
+    },
+    {
+      "anchor": "batched-grouped-validity-three-c-2",
+      "name": "Solanalib.Specs.SolanaZkSdk.BatchedGroupedValidity3.verify_reject_of_identity_announcement",
+      "source": "Token2022Verification/Solanalib/Specs/SolanaZkSdk/BatchedGroupedValidity3.lean",
+      "first_line": 102,
+      "last_line": 108,
+      "start_character": 4971,
+      "end_character": 5398,
+      "signature_sha256": "2e508bef41b8630e1edeb980b35da6e0ce034e9d0c938c035a32c9f9fa353395"
+    },
+    {
+      "anchor": "batched-grouped-validity-three-d-1",
+      "name": "Solanalib.Math.SolanaZkSdk.BatchedGroupedValidity3.honest_verify_iff",
+      "source": "Token2022Verification/Solanalib/Math/SolanaZkSdk/BatchedGroupedValidity3Honest.lean",
+      "first_line": 27,
+      "last_line": 45,
+      "start_character": 1195,
+      "end_character": 2513,
+      "signature_sha256": "33f7e3d763ecd5f8fefd3e5558c0b92067e96e6de7ceaf417a06e8fb62127623"
+    },
+    {
+      "anchor": "percentage-with-cap-a-1",
+      "name": "Solanalib.Math.SolanaZkSdk.PercentageWithCap.verify_direct_pointA",
+      "source": "Token2022Verification/Solanalib/Math/SolanaZkSdk/PercentageWithCapDirect.lean",
+      "first_line": 180,
+      "last_line": 204,
+      "start_character": 10404,
+      "end_character": 12001,
+      "signature_sha256": "613d4cddeadaaf3684f7aef2bf4a3a5b26d7bd97f23c9bc4bd9131e937b88552"
+    },
+    {
+      "anchor": "percentage-with-cap-b-1",
+      "name": "Solanalib.Math.SolanaZkSdk.PercentageWithCap.verify_direct_pointB",
+      "source": "Token2022Verification/Solanalib/Math/SolanaZkSdk/PercentageWithCapHonest.lean",
+      "first_line": 83,
+      "last_line": 103,
+      "start_character": 4821,
+      "end_character": 6149,
+      "signature_sha256": "90b843b949cdb0ce321ad3199e1086dc106ffbd94a7f85a45f75b50cf282a2cb"
+    },
+    {
+      "anchor": "percentage-with-cap-c-1",
+      "name": "Solanalib.Specs.SolanaZkSdk.PercentageWithCapProof.verifyDirect_reject_public_identity",
+      "source": "Token2022Verification/Solanalib/Specs/SolanaZkSdk/PercentageWithCap.lean",
+      "first_line": 282,
+      "last_line": 289,
+      "start_character": 15352,
+      "end_character": 15826,
+      "signature_sha256": "08dd63fdadfafc59cc3940cd87925c6021169a33b07d786d72cf87b12a087a70"
+    },
+    {
+      "anchor": "percentage-with-cap-c-2",
+      "name": "Solanalib.Specs.SolanaZkSdk.PercentageWithCapProof.verifyDirect_reject_announcement_identity",
+      "source": "Token2022Verification/Solanalib/Specs/SolanaZkSdk/PercentageWithCap.lean",
+      "first_line": 293,
+      "last_line": 301,
+      "start_character": 15994,
+      "end_character": 16597,
+      "signature_sha256": "5b91699c62bc15605c313772e96a59267729e948afccf31abdb4c53d837799a2"
+    },
+    {
+      "anchor": "percentage-with-cap-d-1",
+      "name": "Solanalib.Math.SolanaZkSdk.PercentageWithCap.verify_direct_honest_iff",
+      "source": "Token2022Verification/Solanalib/Math/SolanaZkSdk/PercentageWithCapHonest.lean",
+      "first_line": 110,
+      "last_line": 129,
+      "start_character": 6578,
+      "end_character": 7889,
+      "signature_sha256": "f2fb0f2357ebe16fd7ddc117495a1496b296489c8eb0ab61c047e861489da828"
+    },
+    {
+      "anchor": "percentage-with-cap-d-2",
+      "name": "Solanalib.Math.SolanaZkSdk.PercentageWithCap.verify_direct_honest_max_iff",
+      "source": "Token2022Verification/Solanalib/Math/SolanaZkSdk/PercentageWithCapHonest.lean",
+      "first_line": 136,
+      "last_line": 163,
+      "start_character": 8297,
+      "end_character": 10136,
+      "signature_sha256": "1d379866a3005ff005cdfca793962d39c8b33048a2c5c23fd3897c02281ac985"
+    },
+    {
+      "anchor": "percentage-with-cap-d-3",
+      "name": "Solanalib.Math.SolanaZkSdk.PercentageWithCap.verify_direct_honest_eq_iff",
+      "source": "Token2022Verification/Solanalib/Math/SolanaZkSdk/PercentageWithCapHonest.lean",
+      "first_line": 171,
+      "last_line": 202,
+      "start_character": 10590,
+      "end_character": 12723,
+      "signature_sha256": "ca3823afc5b9178a23cbe68dca16ea5c76ee44f3781522f7b4fb014f6ba68ef2"
+    },
+    {
+      "anchor": "constructor-acceptance",
+      "name": "Solanalib.Math.SolanaZkSdk.ZeroCiphertext.verify_create_with_nonce_opening_iff",
+      "source": "Token2022Verification/Solanalib/Math/SolanaZkSdk/ZeroCiphertextConstructor.lean",
+      "first_line": 78,
+      "last_line": 85,
+      "start_character": 4623,
+      "end_character": 5264,
+      "signature_sha256": "375970a3610cbeb1f68748790a13f52334909aac0ed717c19e4af593e2a92bc0"
+    },
+    {
+      "anchor": "constructor-zero-nonce",
+      "name": "Solanalib.Math.SolanaZkSdk.ZeroCiphertext.verify_create_with_nonce_zero_not_ok",
+      "source": "Token2022Verification/Solanalib/Math/SolanaZkSdk/ZeroCiphertextConstructor.lean",
+      "first_line": 109,
+      "last_line": 113,
+      "start_character": 6644,
+      "end_character": 7003,
+      "signature_sha256": "d8eee483914b11a8cbbb88ce88d5f209bb7a8733db828068dc9109b52fdc1430"
+    },
+    {
+      "anchor": "constructor-disclosure",
+      "name": "Solanalib.Math.SolanaZkSdk.ZeroCiphertext.create_with_nonce_zero_recovers_secret",
+      "source": "Token2022Verification/Solanalib/Math/SolanaZkSdk/ZeroCiphertextConstructor.lean",
+      "first_line": 131,
+      "last_line": 141,
+      "start_character": 8103,
+      "end_character": 8706,
+      "signature_sha256": "f24e4f0df9bae5e121fe34d5ebcbad31998fcc5ecf095e7be9f25ea04fea0d8e"
+    },
+    {
+      "anchor": "public-key-zero-nonce",
+      "name": "Solanalib.Math.SolanaZkSdk.PubkeyValidity.exists_honest_zero_nonce_rejection",
+      "source": "Token2022Verification/Solanalib/Math/SolanaZkSdk/PubkeyCompletenessHonest.lean",
+      "first_line": 159,
+      "last_line": 169,
+      "start_character": 9219,
+      "end_character": 9923,
+      "signature_sha256": "bea3fe0a0553732f2bf4b7d1ee6f024cb1c86570f86890b55a3efd02fd84fffb"
+    },
+    {
+      "anchor": "nonce-cancellation",
+      "name": "Solanalib.Math.SolanaZkSdk.CiphertextCommitmentEquality.nonzero_nonces_can_cancel",
+      "source": "Token2022Verification/Solanalib/Math/SolanaZkSdk/CiphertextCommitmentEqualityHonest.lean",
+      "first_line": 160,
+      "last_line": 163,
+      "start_character": 9710,
+      "end_character": 9979,
+      "signature_sha256": "77d8f4a05dee01c915f1e5531e607c47af22c38a150b72eefefa60fd7b8cbf5c"
+    },
+    {
+      "anchor": "batch-two-identity",
+      "name": "Solanalib.Math.SolanaZkSdk.BatchedGroupedValidity2.accepts_with_identity_combination",
+      "source": "Token2022Verification/Solanalib/Math/SolanaZkSdk/BatchedGroupedValidity2Honest.lean",
+      "first_line": 135,
+      "last_line": 149,
+      "start_character": 7973,
+      "end_character": 8875,
+      "signature_sha256": "a835c4ae910f200797e6c5a928ed3254bef4420c212c51f303889997d057de7e"
+    },
+    {
+      "anchor": "batch-three-identity",
+      "name": "Solanalib.Math.SolanaZkSdk.BatchedGroupedValidity3.accepts_with_identity_combination",
+      "source": "Token2022Verification/Solanalib/Math/SolanaZkSdk/BatchedGroupedValidity3Honest.lean",
+      "first_line": 123,
+      "last_line": 138,
+      "start_character": 7004,
+      "end_character": 7959,
+      "signature_sha256": "19023d8b654386a018fedd4c3cd87b413e9e1271d4715bc590fac7f6303c2c7d"
+    }
+  ],
+  "specifications": [
+    {
+      "file": "specifications/pubkey_proof.pdf",
+      "sha256": "1a3dfdea83ad98766f0c1e7c5392ffdec700ceadc5f2bc1fca1e58cfaefd7062",
+      "upstream_git_blob": "c60f5f6933106ca058ad9ad763f4ae3d33d4827b"
+    },
+    {
+      "file": "specifications/zero_proof.pdf",
+      "sha256": "05a1e6bff3c049c70a4ff81fd9409e8c0e5d775cd1966d50ac1a8f1fe6a44928",
+      "upstream_git_blob": "2b414d777b0aaee8d9cabf03d405b064741c2c99"
+    },
+    {
+      "file": "specifications/ciphertext_commitment_equality.pdf",
+      "sha256": "1b1cbb0a9e704c92d7cdc95cd436596ee5cf9d1eafbaf802f2fdf7b99c64322a",
+      "upstream_git_blob": "ac6036a3cff065450f726540cfc5f61d2e913ea3"
+    },
+    {
+      "file": "specifications/ciphertext_ciphertext_equality.pdf",
+      "sha256": "c55112ee6222be0a060b863f06bd1aeed3a4090d1168068fc1e660abd5146d43",
+      "upstream_git_blob": "458be4b634fe07054489459850393637e3423523"
+    },
+    {
+      "file": "specifications/ciphertext_validity.pdf",
+      "sha256": "c09121bc2516d46a823099b0222c60fd991fba8e08a358b92d88161a4c069977",
+      "upstream_git_blob": "9256f3bc438b4a2523d983a3d9004a7fdcdab197"
+    },
+    {
+      "file": "specifications/percentage_with_cap.pdf",
+      "sha256": "589d9bdc16c71bec4d930126fa6909c7334d777a2d8281dfd70f9cf32c8eea63",
+      "upstream_git_blob": "78e2f6f54a12aa1e669c43caee9a6965b5e590b6"
+    },
+    {
+      "file": "specifications/twisted_elgamal.pdf",
+      "sha256": "3b75d0d31be69b4a933e525f536d9cd5af3f21f90bce90d64d3951f0b46e35af",
+      "upstream_git_blob": "6f577224cb6ce82a7c4499b01cf29676e83395b5"
+    }
+  ],
+  "quotation_policy": "Exact source substrings from the theorem keyword through the conclusion. Character offsets count Unicode code points. The linked source includes the enclosing context and proof term.",
+  "source_inventory": {
+    "file": "Token2022Verification/Evidence/source-inventory.json",
+    "sha256": "0ab01d90831d22e32462ffe2fb5e9b53590c973d75c224b5206fff84f7d9ef67"
+  }
+}

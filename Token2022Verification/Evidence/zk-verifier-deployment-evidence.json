@@ -1,0 +1,311 @@
+{
+  "schema_version": 2,
+  "evidence_kind": "Point-in-time deployment observations and assessed source identities",
+  "observation_window": {
+    "start_utc": "2026-12-02T11:55:40.880914+00:00",
+    "end_utc": "2026-12-02T11:55:43.727869+00:00",
+    "start_pacific": "2026-12-02T03:55:40.880914-08:00",
+    "end_pacific": "2026-12-02T03:55:43.727869-08:00",
+    "time_zone": "America/Los_Angeles",
+    "qualifier": "These observations describe the recorded capture. A claim about another mainnet state requires a corresponding observation."
+  },
+  "limitations": [
+    "No independent reproduction of the Token-2022 11.1.0 build or independent verification of the attestation signature was performed in this assessment.",
+    "RPC version reports and the standard Agave release closure do not attest every validator binary, build configuration or CPU-selected backend.",
+    "Source authentication and finite comparisons support correspondence with the assessed Rust. Universal compiler correctness and end-to-end mainnet execution correspondence remain additional obligations.",
+    "The selected direct Dalek proof profile is serial/u64. Token handlers, native builtin account/instruction processing and off-chain client interfaces remain separate scopes."
+  ],
+  "pins": {
+    "selected_dependencies": {
+      "curve25519_dalek": {
+        "version": "4.1.3",
+        "vcs_revision": "5312a0311ec40df95be953eacfa8a11b9a34bc54",
+        "archive_url": "https://static.crates.io/crates/curve25519-dalek/curve25519-dalek-4.1.3.crate",
+        "archive_sha256": "97fb8b7c4503de7d6ae7b42ab72a5a59857b4c937ec27a3d4539dba95b5ab2be",
+        "proof_backend": "serial/u64",
+        "agave_host_backend_equivalence_claimed": false
+      },
+      "merlin": {
+        "version": "3.0.0",
+        "archive_url": "https://static.crates.io/crates/merlin/merlin-3.0.0.crate",
+        "archive_sha256": "58c38e2799fc0978b65dfff8023ec7843e2330bb462f19198840b34b6582397d"
+      },
+      "sdk_repository_lock_boundary": "The SDK 8.0.1 repository lock resolves Dalek 4.2.0. The assessed Dalek 4.1.3 profile is selected by the Agave 4.4.2 release lock and authenticated published crates."
+    },
+    "assessed": {
+      "token_program": {
+        "repository": "https://github.com/solana-program/token-2022",
+        "revision": "8867f751c0f69367ba03af4f85510b5611989491",
+        "package_version": "11.1.0",
+        "manifest_url": "https://github.com/solana-program/token-2022/blob/8867f751c0f69367ba03af4f85510b5611989491/program/Cargo.toml#L3",
+        "manifest_sha256": "22ec9acad6e1822011cc56e86ac57ad34f4108790ec22d720a53512fd18da627",
+        "source_attribution": "Matching authority-listed third-party build attestation; not locally reproduced"
+      },
+      "sigma_sdk": {
+        "repository": "https://github.com/solana-program/zk-elgamal-proof",
+        "revision": "509d67bb656a61f1be121a66afebb4338401ffb0",
+        "package_version": "8.0.1",
+        "source_subdirectory": "zk-sdk",
+        "source_matches_published_crate": true,
+        "archive_checksum_matches_agave_lock": true
+      },
+      "runtime_release": {
+        "repository": "https://github.com/anza-xyz/agave",
+        "release": "v4.4.2",
+        "revision": "1def29ed73e3b6ab84dae0a0df02658b412ae67a",
+        "tag_resolution": {
+          "url": "https://api.github.com/repos/anza-xyz/agave/git/ref/tags/v4.4.2",
+          "sha256": "c5b78f0636cbb65bb486852f6129a49f28dde920cf7ed71d0e88cdfd363bb936",
+          "bytes": 329,
+          "retrieved_at_utc": "2026-12-02T11:58:00.169710+00:00",
+          "retrieved_at_pacific": "2026-12-02T03:58:00.169710-08:00"
+        },
+        "cargo_lock": {
+          "url": "https://raw.githubusercontent.com/anza-xyz/agave/1def29ed73e3b6ab84dae0a0df02658b412ae67a/Cargo.lock",
+          "sha256": "b1a9d09e8c34be62f0ed88b6b54872138bdcbb2b3820d5100198caf0f0822951",
+          "bytes": 318750,
+          "retrieved_at_utc": "2026-12-02T11:54:29.453600+00:00",
+          "retrieved_at_pacific": "2026-12-02T03:54:29.453600-08:00"
+        },
+        "builtin_source": {
+          "url": "https://raw.githubusercontent.com/anza-xyz/agave/1def29ed73e3b6ab84dae0a0df02658b412ae67a/programs/zk-elgamal-proof/src/lib.rs",
+          "sha256": "ec04d6f2bd4f000004ef211099fd8f3369f1b4dfdc53e90521117be004773c3e",
+          "bytes": 14644,
+          "retrieved_at_utc": "2026-12-02T11:54:29.648318+00:00",
+          "retrieved_at_pacific": "2026-12-02T03:54:29.648318-08:00"
+        },
+        "basis": "Both observed RPC nodes report 4.4.2; the immutable standard-release lock selects the published SDK 8.0.1 package."
+      }
+    }
+  },
+  "mainnet": {
+    "genesis_hash": "5eykt4UsFv8P8NJdTREpY1vzqKqZKvdpKuc147dw2N9d",
+    "account_query_addresses": [
+      "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "DoU57AYuPFu2QU514RktNPG22QhApEjnKxnBcu4BHDTY",
+      "ZkE1Gama1Proof11111111111111111111111111111",
+      "zkdoVwnSFnSLtGJG7irJPEYUpmb4i7sGMGcnN6T9rnC",
+      "zkexuyPRdyTVbZqEAREueqL2xvvoBhRgth9xGSc1tMN"
+    ],
+    "rpc_observations": [
+      {
+        "endpoint": "https://api.mainnet-beta.solana.com",
+        "method": "getMultipleAccounts",
+        "query_config": {
+          "encoding": "base64",
+          "commitment": "finalized"
+        },
+        "retrieved_at_utc": "2026-12-02T11:55:41.404141+00:00",
+        "retrieved_at_pacific": "2026-12-02T03:55:41.404141-08:00",
+        "context": {
+          "apiVersion": "4.4.2",
+          "slot": 476559387
+        },
+        "response_sha256": "38779b8a6ecfc9ace74d4825d1f58e2c032fb203197570adf9354c2ca81536f4",
+        "reported_version": {
+          "feature-set": 2681577653,
+          "solana-core": "4.4.2"
+        },
+        "version_response_sha256": "93f3f0aff7d8347f88ba79d7f9c36f561bfbe0d2f75768afed8dfd569c227878",
+        "genesis_response_sha256": "072c547ad3321ad6379bf249c218bcf112eaa3bd0138f07ace4077db1785a37d",
+        "programdata_returned_data_length": 1382061,
+        "programdata_returned_data_sha256": "babc437405bea7f9d4083097a7266db84de58330bdc41c2b54f1f4e4c66aaa94"
+      },
+      {
+        "endpoint": "https://solana-rpc.publicnode.com",
+        "method": "getMultipleAccounts",
+        "query_config": {
+          "encoding": "base64",
+          "commitment": "finalized",
+          "dataSlice": {
+            "offset": 0,
+            "length": 45
+          }
+        },
+        "retrieved_at_utc": "2026-12-02T11:55:42.919736+00:00",
+        "retrieved_at_pacific": "2026-12-02T03:55:42.919736-08:00",
+        "context": {
+          "apiVersion": "4.4.2",
+          "slot": 476559394
+        },
+        "response_sha256": "8158e27e71d296af247e2d171d0efd46009bf2d06154767796631750eeb7c65d",
+        "reported_version": {
+          "feature-set": 2681577653,
+          "solana-core": "4.4.2"
+        },
+        "version_response_sha256": "93f3f0aff7d8347f88ba79d7f9c36f561bfbe0d2f75768afed8dfd569c227878",
+        "genesis_response_sha256": "072c547ad3321ad6379bf249c218bcf112eaa3bd0138f07ace4077db1785a37d",
+        "programdata_returned_data_length": 45,
+        "programdata_returned_data_sha256": "44e7ffbcb92a5c82a85a0d77699294d89c57daea032fae4491c8522a092a52c0"
+      }
+    ],
+    "program_account": {
+      "address": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "owner": "BPFLoaderUpgradeab1e11111111111111111111111",
+      "executable": true,
+      "space": 36,
+      "lamports": 75027702,
+      "data_length": 36,
+      "data_sha256": "bae3e5d63e30c0c3e6fe788b9e027bf003ca5e5bb46d3a9627e034bb3002ea5c",
+      "loader_state_variant": 2,
+      "programdata_address": "DoU57AYuPFu2QU514RktNPG22QhApEjnKxnBcu4BHDTY"
+    },
+    "programdata_account": {
+      "address": "DoU57AYuPFu2QU514RktNPG22QhApEjnKxnBcu4BHDTY",
+      "owner": "BPFLoaderUpgradeab1e11111111111111111111111",
+      "executable": false,
+      "space": 1382061,
+      "lamports": 7021520120,
+      "data_length": 1382061,
+      "data_sha256": "babc437405bea7f9d4083097a7266db84de58330bdc41c2b54f1f4e4c66aaa94",
+      "loader_state_variant": 3,
+      "last_upgrade_slot": 460497271,
+      "authority_option": 1,
+      "upgrade_authority": "AeLmXCbPaQHGWRLr2saFsEVfmMNuKnxRAbWCT9P5twgz",
+      "artifact_offset": 45,
+      "artifact_allocated_length": 1382016,
+      "artifact_allocated_sha256": "15a2e615a42e20f31714bbaaee43002ae6f1cda2e8d7118243117ab3c1342e2d",
+      "trailing_zero_stripped_length": 611041,
+      "trailing_zero_stripped_sha256": "5e888b294bd1941bfc47107a73d5e40bb24fde0d639f69099e7920ad8b6413d9"
+    },
+    "second_provider_confirmation": {
+      "programdata_header_length": 45,
+      "programdata_header_sha256": "44e7ffbcb92a5c82a85a0d77699294d89c57daea032fae4491c8522a092a52c0",
+      "last_upgrade_slot": 460497271,
+      "upgrade_authority": "AeLmXCbPaQHGWRLr2saFsEVfmMNuKnxRAbWCT9P5twgz",
+      "scope": "Header and account metadata confirmed independently; the second provider did not supply the complete artifact in this capture."
+    },
+    "native_builtin": {
+      "address": "ZkE1Gama1Proof11111111111111111111111111111",
+      "owner": "NativeLoader1111111111111111111111111111111",
+      "executable": true,
+      "space": 24,
+      "lamports": 1,
+      "data_length": 24,
+      "data_sha256": "823847f35c17abb45e5a2ac63f3465cfb1a940ed4463d6c5cd511c430bd04aec",
+      "builtin_label": "zk_elgamal_proof_program"
+    },
+    "feature_accounts": [
+      {
+        "name": "disable_zk_elgamal_proof_program",
+        "address": "zkdoVwnSFnSLtGJG7irJPEYUpmb4i7sGMGcnN6T9rnC",
+        "owner": "Feature111111111111111111111111111111111111",
+        "executable": false,
+        "space": 9,
+        "lamports": 953520,
+        "data_length": 9,
+        "data_sha256": "14dfaede6805daab8920a09e305b9b936f333b5c14e90b005f17be831fe5bba7",
+        "option_tag": 1,
+        "activated_at_slot": 347760000,
+        "second_provider_data_sha256": "14dfaede6805daab8920a09e305b9b936f333b5c14e90b005f17be831fe5bba7"
+      },
+      {
+        "name": "reenable_zk_elgamal_proof_program",
+        "address": "zkexuyPRdyTVbZqEAREueqL2xvvoBhRgth9xGSc1tMN",
+        "owner": "Feature111111111111111111111111111111111111",
+        "executable": false,
+        "space": 9,
+        "lamports": 953520,
+        "data_length": 9,
+        "data_sha256": "027cd375756cb0acb4819488fdd27845b8f9966b5dfddadc75a38007b79caaf0",
+        "option_tag": 1,
+        "activated_at_slot": 424224000,
+        "second_provider_data_sha256": "027cd375756cb0acb4819488fdd27845b8f9966b5dfddadc75a38007b79caaf0"
+      }
+    ],
+    "feature_condition": {
+      "source_url": "https://github.com/anza-xyz/agave/blob/1def29ed73e3b6ab84dae0a0df02658b412ae67a/programs/zk-elgamal-proof/src/lib.rs#L175",
+      "reject_when": "disable_zk_elgamal_proof_program && !reenable_zk_elgamal_proof_program",
+      "reject_on_recorded_feature_states": false
+    },
+    "block_times": [
+      {
+        "slot": 427147035,
+        "unix_seconds": 1781729878,
+        "utc": "2026-06-17T20:57:58+00:00",
+        "pacific": "2026-06-17T13:57:58-07:00",
+        "response_sha256": "2e4b9c6064e2c36e5b245b7c66c548712fd4ecb7461e944f21e47e0b2e19fccc"
+      },
+      {
+        "slot": 460497271,
+        "unix_seconds": 1792769994,
+        "utc": "2026-10-23T15:39:54+00:00",
+        "pacific": "2026-10-23T08:39:54-07:00",
+        "response_sha256": "51eb7ecbd5f9e99d8628f7b0548ca1d1119ed6599901c90512fd6258d06c2d5a"
+      },
+      {
+        "slot": 347760000,
+        "unix_seconds": 1750313233,
+        "utc": "2025-06-19T06:07:13+00:00",
+        "pacific": "2025-06-18T23:07:13-07:00",
+        "response_sha256": "fb24a2a1256c46a3e8154ce872d333f14ba022e3e9b4465c19e36fbbe021f6ea"
+      },
+      {
+        "slot": 424224000,
+        "unix_seconds": 1780568287,
+        "utc": "2026-06-04T10:18:07+00:00",
+        "pacific": "2026-06-04T03:18:07-07:00",
+        "response_sha256": "5575095c25495f5011481141e86c2b5ce749d6bf9de31810faa2cc3805500d97"
+      }
+    ],
+    "artifact_hash_method": "Decode upgradeable ProgramData; artifact begins after 45 metadata bytes. Record both allocated artifact hash and hash after stripping trailing zero bytes. The latter is compared with the build service."
+  },
+  "token_build_attribution": {
+    "requests": [
+      {
+        "url": "https://verify.osec.io/status/TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+        "retrieved_at_utc": "2026-12-02T11:55:43.346001+00:00",
+        "retrieved_at_pacific": "2026-12-02T03:55:43.346001-08:00",
+        "response_sha256": "b787471d3198cc29d86a5042a4d7d289ed1ccf9af8b4eab96b1a69d8921d376f",
+        "ignored_raw_evidence_id": "osec-status-20261202"
+      },
+      {
+        "url": "https://verify.osec.io/status-all/TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+        "retrieved_at_utc": "2026-12-02T11:55:43.727869+00:00",
+        "retrieved_at_pacific": "2026-12-02T03:55:43.727869-08:00",
+        "response_sha256": "a0c57d7f9ca021ecd5d7b2617c6aaf6e5eeffb2815d545f6502916701e5664fc",
+        "ignored_raw_evidence_id": "osec-status-all-20261202"
+      }
+    ],
+    "selected_status_all_record": {
+      "signer": "AeLmXCbPaQHGWRLr2saFsEVfmMNuKnxRAbWCT9P5twgz",
+      "is_verified": true,
+      "on_chain_hash": "5e888b294bd1941bfc47107a73d5e40bb24fde0d639f69099e7920ad8b6413d9",
+      "executable_hash": "5e888b294bd1941bfc47107a73d5e40bb24fde0d639f69099e7920ad8b6413d9",
+      "repo_url": "https://github.com/solana-program/token-2022/tree/8867f751c0f69367ba03af4f85510b5611989491",
+      "commit": "8867f751c0f69367ba03af4f85510b5611989491",
+      "last_verified_at": "2026-10-23T15:43:22.904525",
+      "is_frozen": false,
+      "is_closed": false
+    },
+    "listed_signer_matches_observed_upgrade_authority": true,
+    "both_service_hashes_match_independently_fetched_artifact": true,
+    "excluded_unverified_records": 3,
+    "independent_build_reproduction": false,
+    "independent_attestation_signature_validation": false,
+    "last_verified_at_timezone": "The service field is preserved literally and has no timezone suffix."
+  },
+  "source_archives": [
+    {
+      "id": "token-2022-11.1.0",
+      "url": "https://codeload.github.com/solana-program/token-2022/tar.gz/8867f751c0f69367ba03af4f85510b5611989491",
+      "sha256": "efd88da738597b3e37d55b179e16e6cf1a48a8c3a4c44b0c5abd21c862343485",
+      "bytes": 1708066,
+      "retrieved_at_utc": "2026-12-02T11:55:05.157630+00:00",
+      "retrieved_at_pacific": "2026-12-02T03:55:05.157630-08:00"
+    },
+    {
+      "id": "solana-zk-sdk-8.0.1",
+      "url": "https://static.crates.io/crates/solana-zk-sdk/solana-zk-sdk-8.0.1.crate",
+      "sha256": "a18fd5e2a38748586f3e91010ab21acc3d3c10e1f64848b5d1e8943ac3f2ca70",
+      "bytes": 2316308,
+      "retrieved_at_utc": "2026-12-02T11:54:29.265440+00:00",
+      "retrieved_at_pacific": "2026-12-02T03:54:29.265440-08:00"
+    }
+  ],
+  "scope": "Nine direct sigma verifiers from SDK 8.0.1 and selected Dalek 4.1.3 serial/u64 operations. Token handlers, builtin account processing and deployed execution correspondence have separate verification boundaries.",
+  "validation_receipt": {
+    "path": "Token2022Verification/Evidence/zk-verifier-validation.json",
+    "sha256": "8ded60f176a550cb12a01a2afe94ec443a39df122f5dc1077c52857e3a67918f"
+  }
+}

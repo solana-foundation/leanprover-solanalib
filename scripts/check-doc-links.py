@@ -8,13 +8,14 @@ import re
 from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parent.parent
-EXCLUDED = {'.lake', '.git', '__pycache__', 'rust', 'corpus'}
+EXCLUDED = {'.lake', '.git', '__pycache__', 'target', 'rust', 'corpus'}
 
 
 def main():
     checked = 0
     errors = []
-    for base in [ROOT / 'README.md', ROOT / 'CONTRIBUTING.md', ROOT / 'docs', ROOT / 'packages',
+    for base in [ROOT / 'README.md', ROOT / 'NOTICE.md', ROOT / 'CONTRIBUTING.md',
+                 ROOT / 'docs', ROOT / 'packages', ROOT / 'Math', ROOT / 'Token2022Verification',
                  ROOT / 'tools/runtime-conformance', ROOT / 'tools/library-conformance']:
         files = [base] if base.is_file() else sorted(base.rglob('*.md'))
         for source in files:

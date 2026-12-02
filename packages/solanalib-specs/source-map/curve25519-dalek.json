@@ -1,0 +1,299 @@
+{
+  "abstractions": {
+    "library::curve25519_dalek": {
+      "order": 174,
+      "modules": {
+        "Solanalib.Specs.Curve25519Dalek": "dac2620e96e8658191d79beac6db2bb50da483e1673e0b595b71b5fa410d20b2",
+        "Solanalib.Specs.Curve25519Dalek.Capabilities": "0449ac8ce9919ea952cfeb09b0ea2fbfef0b0eb27e9be4a6e07769c522831f99",
+        "Solanalib.Specs.Curve25519Dalek.ConstantTimeStraus": "4e45398cd7832efb7070ea6440097301080fa40abc1cb5e46a456ea4bffff002",
+        "Solanalib.Specs.Curve25519Dalek.Contracts": "bd49fc6debadd6fbb9dfc759ddb9947be8711d2c0897d17b68f70d131a0239de",
+        "Solanalib.Specs.Curve25519Dalek.CurveModels": "9f670e30b805f194661d4191fb2fa2c1266da1037c36e87054eb545b50955ebb",
+        "Solanalib.Specs.Curve25519Dalek.Field": "6a4129e3bea4d83239f864cce5b61674ce572b5597ef560d37c5088199d168ed",
+        "Solanalib.Specs.Curve25519Dalek.FieldElement51": "524ae2cb7c2d61c0c69ada3aa2cd0416a9ab8852e731eab97f012f52d9f00449",
+        "Solanalib.Specs.Curve25519Dalek.LookupTable": "b4d76b954a3fa8d7307611c0a5d36f23637049263563cd3579d268e9866d6666",
+        "Solanalib.Specs.Curve25519Dalek.NafLookupTable": "723e5ba4eb51d68dbd140fbe61fab19e8c7966740e3a9ce02fea8697c5ec45bb",
+        "Solanalib.Specs.Curve25519Dalek.Ristretto": "341107d69bc220eeb3677787f7d1788b3eeefeacb9af3397bc21761ad26aba01",
+        "Solanalib.Specs.Curve25519Dalek.RistrettoMsm": "663dca6b9b44c08323b630bdeb1a337ec186c07487ea4b97712f03576f9cdbcd",
+        "Solanalib.Specs.Curve25519Dalek.RistrettoOperations": "5935b75d2fd969db7325218546d6c98085440fb8c903e3f9734bf8cc08314395",
+        "Solanalib.Specs.Curve25519Dalek.Scalar": "e3f504bb0d8c7c5a7b872edbb2c133132b1ec62bc08445f5dc4c5b3a3b5f48c7",
+        "Solanalib.Specs.Curve25519Dalek.Scalar52": "973d1df47cfdf7b9ca7009c9e9bda83215f1bd984d9d0f2eb1185018c52a3641",
+        "Solanalib.Specs.Curve25519Dalek.ScalarConstructors": "7717a1c6c6cbe11f759b13555b01102f9782db1005f18510906b67d1ee892281",
+        "Solanalib.Specs.Curve25519Dalek.ScalarNaf": "0250c1a66aad4fc87132ecd88a790d2c47ac5e2501856defab90e83ffceb8a30",
+        "Solanalib.Specs.Curve25519Dalek.ScalarRadix16": "648cb67006733b9d592de4cd41c8025e03938d2ca9ea73c92d2fedeaa19ef472",
+        "Solanalib.Specs.Curve25519Dalek.Straus": "cfd7467b7fd706f850f5ccf694116307c381f56c8b8ae82f09813d3a13d86149",
+        "Solanalib.Specs.Curve25519Dalek.StrausGeneric": "24dfdcfd769a755ff1480eee1bffeffbbffc9bc5cb980f1b09e9ba3f158b5433",
+        "Solanalib.Specs.Curve25519Dalek.VariableBase": "6a5127734384276be21184ff3c3609a6bd13882e7286effb8d604281795ac2e1"
+      },
+      "source_ids": [
+        "functional-zk::curve25519-dalek-4.1.3::src/scalar.rs",
+        "functional-zk::curve25519-dalek-4.1.3::src/backend/serial/u64/scalar.rs",
+        "functional-zk::curve25519-dalek-4.1.3::src/backend/serial/u64/constants.rs",
+        "functional-zk::curve25519-dalek-4.1.3::src/backend/serial/u64/field.rs",
+        "functional-zk::curve25519-dalek-4.1.3::src/field.rs",
+        "functional-zk::curve25519-dalek-4.1.3::src/backend/serial/curve_models/mod.rs",
+        "functional-zk::curve25519-dalek-4.1.3::src/edwards.rs",
+        "functional-zk::curve25519-dalek-4.1.3::src/window.rs",
+        "functional-zk::curve25519-dalek-4.1.3::src/backend/serial/scalar_mul/straus.rs",
+        "functional-zk::curve25519-dalek-4.1.3::src/ristretto.rs",
+        "functional-zk::curve25519-dalek-4.1.3::src/backend/mod.rs",
+        "functional-zk::curve25519-dalek-4.1.3::src/traits.rs",
+        "functional-zk::curve25519-dalek-4.1.3::src/backend/serial/scalar_mul/variable_base.rs"
+      ],
+      "argument": "@review:source-notes/functional-zk-verifiers.md#review-9647e4b7109e3783",
+      "limitations": ["@text:1c1e88dddd6a5ba7"]
+    }
+  },
+  "packages": {
+    "curve25519-dalek-4.1.3": {
+      "order": 143,
+      "repository": "https://github.com/dalek-cryptography/curve25519-dalek",
+      "revision": "5312a0311ec40df95be953eacfa8a11b9a34bc54",
+      "path_prefix": "curve25519-dalek/"
+    }
+  },
+  "interfaces": {
+    "functional-zk::curve25519-dalek-4.1.3::src/scalar.rs": {
+      "order": 593,
+      "crate": "curve25519-dalek-4.1.3",
+      "path": "src/scalar.rs",
+      "sha256": "d60cd7ef2ef08072f9e073a43b3485a631dc732daf22054cceff00f96afaa4af"
+    },
+    "functional-zk::curve25519-dalek-4.1.3::src/backend/serial/u64/scalar.rs": {
+      "order": 594,
+      "crate": "curve25519-dalek-4.1.3",
+      "path": "src/backend/serial/u64/scalar.rs",
+      "sha256": "0926d7e50c7477ceb300f66c49f44c53c56597fcbd7083ba36f965b6e7a2301d"
+    },
+    "functional-zk::curve25519-dalek-4.1.3::src/backend/serial/u64/constants.rs": {
+      "order": 595,
+      "crate": "curve25519-dalek-4.1.3",
+      "path": "src/backend/serial/u64/constants.rs",
+      "sha256": "fa72dc113456cfbe5d34f144e89e1bbe2976b1016b09a278fe1e4b3fda57ab6f"
+    },
+    "functional-zk::curve25519-dalek-4.1.3::src/backend/serial/u64/field.rs": {
+      "order": 599,
+      "crate": "curve25519-dalek-4.1.3",
+      "path": "src/backend/serial/u64/field.rs",
+      "sha256": "a4e90b018c235852da117db1bb87e62a2bbe75725e52c16462705a9c0a25e977"
+    },
+    "functional-zk::curve25519-dalek-4.1.3::src/field.rs": {
+      "order": 600,
+      "crate": "curve25519-dalek-4.1.3",
+      "path": "src/field.rs",
+      "sha256": "75fa7d6055d1f19aa9e4a2d231c6f2d4a74dfa62f0eb7e49a40b45462f709a01"
+    },
+    "functional-zk::curve25519-dalek-4.1.3::src/backend/serial/curve_models/mod.rs": {
+      "order": 601,
+      "crate": "curve25519-dalek-4.1.3",
+      "path": "src/backend/serial/curve_models/mod.rs",
+      "sha256": "ac3a6e25659ee804e55064d87010ab69af80a78a149d05796fa3d9e5c5fb0b62"
+    },
+    "functional-zk::curve25519-dalek-4.1.3::src/edwards.rs": {
+      "order": 602,
+      "crate": "curve25519-dalek-4.1.3",
+      "path": "src/edwards.rs",
+      "sha256": "28014a3b0d1b4a4502eea90e812653a6cb6c01b77a9921719a422f808b7a9bbb"
+    },
+    "functional-zk::curve25519-dalek-4.1.3::src/window.rs": {
+      "order": 603,
+      "crate": "curve25519-dalek-4.1.3",
+      "path": "src/window.rs",
+      "sha256": "2124ce6436f9c9b753605c406de00443002a9f2c81cf2a24cbd0df0f7885f219"
+    },
+    "functional-zk::curve25519-dalek-4.1.3::src/backend/serial/scalar_mul/straus.rs": {
+      "order": 604,
+      "crate": "curve25519-dalek-4.1.3",
+      "path": "src/backend/serial/scalar_mul/straus.rs",
+      "sha256": "92040d722c6771c3f90c8c86621f5ef9239e1bec237750d2f39c311d5cb7463b"
+    },
+    "functional-zk::curve25519-dalek-4.1.3::src/ristretto.rs": {
+      "order": 605,
+      "crate": "curve25519-dalek-4.1.3",
+      "path": "src/ristretto.rs",
+      "sha256": "ea4f8f8c3785a8ccf17013610582a8c73d59c60693cf5a6298030a10c142c352"
+    },
+    "functional-zk::curve25519-dalek-4.1.3::src/backend/mod.rs": {
+      "order": 606,
+      "crate": "curve25519-dalek-4.1.3",
+      "path": "src/backend/mod.rs",
+      "sha256": "0a9c9afa3e88ee691a344460b76078a884d7a3cc722223cc95e62f4de235379d"
+    },
+    "functional-zk::curve25519-dalek-4.1.3::src/traits.rs": {
+      "order": 607,
+      "crate": "curve25519-dalek-4.1.3",
+      "path": "src/traits.rs",
+      "sha256": "67dc6e016c53c69225200a8cd2e76f152783d23149a11b7306f5de7cff37d92c"
+    },
+    "functional-zk::curve25519-dalek-4.1.3::src/backend/serial/scalar_mul/variable_base.rs": {
+      "order": 619,
+      "crate": "curve25519-dalek-4.1.3",
+      "path": "src/backend/serial/scalar_mul/variable_base.rs",
+      "sha256": "b9bc69189d5a9339a4c05882b736ac65176b6e98eb93008bc5e200b090e386b6"
+    }
+  },
+  "models": {
+    "curve25519-dalek::scalar::Scalar::from_bytes_mod_order": {
+      "order": 599,
+      "contract": "Solanalib.Specs.Curve25519Dalek.Scalar.from_bytes_mod_order_contract",
+      "witness_kind": "RealizedBy",
+      "kind": "partial",
+      "assumptions": ["@text:ccead41fb3e8a66a"],
+      "model_gaps": ["@text:1c1e88dddd6a5ba7"],
+      "remaining_requirements": ["@text:b2e28b2f0f33c1cc"]
+    },
+    "curve25519-dalek::scalar::Scalar::from_bytes_mod_order_wide": {
+      "order": 600,
+      "contract": "Solanalib.Specs.Curve25519Dalek.Scalar.from_bytes_mod_order_wide_contract",
+      "witness_kind": "RealizedBy",
+      "kind": "partial",
+      "assumptions": ["@text:ccead41fb3e8a66a"],
+      "model_gaps": ["@text:1c1e88dddd6a5ba7"],
+      "remaining_requirements": ["@text:b2e28b2f0f33c1cc"]
+    },
+    "curve25519-dalek::scalar::Scalar::from_canonical_bytes": {
+      "order": 601,
+      "contract": "Solanalib.Specs.Curve25519Dalek.Scalar.from_canonical_bytes_contract",
+      "witness_kind": "RealizedBy",
+      "kind": "partial",
+      "assumptions": ["@text:ccead41fb3e8a66a"],
+      "model_gaps": ["@text:1c1e88dddd6a5ba7"],
+      "remaining_requirements": ["@text:b2e28b2f0f33c1cc"]
+    },
+    "curve25519-dalek::scalar::Scalar::add": {
+      "order": 602,
+      "contract": "Solanalib.Specs.Curve25519Dalek.Scalar.add_contract",
+      "witness_kind": "RealizedBy",
+      "kind": "partial",
+      "assumptions": ["@text:ccead41fb3e8a66a"],
+      "model_gaps": ["@text:1c1e88dddd6a5ba7"],
+      "remaining_requirements": ["@text:b2e28b2f0f33c1cc"]
+    },
+    "curve25519-dalek::scalar::Scalar::sub": {
+      "order": 603,
+      "contract": "Solanalib.Specs.Curve25519Dalek.Scalar.sub_contract",
+      "witness_kind": "RealizedBy",
+      "kind": "partial",
+      "assumptions": ["@text:ccead41fb3e8a66a"],
+      "model_gaps": ["@text:1c1e88dddd6a5ba7"],
+      "remaining_requirements": ["@text:b2e28b2f0f33c1cc"]
+    },
+    "curve25519-dalek::scalar::Scalar::mul": {
+      "order": 604,
+      "contract": "Solanalib.Specs.Curve25519Dalek.Scalar.mul_contract",
+      "witness_kind": "RealizedBy",
+      "kind": "partial",
+      "assumptions": ["@text:ccead41fb3e8a66a"],
+      "model_gaps": ["@text:1c1e88dddd6a5ba7"],
+      "remaining_requirements": ["@text:b2e28b2f0f33c1cc"]
+    },
+    "curve25519-dalek::scalar::Scalar::neg": {
+      "order": 605,
+      "contract": "Solanalib.Specs.Curve25519Dalek.Scalar.neg_contract",
+      "witness_kind": "RealizedBy",
+      "kind": "partial",
+      "assumptions": ["@text:ccead41fb3e8a66a"],
+      "model_gaps": ["@text:1c1e88dddd6a5ba7"],
+      "remaining_requirements": ["@text:b2e28b2f0f33c1cc"]
+    }
+  },
+  "api": {
+    "curve25519-dalek@4.1.3::scalar::Scalar::from_bytes_mod_order": {
+      "order": 791,
+      "source_id": "functional-zk::curve25519-dalek-4.1.3::src/scalar.rs",
+      "line": 237,
+      "anchor_text": "pub fn from_bytes_mod_order(bytes: [u8; 32]) -> Scalar {",
+      "scope": "@review:source-notes/functional-zk-verifiers.md#review-9647e4b7109e3783",
+      "binding_obligations": ["@text:ccead41fb3e8a66a"],
+      "rust_names": ["curve25519_dalek::scalar::Scalar::from_bytes_mod_order"],
+      "models": ["curve25519-dalek::scalar::Scalar::from_bytes_mod_order"],
+      "clients": ["SolanalibTest.Specs.Curve25519Dalek.Scalar.full_width_reduction"]
+    },
+    "curve25519-dalek@4.1.3::scalar::Scalar::from_bytes_mod_order_wide": {
+      "order": 792,
+      "source_id": "functional-zk::curve25519-dalek-4.1.3::src/scalar.rs",
+      "line": 250,
+      "anchor_text": "pub fn from_bytes_mod_order_wide(input: &[u8; 64]) -> Scalar {",
+      "scope": "@review:source-notes/functional-zk-verifiers.md#review-9647e4b7109e3783",
+      "binding_obligations": ["@text:ccead41fb3e8a66a"],
+      "rust_names": ["curve25519_dalek::scalar::Scalar::from_bytes_mod_order_wide"],
+      "models": ["curve25519-dalek::scalar::Scalar::from_bytes_mod_order_wide"],
+      "clients": [
+        "SolanalibTest.Specs.Curve25519Dalek.Scalar.wide_full_width_reduction",
+        "SolanalibTest.Specs.Curve25519Dalek.Scalar.wide_split_boundary"
+      ]
+    },
+    "curve25519-dalek@4.1.3::scalar::Scalar::from_canonical_bytes": {
+      "order": 793,
+      "source_id": "functional-zk::curve25519-dalek-4.1.3::src/scalar.rs",
+      "line": 261,
+      "anchor_text": "pub fn from_canonical_bytes(bytes: [u8; 32]) -> CtOption<Scalar> {",
+      "scope": "@review:source-notes/functional-zk-verifiers.md#review-9647e4b7109e3783",
+      "binding_obligations": ["@text:ccead41fb3e8a66a"],
+      "rust_names": ["curve25519_dalek::scalar::Scalar::from_canonical_bytes"],
+      "models": ["curve25519-dalek::scalar::Scalar::from_canonical_bytes"],
+      "clients": [
+        "SolanalibTest.Specs.Curve25519Dalek.Scalar.zero_is_canonical",
+        "SolanalibTest.Specs.Curve25519Dalek.Scalar.order_minus_one_is_canonical",
+        "SolanalibTest.Specs.Curve25519Dalek.Scalar.order_is_not_canonical",
+        "SolanalibTest.Specs.Curve25519Dalek.Scalar.high_bit_is_not_canonical"
+      ]
+    },
+    "curve25519-dalek@4.1.3::scalar::Scalar::add": {
+      "order": 794,
+      "source_id": "functional-zk::curve25519-dalek-4.1.3::src/scalar.rs",
+      "line": 343,
+      "anchor_text": "fn add(self, _rhs: &'b Scalar) -> Scalar {",
+      "scope": "@review:source-notes/functional-zk-verifiers.md#review-9647e4b7109e3783",
+      "binding_obligations": ["@text:ccead41fb3e8a66a"],
+      "rust_names": ["<&curve25519_dalek::scalar::Scalar as core::ops::Add<&curve25519_dalek::scalar::Scalar>>::add"],
+      "models": ["curve25519-dalek::scalar::Scalar::add"],
+      "clients": ["SolanalibTest.Specs.Curve25519Dalek.Scalar.add_wraps_at_order"]
+    },
+    "curve25519-dalek@4.1.3::scalar::Scalar::sub": {
+      "order": 795,
+      "source_id": "functional-zk::curve25519-dalek-4.1.3::src/scalar.rs",
+      "line": 363,
+      "anchor_text": "fn sub(self, rhs: &'b Scalar) -> Scalar {",
+      "scope": "@review:source-notes/functional-zk-verifiers.md#review-9647e4b7109e3783",
+      "binding_obligations": ["@text:ccead41fb3e8a66a"],
+      "rust_names": ["<&curve25519_dalek::scalar::Scalar as core::ops::Sub<&curve25519_dalek::scalar::Scalar>>::sub"],
+      "models": ["curve25519-dalek::scalar::Scalar::sub"],
+      "clients": ["SolanalibTest.Specs.Curve25519Dalek.Scalar.subtract_one_from_zero"]
+    },
+    "curve25519-dalek@4.1.3::scalar::Scalar::mul": {
+      "order": 796,
+      "source_id": "functional-zk::curve25519-dalek-4.1.3::src/scalar.rs",
+      "line": 325,
+      "anchor_text": "fn mul(self, _rhs: &'b Scalar) -> Scalar {",
+      "scope": "@review:source-notes/functional-zk-verifiers.md#review-9647e4b7109e3783",
+      "binding_obligations": ["@text:ccead41fb3e8a66a"],
+      "rust_names": ["<&curve25519_dalek::scalar::Scalar as core::ops::Mul<&curve25519_dalek::scalar::Scalar>>::mul"],
+      "models": ["curve25519-dalek::scalar::Scalar::mul"],
+      "clients": [
+        "SolanalibTest.Specs.Curve25519Dalek.Scalar.minus_one_squared",
+        "SolanalibTest.Specs.Curve25519Dalek.Scalar.mixed_limb_product",
+        "SolanalibTest.Specs.Curve25519Dalek.Scalar.multiplication_rejects_wrong_value"
+      ]
+    },
+    "curve25519-dalek@4.1.3::scalar::Scalar::neg": {
+      "order": 797,
+      "source_id": "functional-zk::curve25519-dalek-4.1.3::src/scalar.rs",
+      "line": 375,
+      "anchor_text": "fn neg(self) -> Scalar {",
+      "scope": "@review:source-notes/functional-zk-verifiers.md#review-9647e4b7109e3783",
+      "binding_obligations": ["@text:ccead41fb3e8a66a"],
+      "rust_names": ["<&curve25519_dalek::scalar::Scalar as core::ops::Neg>::neg"],
+      "models": ["curve25519-dalek::scalar::Scalar::neg"],
+      "clients": ["SolanalibTest.Specs.Curve25519Dalek.Scalar.negation_reduces_first"]
+    }
+  },
+  "applicability": {
+    "curve25519-dalek::scalar::Scalar::from_bytes_mod_order": {"order": 599, "profiles": []},
+    "curve25519-dalek::scalar::Scalar::from_bytes_mod_order_wide": {"order": 600, "profiles": []},
+    "curve25519-dalek::scalar::Scalar::from_canonical_bytes": {"order": 601, "profiles": []},
+    "curve25519-dalek::scalar::Scalar::add": {"order": 602, "profiles": []},
+    "curve25519-dalek::scalar::Scalar::sub": {"order": 603, "profiles": []},
+    "curve25519-dalek::scalar::Scalar::mul": {"order": 604, "profiles": []},
+    "curve25519-dalek::scalar::Scalar::neg": {"order": 605, "profiles": []}
+  }
+}

@@ -1,0 +1,588 @@
+{
+  "schema_version": 1,
+  "scope": "Current Lean implementation, mathematical proof, test-driver and Rust harness source files for the nine sigma verifiers and selected Dalek operations.",
+  "lean_modules": 134,
+  "rust_sources": 11,
+  "sources": [
+    {
+      "path": "Math/Solanalib/Math/Curve25519Dalek.lean",
+      "sha256": "5978f67ce828ba6339fc3e17ed84d7f82341ad983745a28378e992dbbe719c4b"
+    },
+    {
+      "path": "Math/Solanalib/Math/Curve25519Dalek/Basic.lean",
+      "sha256": "fbfd490522a232d558ba4031e544b620747e7569e8d64a784d9e59057d599d00"
+    },
+    {
+      "path": "Math/Solanalib/Math/Curve25519Dalek/ConstantTimeStraus.lean",
+      "sha256": "bca9fb25fccc88748bbdf4875b1fee139d95edf9629a2f32ce8489d8acf9e060"
+    },
+    {
+      "path": "Math/Solanalib/Math/Curve25519Dalek/CoordinateAddition.lean",
+      "sha256": "04f5a8f0ee6bb4a680dd2231432cfff1baf8667bd536e86d16fc72ec0d90a19a"
+    },
+    {
+      "path": "Math/Solanalib/Math/Curve25519Dalek/CoordinateBridge.lean",
+      "sha256": "5b2ce476c1ba5ec96e86aa706a329e545ba392bb4fb5731a6408ff143073913f"
+    },
+    {
+      "path": "Math/Solanalib/Math/Curve25519Dalek/CoordinateDoubling.lean",
+      "sha256": "f4e90362e544fec6528a3b6a194996ed772c36072147f7db985c5507165a7fc3"
+    },
+    {
+      "path": "Math/Solanalib/Math/Curve25519Dalek/Edwards/Basepoint.lean",
+      "sha256": "3ef1c025c675b877b73465628040415d36898d7af8e38caded724f398a2188a8"
+    },
+    {
+      "path": "Math/Solanalib/Math/Curve25519Dalek/Edwards/Curve.lean",
+      "sha256": "fe4e6da5e4e68f4dd828fbf1ae934c143bde6c44ade689572c4f2bf13ae67c9c"
+    },
+    {
+      "path": "Math/Solanalib/Math/Curve25519Dalek/Edwards/EightTorsion.lean",
+      "sha256": "ff2379951bc9f50e7aca7ac12e7105e81fc64fecc821cef979ede99313ba6ece"
+    },
+    {
+      "path": "Math/Solanalib/Math/Curve25519Dalek/Edwards/Halving.lean",
+      "sha256": "5f7b9a4c62cb99e38b5f94c668f28ef071e5ea559ad976642def37758a66d181"
+    },
+    {
+      "path": "Math/Solanalib/Math/Curve25519Dalek/Edwards/Order.lean",
+      "sha256": "3d00232d97590e70ad0651c590601b805bda0ee2f0190bfbc2b9176310a5b637"
+    },
+    {
+      "path": "Math/Solanalib/Math/Curve25519Dalek/Edwards/Projective.lean",
+      "sha256": "7448222b207e09a5269a68009b5689f109d46fd3c38dbd75ceb8d2e0c735ab95"
+    },
+    {
+      "path": "Math/Solanalib/Math/Curve25519Dalek/FieldArithmetic.lean",
+      "sha256": "445798a08374db08b5bbd48fcb13cd5f1685a0a560a316c928ad99f91b376b22"
+    },
+    {
+      "path": "Math/Solanalib/Math/Curve25519Dalek/FieldBridge.lean",
+      "sha256": "ba2a04843503c3561d4651260de4d1b614b79901d52710853a01e4b09fea15b4"
+    },
+    {
+      "path": "Math/Solanalib/Math/Curve25519Dalek/FieldDecoding.lean",
+      "sha256": "b6e2353f6002add793439c8e692330df3a1298fc3f139eb97ae5972a5f5f5d5e"
+    },
+    {
+      "path": "Math/Solanalib/Math/Curve25519Dalek/FieldEncoding.lean",
+      "sha256": "edd13ed8d1851f97919d5cf4f565315644ae3813983dfa6d9b972bc68abe4cef"
+    },
+    {
+      "path": "Math/Solanalib/Math/Curve25519Dalek/FieldLogic.lean",
+      "sha256": "24a213e9b891d1311178e42270f05086d1551f5963ecb913c43ea87b411522ad"
+    },
+    {
+      "path": "Math/Solanalib/Math/Curve25519Dalek/FieldMultiplication.lean",
+      "sha256": "894189f01736034ac1ea28f7ee5cdc48b2ddea498c13a394acd09e1e8d41863c"
+    },
+    {
+      "path": "Math/Solanalib/Math/Curve25519Dalek/FieldPowers.lean",
+      "sha256": "bc35b82b17aeab1e9bffca046637d3c88519b7eb3d254e872ccecc2ca0bc051b"
+    },
+    {
+      "path": "Math/Solanalib/Math/Curve25519Dalek/FieldProduct.lean",
+      "sha256": "7e5c6e95a414c102a278ac1aeaadf1c85972efb0e0bb114c4f590a820468da8d"
+    },
+    {
+      "path": "Math/Solanalib/Math/Curve25519Dalek/FieldSqrt.lean",
+      "sha256": "fe41765006a3d6954aa5573c09bfb9945f83496a5470755d023f6a8589b3afb3"
+    },
+    {
+      "path": "Math/Solanalib/Math/Curve25519Dalek/FieldSqrtComplete.lean",
+      "sha256": "33f56a68a0fbdfca112a021acb19e7b310dd395968c8a2b81ccc5ea29a5203cc"
+    },
+    {
+      "path": "Math/Solanalib/Math/Curve25519Dalek/FieldSquaring.lean",
+      "sha256": "e94f955abbd184411f4343dd57aa336194c047ee1c31efc7c5aac5ca5531771a"
+    },
+    {
+      "path": "Math/Solanalib/Math/Curve25519Dalek/LookupTable.lean",
+      "sha256": "87267f03ec9c0cd58c8b80c962213b6c1e60c23e4d68a05ea85b87f9fd83910d"
+    },
+    {
+      "path": "Math/Solanalib/Math/Curve25519Dalek/NafLookupTable.lean",
+      "sha256": "2fc3e8c25ad8f887ccf9161e0dbbb529f22a96a90813c3e3e600cb038886962a"
+    },
+    {
+      "path": "Math/Solanalib/Math/Curve25519Dalek/PrimeCertSupport/Meta/PrimeCert.lean",
+      "sha256": "a0d5474183b9876daf9e172ca9e3fa8314a21fe0e90fb43e3208b9ec69cd20b0"
+    },
+    {
+      "path": "Math/Solanalib/Math/Curve25519Dalek/PrimeCertSupport/Meta/SmallPrime.lean",
+      "sha256": "56c26b6cfcb87196594320057048d536ccb6a4d5f3dba356717a85a48f4d1e1a"
+    },
+    {
+      "path": "Math/Solanalib/Math/Curve25519Dalek/PrimeCertSupport/Pocklington.lean",
+      "sha256": "732ff594b849a76f24a7bb90e70bc4c8d9c6a3778e7e1ddc6c2135e4c41931d8"
+    },
+    {
+      "path": "Math/Solanalib/Math/Curve25519Dalek/PrimeCertSupport/Pocklington3.lean",
+      "sha256": "b9449613125e9c5bf6b61fa0f95eb3c6409a4fa8fe16e44be35015c3e0e91cfa"
+    },
+    {
+      "path": "Math/Solanalib/Math/Curve25519Dalek/PrimeCertSupport/PowMod.lean",
+      "sha256": "afbc2dd9a443633435c062210b3bf904ac575c29bb8fb0490d4ae941acf917b2"
+    },
+    {
+      "path": "Math/Solanalib/Math/Curve25519Dalek/PrimeCertSupport/PredMod.lean",
+      "sha256": "bf5c68fef7edde5d2cfb6f24168b0cc8a5fd6b92a5ccab0944986c363da10cd2"
+    },
+    {
+      "path": "Math/Solanalib/Math/Curve25519Dalek/PrimeCertSupport/SmallPrimes.lean",
+      "sha256": "12b9e63c84e4b3796781f60ab957546184476ca7bcbfbf695933d03bfdd1595e"
+    },
+    {
+      "path": "Math/Solanalib/Math/Curve25519Dalek/PrimeCerts.lean",
+      "sha256": "8ff283a344533b257d8efafcbd7aa0a2750490b28a9bde1dc0a1a8d4efd2ddf1"
+    },
+    {
+      "path": "Math/Solanalib/Math/Curve25519Dalek/Ristretto/Group.lean",
+      "sha256": "469e8edea467d2e06b76757a14484b978d003918bbc73b939c220fd6cf21eb30"
+    },
+    {
+      "path": "Math/Solanalib/Math/Curve25519Dalek/RistrettoBridge.lean",
+      "sha256": "7482ad2f0bae1812d587024fbf8e74b00f5f8fb63cd4fc77b78cbd5c64385c3e"
+    },
+    {
+      "path": "Math/Solanalib/Math/Curve25519Dalek/RistrettoDecodeGeometry.lean",
+      "sha256": "5afe695dce61e540e48dde748ab5e110e02247eeb258872e767a1dc975f4501f"
+    },
+    {
+      "path": "Math/Solanalib/Math/Curve25519Dalek/RistrettoDecoding.lean",
+      "sha256": "2381fded50691ee8344c86cfce71c2fc89f3c13a3f639539367c06c4d0cb6efa"
+    },
+    {
+      "path": "Math/Solanalib/Math/Curve25519Dalek/RistrettoEncoding.lean",
+      "sha256": "0b6810d4b2bf952ad55e4d08caf0ceb1b00a6b0e9652329e3ff706b7d38d34d8"
+    },
+    {
+      "path": "Math/Solanalib/Math/Curve25519Dalek/RistrettoEncodingDecode.lean",
+      "sha256": "e8857cab775c7525bbebbb006e3a0d3e0b25c8dc1bcd4522781b5a196df9adcc"
+    },
+    {
+      "path": "Math/Solanalib/Math/Curve25519Dalek/RistrettoEncodingGeometry.lean",
+      "sha256": "f438b978769e8695ad08008b75fb23c9f047d8a9cc3080468217128dbb08ab83"
+    },
+    {
+      "path": "Math/Solanalib/Math/Curve25519Dalek/RistrettoEncodingOps.lean",
+      "sha256": "9db43cc9a5d0c2192c85007c6a1b69dd1d6881db0bd7959acef630371347c334"
+    },
+    {
+      "path": "Math/Solanalib/Math/Curve25519Dalek/RistrettoMsm.lean",
+      "sha256": "5dcda92ac6713f48ead3c40b345d52f2516abd3af79aa3cb8968734dff10a192"
+    },
+    {
+      "path": "Math/Solanalib/Math/Curve25519Dalek/RistrettoOperations.lean",
+      "sha256": "4221927293639dfb19f9dc42d5ba68718c47d827d201ab076958b8bf40aa4c74"
+    },
+    {
+      "path": "Math/Solanalib/Math/Curve25519Dalek/RistrettoQuotientGeometry.lean",
+      "sha256": "3fe2519cfb6d4e7fb8374b1e7109168f6cff1b5aa0d7c62c74c8988b36c31abc"
+    },
+    {
+      "path": "Math/Solanalib/Math/Curve25519Dalek/RistrettoRepFacts.lean",
+      "sha256": "3f2307426f741ffd766a677aca0252be932504c92101cf93179b4f005ad268bb"
+    },
+    {
+      "path": "Math/Solanalib/Math/Curve25519Dalek/RistrettoRoundtrip.lean",
+      "sha256": "4626c6da9ea91277bcb436367de1317aa79b9254eb5bf7bd1be1d72e061aae65"
+    },
+    {
+      "path": "Math/Solanalib/Math/Curve25519Dalek/RistrettoRoundtripGeometry.lean",
+      "sha256": "c332c59a1e09d88f266749052dd434f8ddab2814bf54a6c40905c7501611ee04"
+    },
+    {
+      "path": "Math/Solanalib/Math/Curve25519Dalek/ScalarArithmetic.lean",
+      "sha256": "a6733f02a9270de3158beb42a4ff7ab1253dd9e1cb32ef4ee6957051ce2ab361"
+    },
+    {
+      "path": "Math/Solanalib/Math/Curve25519Dalek/ScalarBridge.lean",
+      "sha256": "5e59cbcc6a0cf335a43688d4101e4ca74215345c031040c5245ce257f3cc57ed"
+    },
+    {
+      "path": "Math/Solanalib/Math/Curve25519Dalek/ScalarBytes.lean",
+      "sha256": "4b90fe8de6b1c9e550aa0af285a842f99dd8d038b2fd2c804ff7cc983b97333b"
+    },
+    {
+      "path": "Math/Solanalib/Math/Curve25519Dalek/ScalarConstructors.lean",
+      "sha256": "07a0fe50a64813934728a1277e2b9b5aa40499f0b87adb969550491ace2b7472"
+    },
+    {
+      "path": "Math/Solanalib/Math/Curve25519Dalek/ScalarMontgomery.lean",
+      "sha256": "a223c1115df204433950617bff259f77a2adbf6e6ac596cadd08dac23737c5b1"
+    },
+    {
+      "path": "Math/Solanalib/Math/Curve25519Dalek/ScalarNaf.lean",
+      "sha256": "f5eead31d8b7465dd272932770ee987cfee0090e8018b4da4eaa41dfa20ef586"
+    },
+    {
+      "path": "Math/Solanalib/Math/Curve25519Dalek/ScalarNafWords.lean",
+      "sha256": "3958d4de077eb8fe8afe54cd6c15cc96b32c83e2eada8622ca0d183f433f1621"
+    },
+    {
+      "path": "Math/Solanalib/Math/Curve25519Dalek/ScalarOperations.lean",
+      "sha256": "b6d0608ec9a47baf810a0ba0980956ac5d2f12588047be6a5ceeaab498d15b44"
+    },
+    {
+      "path": "Math/Solanalib/Math/Curve25519Dalek/ScalarRadix16.lean",
+      "sha256": "e2f16b85bc55a0a6ddf7fdf74ebd2964e5d1d447f8279cc174b803090c4e6f77"
+    },
+    {
+      "path": "Math/Solanalib/Math/Curve25519Dalek/ScalarReduction.lean",
+      "sha256": "4c9656ca1cd24b9c8837d28a2ac543818868a95c1d097758742ce06cab80a612"
+    },
+    {
+      "path": "Math/Solanalib/Math/Curve25519Dalek/ScalarWide.lean",
+      "sha256": "9f00d1c2eb2906811e0ab5602c7e9ba83fc299188e3cc3fd39578b425a441ad9"
+    },
+    {
+      "path": "Math/Solanalib/Math/Curve25519Dalek/ScalarWideBits.lean",
+      "sha256": "51bf1d0be0d7a76a34601090435e84be09b31da6039f54e843631e7f6c8ce23b"
+    },
+    {
+      "path": "Math/Solanalib/Math/Curve25519Dalek/Straus.lean",
+      "sha256": "c19f724ff01f11554a106c0711ea2c968dd9591100e5b9cefbc059720083c479"
+    },
+    {
+      "path": "Math/Solanalib/Math/Curve25519Dalek/StrausGeneric.lean",
+      "sha256": "a8ce36bc28cfe6023494da0eb92221e16d88266bf0ebd4804f27b6917ae6a468"
+    },
+    {
+      "path": "Math/Solanalib/Math/Curve25519Dalek/VariableBase.lean",
+      "sha256": "e7223d482df6d7cb18320c5d91d0f35b5f99fada3624611eb6138c9ca85cf02f"
+    },
+    {
+      "path": "Token2022Verification/Solanalib/Math/SolanaZkSdk.lean",
+      "sha256": "cb3212cdb32844ca4ddf82549f744ae648f715b7961b8c7be92ece7802af0d91"
+    },
+    {
+      "path": "Token2022Verification/Solanalib/Math/SolanaZkSdk/BatchedGroupedValidity2.lean",
+      "sha256": "9f9b6b93aa7d9372d87dff479ed7449fc84660b121ac6a5b151f8d037eef4b62"
+    },
+    {
+      "path": "Token2022Verification/Solanalib/Math/SolanaZkSdk/BatchedGroupedValidity2Arithmetic.lean",
+      "sha256": "97669378941741112658e5c5c73e61f5dd23ccc6530708973feb35d5e3f1a8d2"
+    },
+    {
+      "path": "Token2022Verification/Solanalib/Math/SolanaZkSdk/BatchedGroupedValidity2Honest.lean",
+      "sha256": "709d63e0d0bdd4f86653b7f04cfa662c428bce993313abf3efdcf45d9702d859"
+    },
+    {
+      "path": "Token2022Verification/Solanalib/Math/SolanaZkSdk/BatchedGroupedValidity3.lean",
+      "sha256": "8027717497d3ee50e325349a194c6afc2abf87ee210317da499b429ec36e4b5c"
+    },
+    {
+      "path": "Token2022Verification/Solanalib/Math/SolanaZkSdk/BatchedGroupedValidity3Arithmetic.lean",
+      "sha256": "ea4f711685e7408e2c99c66d89394ab261bfe2e8dba3c8f6c9ed73abdf6eb89c"
+    },
+    {
+      "path": "Token2022Verification/Solanalib/Math/SolanaZkSdk/BatchedGroupedValidity3Honest.lean",
+      "sha256": "f7adf888ba6f5bb57028c9c73e33ecef0b9d88e85c9345997034166636a30fa9"
+    },
+    {
+      "path": "Token2022Verification/Solanalib/Math/SolanaZkSdk/CiphertextCiphertextEquality.lean",
+      "sha256": "15ee62a65edefd183e8efd7ee874ec37c234d7f7f95039694deca707242f83ec"
+    },
+    {
+      "path": "Token2022Verification/Solanalib/Math/SolanaZkSdk/CiphertextCiphertextEqualityDirect.lean",
+      "sha256": "d99afb238332b060038afc8d58c2fc3a2b7be84b10b001938f8851b693c82824"
+    },
+    {
+      "path": "Token2022Verification/Solanalib/Math/SolanaZkSdk/CiphertextCiphertextEqualityHonest.lean",
+      "sha256": "00c141bb3094b042f2610117c513a76941928a5084eb101ff299128cf7392794"
+    },
+    {
+      "path": "Token2022Verification/Solanalib/Math/SolanaZkSdk/CiphertextCommitmentEquality.lean",
+      "sha256": "37d2a5462e436983920fc3e8ee5b7bbcfc005386805a78423a6461ae809009e1"
+    },
+    {
+      "path": "Token2022Verification/Solanalib/Math/SolanaZkSdk/CiphertextCommitmentEqualityHonest.lean",
+      "sha256": "16a414ab81509a4000f00b58c1e4f73f0ddaa2decc11ab5181c3247e10f3fb45"
+    },
+    {
+      "path": "Token2022Verification/Solanalib/Math/SolanaZkSdk/GroupedValidity2.lean",
+      "sha256": "d797ef6a93ea5a27c6b342e348328f8391aeb2466791bb559e317283caea413c"
+    },
+    {
+      "path": "Token2022Verification/Solanalib/Math/SolanaZkSdk/GroupedValidity2Honest.lean",
+      "sha256": "aa0bf995081dc3b58164376c26d0b17af9e90ad7b0e3f51f6e665ae81caa2b88"
+    },
+    {
+      "path": "Token2022Verification/Solanalib/Math/SolanaZkSdk/GroupedValidity3.lean",
+      "sha256": "8abe144a65c055e44ebef686fd9487fbb91476c6c6bd3b35cbb596862448b020"
+    },
+    {
+      "path": "Token2022Verification/Solanalib/Math/SolanaZkSdk/PercentageWithCapAlgebra.lean",
+      "sha256": "de225caaf23ef2ed7ddc6781059d4cbe1bd580c94d1b9d6838d12874d1705e44"
+    },
+    {
+      "path": "Token2022Verification/Solanalib/Math/SolanaZkSdk/PercentageWithCapDirect.lean",
+      "sha256": "39862d3d54981df4e8e92d8bca448dddea1a93d00844e849be8fdf133b106b3c"
+    },
+    {
+      "path": "Token2022Verification/Solanalib/Math/SolanaZkSdk/PercentageWithCapHonest.lean",
+      "sha256": "e7d32dfc29281fdf065aba22ea3622fc6286165880e63857a4aa9130a8e8d590"
+    },
+    {
+      "path": "Token2022Verification/Solanalib/Math/SolanaZkSdk/PubkeyBridge.lean",
+      "sha256": "a963ad1fd14f98f9aa70670107c0933871be6f94828a66ac6bfeb51a22a1b567"
+    },
+    {
+      "path": "Token2022Verification/Solanalib/Math/SolanaZkSdk/PubkeyCompleteness.lean",
+      "sha256": "e6b9dd2fe5f46685fde5e2e92de72b3ac97a2d17074d84edd35c4ff1259bd3ae"
+    },
+    {
+      "path": "Token2022Verification/Solanalib/Math/SolanaZkSdk/PubkeyCompletenessHonest.lean",
+      "sha256": "e2c23e575923b2fedd1947bc3e1d62054a522d2e599dcb81abcbfc04d77ae6a8"
+    },
+    {
+      "path": "Token2022Verification/Solanalib/Math/SolanaZkSdk/PubkeyDirect.lean",
+      "sha256": "4e82b67ad5005b16859f8b34571337a96ab70b3ccf759fc65a48296273beaa0f"
+    },
+    {
+      "path": "Token2022Verification/Solanalib/Math/SolanaZkSdk/PubkeyValidity.lean",
+      "sha256": "d44edcc7d7fe8e427c140d62222252ae68e5d56328ed8e559f8943871ecfad9f"
+    },
+    {
+      "path": "Token2022Verification/Solanalib/Math/SolanaZkSdk/SigmaCommon.lean",
+      "sha256": "5487cdc1f30393c87b767327f350ebb18516199ab7bc6c00710475c771417590"
+    },
+    {
+      "path": "Token2022Verification/Solanalib/Math/SolanaZkSdk/Vandermonde.lean",
+      "sha256": "973985f2af97167c4c5e0c69cc3585d71895d4b01fa4014ec67234c51c785d2e"
+    },
+    {
+      "path": "Token2022Verification/Solanalib/Math/SolanaZkSdk/ZeroCiphertextAlgebra.lean",
+      "sha256": "2012567f7e89bf207332207665a865e188207df2cbeb0d5af04eac099a7739a4"
+    },
+    {
+      "path": "Token2022Verification/Solanalib/Math/SolanaZkSdk/ZeroCiphertextConstructor.lean",
+      "sha256": "d0c5668602130f02099bb89590f4f073c1adef4665f2196b9443bddfb1149333"
+    },
+    {
+      "path": "Token2022Verification/Solanalib/Math/SolanaZkSdk/ZeroCiphertextDirect.lean",
+      "sha256": "e7ea532c454d18904e15629afbf187141de1bc0b944f6e7c1355f8b3374d53f2"
+    },
+    {
+      "path": "Token2022Verification/Solanalib/Math/SolanaZkSdk/ZeroCiphertextHonest.lean",
+      "sha256": "42d00f8bb3012f21e0378827f87c330dc682fa59caed1fdf4d3f8448fe0e0b6c"
+    },
+    {
+      "path": "Math/Solanalib/Specs/Curve25519Dalek.lean",
+      "sha256": "dac2620e96e8658191d79beac6db2bb50da483e1673e0b595b71b5fa410d20b2"
+    },
+    {
+      "path": "Math/Solanalib/Specs/Curve25519Dalek/Capabilities.lean",
+      "sha256": "0449ac8ce9919ea952cfeb09b0ea2fbfef0b0eb27e9be4a6e07769c522831f99"
+    },
+    {
+      "path": "Math/Solanalib/Specs/Curve25519Dalek/ConstantTimeStraus.lean",
+      "sha256": "4e45398cd7832efb7070ea6440097301080fa40abc1cb5e46a456ea4bffff002"
+    },
+    {
+      "path": "Math/Solanalib/Specs/Curve25519Dalek/Contracts.lean",
+      "sha256": "bd49fc6debadd6fbb9dfc759ddb9947be8711d2c0897d17b68f70d131a0239de"
+    },
+    {
+      "path": "Math/Solanalib/Specs/Curve25519Dalek/CurveModels.lean",
+      "sha256": "9f670e30b805f194661d4191fb2fa2c1266da1037c36e87054eb545b50955ebb"
+    },
+    {
+      "path": "Math/Solanalib/Specs/Curve25519Dalek/Field.lean",
+      "sha256": "6a4129e3bea4d83239f864cce5b61674ce572b5597ef560d37c5088199d168ed"
+    },
+    {
+      "path": "Math/Solanalib/Specs/Curve25519Dalek/FieldElement51.lean",
+      "sha256": "524ae2cb7c2d61c0c69ada3aa2cd0416a9ab8852e731eab97f012f52d9f00449"
+    },
+    {
+      "path": "Math/Solanalib/Specs/Curve25519Dalek/LookupTable.lean",
+      "sha256": "b4d76b954a3fa8d7307611c0a5d36f23637049263563cd3579d268e9866d6666"
+    },
+    {
+      "path": "Math/Solanalib/Specs/Curve25519Dalek/NafLookupTable.lean",
+      "sha256": "723e5ba4eb51d68dbd140fbe61fab19e8c7966740e3a9ce02fea8697c5ec45bb"
+    },
+    {
+      "path": "Math/Solanalib/Specs/Curve25519Dalek/Ristretto.lean",
+      "sha256": "341107d69bc220eeb3677787f7d1788b3eeefeacb9af3397bc21761ad26aba01"
+    },
+    {
+      "path": "Math/Solanalib/Specs/Curve25519Dalek/RistrettoMsm.lean",
+      "sha256": "663dca6b9b44c08323b630bdeb1a337ec186c07487ea4b97712f03576f9cdbcd"
+    },
+    {
+      "path": "Math/Solanalib/Specs/Curve25519Dalek/RistrettoOperations.lean",
+      "sha256": "5935b75d2fd969db7325218546d6c98085440fb8c903e3f9734bf8cc08314395"
+    },
+    {
+      "path": "Math/Solanalib/Specs/Curve25519Dalek/Scalar.lean",
+      "sha256": "e3f504bb0d8c7c5a7b872edbb2c133132b1ec62bc08445f5dc4c5b3a3b5f48c7"
+    },
+    {
+      "path": "Math/Solanalib/Specs/Curve25519Dalek/Scalar52.lean",
+      "sha256": "973d1df47cfdf7b9ca7009c9e9bda83215f1bd984d9d0f2eb1185018c52a3641"
+    },
+    {
+      "path": "Math/Solanalib/Specs/Curve25519Dalek/ScalarConstructors.lean",
+      "sha256": "7717a1c6c6cbe11f759b13555b01102f9782db1005f18510906b67d1ee892281"
+    },
+    {
+      "path": "Math/Solanalib/Specs/Curve25519Dalek/ScalarNaf.lean",
+      "sha256": "0250c1a66aad4fc87132ecd88a790d2c47ac5e2501856defab90e83ffceb8a30"
+    },
+    {
+      "path": "Math/Solanalib/Specs/Curve25519Dalek/ScalarRadix16.lean",
+      "sha256": "648cb67006733b9d592de4cd41c8025e03938d2ca9ea73c92d2fedeaa19ef472"
+    },
+    {
+      "path": "Math/Solanalib/Specs/Curve25519Dalek/Straus.lean",
+      "sha256": "cfd7467b7fd706f850f5ccf694116307c381f56c8b8ae82f09813d3a13d86149"
+    },
+    {
+      "path": "Math/Solanalib/Specs/Curve25519Dalek/StrausGeneric.lean",
+      "sha256": "24dfdcfd769a755ff1480eee1bffeffbbffc9bc5cb980f1b09e9ba3f158b5433"
+    },
+    {
+      "path": "Math/Solanalib/Specs/Curve25519Dalek/VariableBase.lean",
+      "sha256": "6a5127734384276be21184ff3c3609a6bd13882e7286effb8d604281795ac2e1"
+    },
+    {
+      "path": "Token2022Verification/Solanalib/Specs/SolanaZkSdk.lean",
+      "sha256": "468dac7fef013c9c1e99b27a1a050480e81b5489920111fc22aefaa66431ef58"
+    },
+    {
+      "path": "Token2022Verification/Solanalib/Specs/SolanaZkSdk/BatchedGroupedValidity2.lean",
+      "sha256": "05177d5d2a51057e7c0f3f8ae85741a1bb0dc00b487cdca4a85bc50ca003ce67"
+    },
+    {
+      "path": "Token2022Verification/Solanalib/Specs/SolanaZkSdk/BatchedGroupedValidity3.lean",
+      "sha256": "eca324759cbf92db4ca4b3c2cd58bf5a6a6736ce3b753e553caa18aaa4572c85"
+    },
+    {
+      "path": "Token2022Verification/Solanalib/Specs/SolanaZkSdk/Capabilities.lean",
+      "sha256": "6ab37667b7d018223d69d9ccad812e6704e0e44833715263e9ab9295ff896d6d"
+    },
+    {
+      "path": "Token2022Verification/Solanalib/Specs/SolanaZkSdk/CiphertextCiphertextEquality.lean",
+      "sha256": "b70b22d155e3e8a947af4a1f643851978996300d9c2ce3d2636343d6e3eccbfc"
+    },
+    {
+      "path": "Token2022Verification/Solanalib/Specs/SolanaZkSdk/CiphertextCommitmentEquality.lean",
+      "sha256": "7fd37fce9fe647e90d5d6da70cdf331e9c1cf330fb51b3e07b66d4c200149d8f"
+    },
+    {
+      "path": "Token2022Verification/Solanalib/Specs/SolanaZkSdk/Contracts.lean",
+      "sha256": "600f8d73fc7ca08aee5e5aec20e275785bb8cebc18eda8e934866dc20876953f"
+    },
+    {
+      "path": "Token2022Verification/Solanalib/Specs/SolanaZkSdk/GroupedValidity2.lean",
+      "sha256": "43ce339fd4b1910048a4779ba27d43ebd10c6f0343ac0088fd9a3eb59c4f9d99"
+    },
+    {
+      "path": "Token2022Verification/Solanalib/Specs/SolanaZkSdk/GroupedValidity3.lean",
+      "sha256": "4e68a827446c0faede131c621b1902cad0f5db98bf1f41fe59533a118231e144"
+    },
+    {
+      "path": "Token2022Verification/Solanalib/Specs/SolanaZkSdk/PercentageWithCap.lean",
+      "sha256": "0aeff069d4f31ae51e3949fdda3782cba038922efd340e5a573cf674a285c48e"
+    },
+    {
+      "path": "Token2022Verification/Solanalib/Specs/SolanaZkSdk/PubkeyValidity.lean",
+      "sha256": "ebcff12ba54550392bf91f1b1bfbea8c2530667122205a28a2465f3d28d2d6c5"
+    },
+    {
+      "path": "Token2022Verification/Solanalib/Specs/SolanaZkSdk/PubkeyValidityDirect.lean",
+      "sha256": "9cc6aec113c1ddeb7e6d2777128bb0b7042f5e7d6b9546d1b4b301eed4ad7a73"
+    },
+    {
+      "path": "Token2022Verification/Solanalib/Specs/SolanaZkSdk/SigmaCommon.lean",
+      "sha256": "35f55c087d979a7507bc61fa6097f1ad3e7268b3b831e7c80c27fe849282c54f"
+    },
+    {
+      "path": "Token2022Verification/Solanalib/Specs/SolanaZkSdk/SigmaContracts.lean",
+      "sha256": "f784ba9fc159c9a78f0680759538256dc8dabff528fab7afeb4ae51744a983fe"
+    },
+    {
+      "path": "Token2022Verification/Solanalib/Specs/SolanaZkSdk/ZeroCiphertextDirect.lean",
+      "sha256": "cc5a96db5ffd85440afebc6632fa82210132297db4fae85a3e0132c0ca32b1b1"
+    },
+    {
+      "path": "Math/SolanalibTest/Specs/Curve25519Dalek.lean",
+      "sha256": "a55315369dbebd30fa3415b43adfb3b0caabbdbe5982cf8804a142624604e0f8"
+    },
+    {
+      "path": "Math/SolanalibTest/Specs/Curve25519Dalek/Scalar.lean",
+      "sha256": "0c400687e9938b535fd1c77b63a37a49c565ade9e0100c82cb2e2ac96461eec7"
+    },
+    {
+      "path": "Token2022Verification/SolanalibTest/Specs/SolanaZkSdk.lean",
+      "sha256": "e0037478d288d7dcbc7397ffb5fbce38f418c607cc50bdf2eac3bce4e804cca9"
+    },
+    {
+      "path": "Token2022Verification/SolanalibTest/Specs/SolanaZkSdk/PubkeyValidity.lean",
+      "sha256": "54b9116101e69c909716f30ce067531c27606740d43e488b323cb9bd02c84717"
+    },
+    {
+      "path": "Math/Conformance/SolanalibTest/Conformance/ZkExtendedPointsMain.lean",
+      "sha256": "699f43421d5b9fb4c3214fde58e41271433d91d55bcc67382940b5d05bcef0aa"
+    },
+    {
+      "path": "Math/Conformance/SolanalibTest/Conformance/ZkPointsMain.lean",
+      "sha256": "2cf4365ede1eb38a58b3e5ef2f984bc3d057473923008c99ed544f3660248fb2"
+    },
+    {
+      "path": "Math/Conformance/SolanalibTest/Conformance/ZkScalarsMain.lean",
+      "sha256": "ea383273d50faa36b84e37d9f962fbf2172af0bd3be69f653990ed3d5c004349"
+    },
+    {
+      "path": "Token2022Verification/Conformance/SolanalibTest/Conformance/ZkVerifiersMain.lean",
+      "sha256": "6a42d305c99e9f5f6124bd3e1758fcbaa32f659abdaa09167175fd08e4f32520"
+    },
+    {
+      "path": "Math/Conformance/rust-extended-points/raw-binding.rs",
+      "sha256": "eae7b3c24fb5ad2e258a4c1e27d360a53244cfe10e4d1af8c0d03352a200c31d"
+    },
+    {
+      "path": "Math/Conformance/rust-extended-points/src/main.rs",
+      "sha256": "67a354de7d03517ffd558283874e3a2cb049e7690bbaaa7571b1d816d4cc5955"
+    },
+    {
+      "path": "Math/Conformance/rust-points/src/main.rs",
+      "sha256": "dfa691ecc8aa24da451e423fd7edda169f6a3b9783f11f05092354167f46eefd"
+    },
+    {
+      "path": "Token2022Verification/Conformance/rust-verifiers/build.rs",
+      "sha256": "2e88e11df2f1a8bef49df94994533c5da0ca73c8921c6b83dfb3864fadf36c48"
+    },
+    {
+      "path": "Token2022Verification/Conformance/rust-verifiers/src/advanced_fixtures.rs",
+      "sha256": "78b5bfb944ad6979144d9e332421427688b5ae8de1bacd54e3dc956ab5f4cf16"
+    },
+    {
+      "path": "Token2022Verification/Conformance/rust-verifiers/src/basic_fixtures.rs",
+      "sha256": "7a8e5330699cf06bd6908b4194bc1ea8e0b7f6084025ab2a35ddb9bfe7f1b1ff"
+    },
+    {
+      "path": "Token2022Verification/Conformance/rust-verifiers/src/campaign.rs",
+      "sha256": "260b6c7da2c008731aebb45a2b5bd2d86b8ad80c056bca660f1e5ec9b1fc7e58"
+    },
+    {
+      "path": "Token2022Verification/Conformance/rust-verifiers/src/fixture.rs",
+      "sha256": "08fbafe669fde1b4275c265a8674a77e1b7863d93fd630853714fda65bf84909"
+    },
+    {
+      "path": "Token2022Verification/Conformance/rust-verifiers/src/main.rs",
+      "sha256": "545146e5764603e28da7b68c6763f716a93308b04685200b37e1a8ede9308d38"
+    },
+    {
+      "path": "Token2022Verification/Conformance/rust-verifiers/src/transcript_recording.rs",
+      "sha256": "4c70d4aee3d74c285a5acdcf14e676988a6d7be7fc0ca29a7493689522bb18d8"
+    },
+    {
+      "path": "Math/Conformance/rust/src/main.rs",
+      "sha256": "d8a43ca159781c5d43797d988921510fb1d880d19bc1128e4234c7841e8b1088"
+    }
+  ]
+}

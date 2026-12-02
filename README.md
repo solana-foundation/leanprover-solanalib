@@ -40,7 +40,7 @@ A model of transaction execution that follows [Agave 4.3.2](https://github.com/a
 
 Theorems come with the model. For example, [`transfer_preserves_total`](packages/solanalib-runtime/Solanalib/Runtime/Transfer.lean) proves that every successful System transfer keeps the total lamports of the transaction unchanged, including when account indices alias.
 
-### `Solanalib.Specs.<Crate>`: 53 Rust crates
+### `Solanalib.Specs.<Crate>`: 55 Rust crates
 
 Contracts for functions of the crates programs depend on. A contract relates the inputs and initial state of a function to its possible outcomes, including errors and panics.
 
@@ -49,6 +49,7 @@ Contracts for functions of the crates programs depend on. A contract relates the
 | Frameworks | `anchor-lang`, `anchor-lang-error`, `anchor-spl`, `pinocchio` and its `system`, `token`, `token-2022`, `associated-token-account` and `log` companions |
 | Tokens | `spl-token`, `spl-token-2022`, their interface crates, associated token account, token metadata, transfer hook, `spl-memo`, `spl-pod` |
 | Serialization | `borsh`, `bytemuck` |
+| Cryptography | Direct `curve25519-dalek` serial scalar, field, Ristretto, variable-base and both Straus algorithms; A–D for all nine non-Bulletproof `solana-zk-sdk` sigma verifiers. Exact honest acceptance exposes zero and cancellation exclusions. Transcript/generator implementations and source-call profiles remain open. |
 | Oracles | `pyth-solana-receiver-sdk`, `pythnet-sdk`, `switchboard-on-demand` |
 | Solana SDK | 29 `solana-*` crates, including `solana-program`, `solana-account-info`, `solana-cpi`, `solana-instruction`, `solana-pubkey`, `solana-sysvar`, `solana-system-interface` and `solana-stake-interface` |
 
@@ -57,6 +58,18 @@ Each crate root covers a listed subset of its crate, not every function. The [li
 ### `Solanalib.Contracts`: the contract vocabulary
 
 The library-neutral definitions the crate models are written in: preconditions, outcomes, callbacks, capabilities and versioning. Use it to write contracts for crates that are not covered yet. See the [contracts guide](packages/solanalib-contracts/README.md).
+
+### Token2022 verification
+
+[Token2022Verification](Token2022Verification/README.md) contains the direct Lean implementations of nine sigma verifiers, their A–D proofs, the [verification report](Token2022Verification/Report/README.md), Rust comparison tools and deployment evidence.
+The results include exact acceptance conditions for honest proofs and the zero-nonce and cancellation exclusions implemented by the Rust guards.
+The [theorem catalog](Token2022Verification/VERIFIERS.md) gives the precise statements, representation domains and verification boundaries.
+
+### Shared Dalek implementations and mathematics
+
+[Math](Math/README.md) contains the direct Dalek operations and the supporting field, Edwards and Ristretto mathematics.
+The operation proofs connect scalar, point, multiscalar and encoding implementations to their mathematical meanings.
+The executable definitions use Lean and Std; the separate mathematical proof libraries also use the pinned Mathlib.
 
 ## A first proof
 

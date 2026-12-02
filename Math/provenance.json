@@ -1,0 +1,581 @@
+{
+  "schema_version": 2,
+  "scope": "Adopted mathematical arguments, retained attribution and reviewed destination files.",
+  "destination_lean": "leanprover/lean4:v4.34.0",
+  "files": [
+    {
+      "record_id": "dalek-001",
+      "destination": "Math/Solanalib/Math/Curve25519Dalek/Basic.lean",
+      "destination_sha256": "fbfd490522a232d558ba4031e544b620747e7569e8d64a784d9e59057d599d00",
+      "source_notice": "/-\nCopyright 2025 The Beneficial AI Foundation. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Alessandro D'Angelo, Oliver Butterley\n-/",
+      "original_notice": "/-\nCopyright 2025 The Beneficial AI Foundation. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Alessandro D'Angelo, Oliver Butterley\n-/"
+    },
+    {
+      "record_id": "dalek-002",
+      "destination": "Math/Solanalib/Math/Curve25519Dalek/PrimeCerts.lean",
+      "destination_sha256": "8ff283a344533b257d8efafcbd7aa0a2750490b28a9bde1dc0a1a8d4efd2ddf1",
+      "source_notice": "/-\nCopyright 2026 The Beneficial AI Foundation. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\n-/",
+      "original_notice": "/-\nCopyright 2026 The Beneficial AI Foundation. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\n-/"
+    },
+    {
+      "record_id": "dalek-003",
+      "destination": "Math/Solanalib/Math/Curve25519Dalek/Edwards/Curve.lean",
+      "destination_sha256": "fe4e6da5e4e68f4dd828fbf1ae934c143bde6c44ade689572c4f2bf13ae67c9c",
+      "source_notice": "/-\nCopyright 2025 The Beneficial AI Foundation. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Alessandro D'Angelo, Markus Dablander\n-/",
+      "original_notice": "/-\nCopyright 2025 The Beneficial AI Foundation. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Alessandro D'Angelo, Markus Dablander\n-/"
+    },
+    {
+      "record_id": "dalek-004",
+      "destination": "Math/Solanalib/Math/Curve25519Dalek/Edwards/Projective.lean",
+      "destination_sha256": "7448222b207e09a5269a68009b5689f109d46fd3c38dbd75ceb8d2e0c735ab95",
+      "source_notice": "/-\nCopyright 2026 The Beneficial AI Foundation. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\n-/",
+      "original_notice": "/-\nCopyright 2026 The Beneficial AI Foundation. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\n-/"
+    },
+    {
+      "record_id": "dalek-005",
+      "destination": "Math/Solanalib/Math/Curve25519Dalek/Edwards/Basepoint.lean",
+      "destination_sha256": "3ef1c025c675b877b73465628040415d36898d7af8e38caded724f398a2188a8",
+      "source_notice": "/-\nCopyright 2026 The Beneficial AI Foundation. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Oliver Butterley\n-/",
+      "original_notice": "/-\nCopyright 2026 The Beneficial AI Foundation. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Oliver Butterley\n-/"
+    },
+    {
+      "record_id": "dalek-006",
+      "destination": "Math/Solanalib/Math/Curve25519Dalek/Edwards/EightTorsion.lean",
+      "destination_sha256": "ff2379951bc9f50e7aca7ac12e7105e81fc64fecc821cef979ede99313ba6ece",
+      "source_notice": "/-\nCopyright 2026 The Beneficial AI Foundation. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Oliver Butterley\n-/",
+      "original_notice": "/-\nCopyright 2026 The Beneficial AI Foundation. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Oliver Butterley\n-/"
+    },
+    {
+      "record_id": "dalek-007",
+      "destination": "Math/Solanalib/Math/Curve25519Dalek/Edwards/Halving.lean",
+      "destination_sha256": "5f7b9a4c62cb99e38b5f94c668f28ef071e5ea559ad976642def37758a66d181",
+      "source_notice": "/-\nCopyright 2026 The Beneficial AI Foundation. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\n-/",
+      "original_notice": "/-\nCopyright 2026 The Beneficial AI Foundation. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\n-/"
+    },
+    {
+      "record_id": "dalek-008",
+      "destination": "Math/Solanalib/Math/Curve25519Dalek/Edwards/Order.lean",
+      "destination_sha256": "3d00232d97590e70ad0651c590601b805bda0ee2f0190bfbc2b9176310a5b637",
+      "source_notice": "/-\nCopyright 2026 The Beneficial AI Foundation. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\n-/",
+      "original_notice": "/-\nCopyright 2026 The Beneficial AI Foundation. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\n-/"
+    },
+    {
+      "record_id": "dalek-009",
+      "destination": "Math/Solanalib/Math/Curve25519Dalek/Ristretto/Group.lean",
+      "destination_sha256": "469e8edea467d2e06b76757a14484b978d003918bbc73b939c220fd6cf21eb30",
+      "source_notice": "/-\nCopyright 2026 The Beneficial AI Foundation. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\n-/",
+      "original_notice": "/-\nCopyright 2026 The Beneficial AI Foundation. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\n-/"
+    },
+    {
+      "record_id": "dalek-010",
+      "destination": "Math/Solanalib/Math/Curve25519Dalek/PrimeCertSupport/Meta/PrimeCert.lean",
+      "original_notice": "/-\nCopyright (c) 2025 Kenny Lau. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Kenny Lau\n-/",
+      "destination_sha256": "a0d5474183b9876daf9e172ca9e3fa8314a21fe0e90fb43e3208b9ec69cd20b0",
+      "public_source": {
+        "repository": "https://github.com/b-mehta/PrimeCert.git",
+        "revision": "f699a3e5d3efb381b9ddfb61a1ca51be25f456bd",
+        "path": "PrimeCert/Meta/PrimeCert.lean",
+        "sha256": "f30949c53df41326416d7ce9b3b0f0bb863399927cace0c82b6fe3277f030179"
+      }
+    },
+    {
+      "record_id": "dalek-011",
+      "destination": "Math/Solanalib/Math/Curve25519Dalek/PrimeCertSupport/Meta/SmallPrime.lean",
+      "original_notice": "/-\nCopyright (c) 2025 Kenny Lau. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Kenny Lau\n-/",
+      "destination_sha256": "56c26b6cfcb87196594320057048d536ccb6a4d5f3dba356717a85a48f4d1e1a",
+      "public_source": {
+        "repository": "https://github.com/b-mehta/PrimeCert.git",
+        "revision": "f699a3e5d3efb381b9ddfb61a1ca51be25f456bd",
+        "path": "PrimeCert/Meta/SmallPrime.lean",
+        "sha256": "38f222b005d9654d2040661bb05c81edfb4ddd61907a23058b0885c853840ef9"
+      }
+    },
+    {
+      "record_id": "dalek-012",
+      "destination": "Math/Solanalib/Math/Curve25519Dalek/PrimeCertSupport/PredMod.lean",
+      "original_notice": "/-\nCopyright (c) 2025 Kenny Lau. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Kenny Lau\n-/",
+      "destination_sha256": "bf5c68fef7edde5d2cfb6f24168b0cc8a5fd6b92a5ccab0944986c363da10cd2",
+      "public_source": {
+        "repository": "https://github.com/b-mehta/PrimeCert.git",
+        "revision": "f699a3e5d3efb381b9ddfb61a1ca51be25f456bd",
+        "path": "PrimeCert/PredMod.lean",
+        "sha256": "75882a8a2ba9af390683b719ac9965c46b3319b186ff1169cffc8457af304b58"
+      }
+    },
+    {
+      "record_id": "dalek-013",
+      "destination": "Math/Solanalib/Math/Curve25519Dalek/PrimeCertSupport/PowMod.lean",
+      "original_notice": "/-\nCopyright (c) 2022 Bhavik Mehta. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Bhavik Mehta\n-/",
+      "destination_sha256": "afbc2dd9a443633435c062210b3bf904ac575c29bb8fb0490d4ae941acf917b2",
+      "public_source": {
+        "repository": "https://github.com/b-mehta/PrimeCert.git",
+        "revision": "f699a3e5d3efb381b9ddfb61a1ca51be25f456bd",
+        "path": "PrimeCert/PowMod.lean",
+        "sha256": "0441217b31f8eedd57175b45cc893621aa818c31895c1eb28d02b97aba8796c1"
+      }
+    },
+    {
+      "record_id": "dalek-014",
+      "destination": "Math/Solanalib/Math/Curve25519Dalek/PrimeCertSupport/Pocklington.lean",
+      "original_notice": "/-\nCopyright (c) 2025 Kenny Lau. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Kenny Lau, Bhavik Mehta\n-/",
+      "destination_sha256": "732ff594b849a76f24a7bb90e70bc4c8d9c6a3778e7e1ddc6c2135e4c41931d8",
+      "public_source": {
+        "repository": "https://github.com/b-mehta/PrimeCert.git",
+        "revision": "f699a3e5d3efb381b9ddfb61a1ca51be25f456bd",
+        "path": "PrimeCert/Pocklington.lean",
+        "sha256": "3039ea040c085f2f1810700531811ebcd2c266344ddfbd7cedf144802ef3f21b"
+      }
+    },
+    {
+      "record_id": "dalek-015",
+      "destination": "Math/Solanalib/Math/Curve25519Dalek/PrimeCertSupport/Pocklington3.lean",
+      "original_notice": "/-\nCopyright (c) 2025 Kenny Lau. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Kenny Lau, Bhavik Mehta\n-/",
+      "destination_sha256": "b9449613125e9c5bf6b61fa0f95eb3c6409a4fa8fe16e44be35015c3e0e91cfa",
+      "public_source": {
+        "repository": "https://github.com/b-mehta/PrimeCert.git",
+        "revision": "f699a3e5d3efb381b9ddfb61a1ca51be25f456bd",
+        "path": "PrimeCert/Pocklington3.lean",
+        "sha256": "69d9fe3e452e4d4dc9313b324919a8a730306eebe968432163fae786db62695b"
+      }
+    },
+    {
+      "record_id": "dalek-016",
+      "destination": "Math/Solanalib/Math/Curve25519Dalek/PrimeCertSupport/SmallPrimes.lean",
+      "original_notice": "/-\nCopyright (c) 2025 Kenny Lau. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Kenny Lau\n-/",
+      "destination_sha256": "12b9e63c84e4b3796781f60ab957546184476ca7bcbfbf695933d03bfdd1595e",
+      "public_source": {
+        "repository": "https://github.com/b-mehta/PrimeCert.git",
+        "revision": "f699a3e5d3efb381b9ddfb61a1ca51be25f456bd",
+        "path": "PrimeCert/SmallPrimes.lean",
+        "sha256": "365efe10675a0f1a826683379663e748130fc683067d090627365215e70a41fc"
+      }
+    },
+    {
+      "record_id": "dalek-017",
+      "destination": "Math/Solanalib/Math/Curve25519Dalek/ScalarBridge.lean",
+      "reuse": "Radix interpretations and the bounded five-limb value argument",
+      "destination_sha256": "5e59cbcc6a0cf335a43688d4101e4ca74215345c031040c5245ce257f3cc57ed",
+      "source_notice": "/-\nCopyright 2025 The Beneficial AI Foundation. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Alessandro D'Angelo, Oliver Butterley\n-/",
+      "original_notice": "/-\nCopyright 2025 The Beneficial AI Foundation. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Alessandro D'Angelo, Oliver Butterley\n-/"
+    },
+    {
+      "record_id": "dalek-018",
+      "destination": "Math/Solanalib/Math/Curve25519Dalek/ScalarBridge.lean",
+      "reuse": "The 62-bit multiplication bound and the convolution polynomial proof",
+      "destination_sha256": "5e59cbcc6a0cf335a43688d4101e4ca74215345c031040c5245ce257f3cc57ed",
+      "source_notice": "/-\nCopyright 2026 The Beneficial AI Foundation. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Oliver Butterley, Liao Zhang\n-/"
+    },
+    {
+      "record_id": "dalek-019",
+      "destination": "Math/Solanalib/Math/Curve25519Dalek/ScalarMontgomery.lean",
+      "destination_sha256": "a223c1115df204433950617bff259f77a2adbf6e6ac596cadd08dac23737c5b1",
+      "adaptation": "Reuse the telescoping Montgomery carry identity for the direct scalar implementation.",
+      "source_notice": "/-\nCopyright 2025 The Beneficial AI Foundation. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Markus Dablander, Alessandro D'Angelo\n-/",
+      "original_notice": "/-\nCopyright 2025 The Beneficial AI Foundation. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Markus Dablander, Alessandro D'Angelo\n-/"
+    },
+    {
+      "record_id": "dalek-020",
+      "destination": "Math/Solanalib/Math/Curve25519Dalek/ScalarBytes.lean",
+      "reuse": "Byte recomposition and shared-nibble packing adapted to the direct representation",
+      "destination_sha256": "4b90fe8de6b1c9e550aa0af285a842f99dd8d038b2fd2c804ff7cc983b97333b",
+      "source_notice": "/-\nCopyright 2025 The Beneficial AI Foundation. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Markus Dablander, Lim Jin Xing, Oliver Butterley\n-/",
+      "original_notice": "/-\nCopyright 2025 The Beneficial AI Foundation. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Markus Dablander, Lim Jin Xing, Oliver Butterley\n-/"
+    },
+    {
+      "record_id": "dalek-021",
+      "destination": "Math/Solanalib/Math/Curve25519Dalek/ScalarBytes.lean",
+      "reuse": "Word loading and the scalar bit-slicing identity",
+      "destination_sha256": "4b90fe8de6b1c9e550aa0af285a842f99dd8d038b2fd2c804ff7cc983b97333b",
+      "source_notice": "/-\nCopyright 2025 The Beneficial AI Foundation. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Markus Dablander, Alessandro D'Angelo\n-/"
+    },
+    {
+      "record_id": "dalek-022",
+      "destination": "Math/Solanalib/Math/Curve25519Dalek/ScalarReduction.lean",
+      "reuse": "Canonical Montgomery reduction of scalar bytes using the source R constant",
+      "destination_sha256": "4c9656ca1cd24b9c8837d28a2ac543818868a95c1d097758742ce06cab80a612",
+      "source_notice": "/-\nCopyright 2026 The Beneficial AI Foundation. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Oliver Butterley, Markus Dablander, Hoang Le Truong\n-/",
+      "original_notice": "/-\nCopyright 2026 The Beneficial AI Foundation. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Oliver Butterley, Markus Dablander, Hoang Le Truong\n-/"
+    },
+    {
+      "record_id": "dalek-023",
+      "destination": "Math/Solanalib/Math/Curve25519Dalek/FieldBridge.lean",
+      "reuse": "Weak-reduction limb bounds and the field congruence argument",
+      "destination_sha256": "ba2a04843503c3561d4651260de4d1b614b79901d52710853a01e4b09fea15b4",
+      "source_notice": "/-\nCopyright 2025 The Beneficial AI Foundation. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Alessandro D'Angelo\n-/",
+      "original_notice": "/-\nCopyright 2025 The Beneficial AI Foundation. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Alessandro D'Angelo\n-/"
+    },
+    {
+      "record_id": "dalek-024",
+      "destination": "Math/Solanalib/Math/Curve25519Dalek/FieldArithmetic.lean",
+      "reuse": "Limbwise addition bounds",
+      "destination_sha256": "445798a08374db08b5bbd48fcb13cd5f1685a0a560a316c928ad99f91b376b22",
+      "source_notice": "/-\nCopyright 2025 The Beneficial AI Foundation. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Oliver Butterley, Markus Dablander\n-/",
+      "original_notice": "/-\nCopyright 2025 The Beneficial AI Foundation. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Oliver Butterley, Markus Dablander\n-/"
+    },
+    {
+      "record_id": "dalek-025",
+      "destination": "Math/Solanalib/Math/Curve25519Dalek/FieldArithmetic.lean",
+      "reuse": "Padding by 16 times the field prime and weak reduction",
+      "destination_sha256": "445798a08374db08b5bbd48fcb13cd5f1685a0a560a316c928ad99f91b376b22",
+      "source_notice": "/-\nCopyright 2025 The Beneficial AI Foundation. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Markus Dablander, Hoang Le Truong\n-/"
+    },
+    {
+      "record_id": "dalek-026",
+      "destination": "Math/Solanalib/Math/Curve25519Dalek/FieldArithmetic.lean",
+      "reuse": "Field negation by padded subtraction",
+      "destination_sha256": "445798a08374db08b5bbd48fcb13cd5f1685a0a560a316c928ad99f91b376b22",
+      "source_notice": "/-\nCopyright 2025 The Beneficial AI Foundation. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Markus Dablander, Alok Singh\n-/"
+    },
+    {
+      "record_id": "dalek-027",
+      "destination": "Math/Solanalib/Math/Curve25519Dalek/FieldProduct.lean",
+      "reuse": "Product carry bounds, carry accounting and final folding by 19",
+      "destination_sha256": "7e5c6e95a414c102a278ac1aeaadf1c85972efb0e0bb114c4f590a820468da8d",
+      "source_notice": "/-\nCopyright 2025 The Beneficial AI Foundation. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Markus Dablander, Hoang Le Truong, Oliver Butterley\n-/",
+      "original_notice": "/-\nCopyright 2025 The Beneficial AI Foundation. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Markus Dablander, Hoang Le Truong, Oliver Butterley\n-/"
+    },
+    {
+      "record_id": "dalek-028",
+      "destination": "Math/Solanalib/Math/Curve25519Dalek/FieldMultiplication.lean",
+      "reuse": "The product polynomial decomposition and coefficient bounds",
+      "destination_sha256": "894189f01736034ac1ea28f7ee5cdc48b2ddea498c13a394acd09e1e8d41863c",
+      "source_notice": "/-\nCopyright 2025 The Beneficial AI Foundation. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Markus Dablander, Hoang Le Truong, Oliver Butterley\n-/",
+      "original_notice": "/-\nCopyright 2025 The Beneficial AI Foundation. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Markus Dablander, Hoang Le Truong, Oliver Butterley\n-/"
+    },
+    {
+      "record_id": "dalek-029",
+      "destination": "Math/Solanalib/Math/Curve25519Dalek/FieldSquaring.lean",
+      "reuse": "Specialized squaring coefficients and the repeated-squaring invariant",
+      "destination_sha256": "e94f955abbd184411f4343dd57aa336194c047ee1c31efc7c5aac5ca5531771a",
+      "source_notice": "/-\nCopyright 2025 The Beneficial AI Foundation. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Markus Dablander, Hoang Le Truong, Oliver Butterley\n-/",
+      "original_notice": "/-\nCopyright 2025 The Beneficial AI Foundation. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Markus Dablander, Hoang Le Truong, Oliver Butterley\n-/"
+    },
+    {
+      "record_id": "dalek-030",
+      "destination": "Math/Solanalib/Math/Curve25519Dalek/FieldBridge.lean",
+      "reuse": "Radix-51 interpretation and certified field constants",
+      "source_notice": "/-\nCopyright 2025 The Beneficial AI Foundation. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Alessandro D'Angelo, Oliver Butterley\n-/",
+      "destination_sha256": "ba2a04843503c3561d4651260de4d1b614b79901d52710853a01e4b09fea15b4"
+    },
+    {
+      "record_id": "dalek-031",
+      "destination": "Math/Solanalib/Math/Curve25519Dalek/FieldEncoding.lean",
+      "reuse": "Canonical serialization, carry propagation and byte recomposition",
+      "source_notice": "/-\nCopyright 2025 The Beneficial AI Foundation. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Oliver Butterley\n-/",
+      "original_notice": "/-\nCopyright 2025 The Beneficial AI Foundation. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Oliver Butterley\n-/",
+      "destination_sha256": "edd13ed8d1851f97919d5cf4f565315644ae3813983dfa6d9b972bc68abe4cef"
+    },
+    {
+      "record_id": "dalek-032",
+      "destination": "Math/Solanalib/Math/Curve25519Dalek/FieldDecoding.lean",
+      "reuse": "Little-endian word loading and the low-255-bit slicing identity",
+      "source_notice": "/-\nCopyright 2025 The Beneficial AI Foundation. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Oliver Butterley, Hoang Le Truong\n-/",
+      "original_notice": "/-\nCopyright 2025 The Beneficial AI Foundation. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Oliver Butterley, Hoang Le Truong\n-/",
+      "destination_sha256": "b6e2353f6002add793439c8e692330df3a1298fc3f139eb97ae5972a5f5f5d5e"
+    },
+    {
+      "record_id": "dalek-033",
+      "destination": "Math/Solanalib/Math/Curve25519Dalek/ScalarBytes.lean",
+      "reuse": "Generalized eight-byte slice recomposition shared with field parsing",
+      "source_notice": "/-\nCopyright 2025 The Beneficial AI Foundation. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Oliver Butterley, Hoang Le Truong\n-/",
+      "destination_sha256": "4b90fe8de6b1c9e550aa0af285a842f99dd8d038b2fd2c804ff7cc983b97333b"
+    },
+    {
+      "record_id": "dalek-034",
+      "destination": "Math/Solanalib/Math/Curve25519Dalek/FieldLogic.lean",
+      "reuse": "Canonical-byte equality and equality in the coordinate field",
+      "source_notice": "/-\nCopyright 2025 The Beneficial AI Foundation. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Hoang Le Truong\n-/",
+      "original_notice": "/-\nCopyright 2025 The Beneficial AI Foundation. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Hoang Le Truong\n-/",
+      "destination_sha256": "24a213e9b891d1311178e42270f05086d1551f5963ecb913c43ea87b411522ad"
+    },
+    {
+      "record_id": "dalek-035",
+      "destination": "Math/Solanalib/Math/Curve25519Dalek/FieldLogic.lean",
+      "reuse": "Parity of the canonical field encoding",
+      "source_notice": "/-\nCopyright 2026 The Beneficial AI Foundation. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Hoang Le Truong\n-/",
+      "destination_sha256": "24a213e9b891d1311178e42270f05086d1551f5963ecb913c43ea87b411522ad"
+    },
+    {
+      "record_id": "dalek-036",
+      "destination": "Math/Solanalib/Math/Curve25519Dalek/FieldLogic.lean",
+      "reuse": "Zero testing through canonical field equality",
+      "source_notice": "/-\nCopyright 2026 The Beneficial AI Foundation. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Markus Dablander, Hoang Le Truong\n-/",
+      "destination_sha256": "24a213e9b891d1311178e42270f05086d1551f5963ecb913c43ea87b411522ad"
+    },
+    {
+      "record_id": "dalek-037",
+      "destination": "Math/Solanalib/Math/Curve25519Dalek/FieldPowers.lean",
+      "reuse": "Exact exponent arithmetic for the source addition chain",
+      "source_notice": "/-\nCopyright 2026 The Beneficial AI Foundation. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Markus Dablander, Hoang Le Truong\n-/",
+      "original_notice": "/-\nCopyright 2026 The Beneficial AI Foundation. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Markus Dablander, Hoang Le Truong\n-/",
+      "destination_sha256": "bc35b82b17aeab1e9bffca046637d3c88519b7eb3d254e872ccecc2ca0bc051b"
+    },
+    {
+      "record_id": "dalek-038",
+      "destination": "Math/Solanalib/Math/Curve25519Dalek/FieldPowers.lean",
+      "reuse": "Power (p - 5) / 8 from the shared addition chain",
+      "source_notice": "/-\nCopyright 2026 The Beneficial AI Foundation. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Markus Dablander, Hoang Le Truong\n-/",
+      "destination_sha256": "bc35b82b17aeab1e9bffca046637d3c88519b7eb3d254e872ccecc2ca0bc051b"
+    },
+    {
+      "record_id": "dalek-039",
+      "destination": "Math/Solanalib/Math/Curve25519Dalek/FieldPowers.lean",
+      "reuse": "Inversion and the zero case from the source addition chain",
+      "source_notice": "/-\nCopyright 2026 The Beneficial AI Foundation. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Markus Dablander, Hoang Le Truong\n-/",
+      "destination_sha256": "bc35b82b17aeab1e9bffca046637d3c88519b7eb3d254e872ccecc2ca0bc051b"
+    },
+    {
+      "record_id": "dalek-040",
+      "destination": "Math/Solanalib/Math/Curve25519Dalek/FieldSqrt.lean",
+      "reuse": "Square-root candidate, correction branches and successful inverse-root equation",
+      "source_notice": "/-\nCopyright 2026 The Beneficial AI Foundation. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Markus Dablander, Hoang Le Truong, Alessandro D'Angelo\n-/",
+      "original_notice": "/-\nCopyright 2026 The Beneficial AI Foundation. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Markus Dablander, Hoang Le Truong, Alessandro D'Angelo\n-/",
+      "destination_sha256": "fe41765006a3d6954aa5573c09bfb9945f83496a5470755d023f6a8589b3afb3"
+    },
+    {
+      "record_id": "dalek-041",
+      "destination": "Math/Solanalib/Math/Curve25519Dalek/CoordinateBridge.lean",
+      "reuse": "Projective, completed, extended and Niels representation equations",
+      "source_notice": "/-\nCopyright 2025 The Beneficial AI Foundation. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Alessandro D'Angelo, Oliver Butterley\n-/",
+      "original_notice": "/-\nCopyright 2025 The Beneficial AI Foundation. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Alessandro D'Angelo, Oliver Butterley\n-/",
+      "destination_sha256": "5b2ce476c1ba5ec96e86aa706a329e545ba392bb4fb5731a6408ff143073913f"
+    },
+    {
+      "record_id": "dalek-042",
+      "destination": "Math/Solanalib/Math/Curve25519Dalek/CoordinateBridge.lean",
+      "reuse": "Projective-to-extended conversion and denominator preservation",
+      "source_notice": "/-\nCopyright 2025 The Beneficial AI Foundation. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Markus Dablander, Hoang Le Truong\n-/",
+      "destination_sha256": "5b2ce476c1ba5ec96e86aa706a329e545ba392bb4fb5731a6408ff143073913f"
+    },
+    {
+      "record_id": "dalek-043",
+      "destination": "Math/Solanalib/Math/Curve25519Dalek/CoordinateBridge.lean",
+      "reuse": "Completed-to-projective conversion",
+      "source_notice": "/-\nCopyright 2025 The Beneficial AI Foundation. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Markus Dablander, Hoang Le Truong\n-/",
+      "destination_sha256": "5b2ce476c1ba5ec96e86aa706a329e545ba392bb4fb5731a6408ff143073913f"
+    },
+    {
+      "record_id": "dalek-044",
+      "destination": "Math/Solanalib/Math/Curve25519Dalek/CoordinateBridge.lean",
+      "reuse": "Completed-to-extended conversion",
+      "source_notice": "/-\nCopyright 2025 The Beneficial AI Foundation. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Markus Dablander, Hoang Le Truong\n-/",
+      "destination_sha256": "5b2ce476c1ba5ec96e86aa706a329e545ba392bb4fb5731a6408ff143073913f"
+    },
+    {
+      "record_id": "dalek-045",
+      "destination": "Math/Solanalib/Math/Curve25519Dalek/CoordinateBridge.lean",
+      "reuse": "Cached Niels conversion and field constants",
+      "source_notice": "/-\nCopyright 2026 The Beneficial AI Foundation. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Markus Dablander, Alessandro D'Angelo, Hoang Le Truong\n-/",
+      "destination_sha256": "5b2ce476c1ba5ec96e86aa706a329e545ba392bb4fb5731a6408ff143073913f"
+    },
+    {
+      "record_id": "dalek-046",
+      "destination": "Math/Solanalib/Math/Curve25519Dalek/CoordinateDoubling.lean",
+      "reuse": "Doubling formulas, on-curve factorization and nonzero denominators",
+      "source_notice": "/-\nCopyright 2025 The Beneficial AI Foundation. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Markus Dablander, Alessandro D'Angelo\n-/",
+      "original_notice": "/-\nCopyright 2025 The Beneficial AI Foundation. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Markus Dablander, Alessandro D'Angelo\n-/",
+      "destination_sha256": "f4e90362e544fec6528a3b6a194996ed772c36072147f7db985c5507165a7fc3"
+    },
+    {
+      "record_id": "dalek-047",
+      "destination": "Math/Solanalib/Math/Curve25519Dalek/CoordinateAddition.lean",
+      "reuse": "Extended plus Niels completed-coordinate formulas",
+      "source_notice": "/-\nCopyright 2025 The Beneficial AI Foundation. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Hoang Le Truong, Oliver Butterley\n-/",
+      "original_notice": "/-\nCopyright 2025 The Beneficial AI Foundation. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Hoang Le Truong, Oliver Butterley\n-/",
+      "destination_sha256": "04f5a8f0ee6bb4a680dd2231432cfff1baf8667bd536e86d16fc72ec0d90a19a"
+    },
+    {
+      "record_id": "dalek-048",
+      "destination": "Math/Solanalib/Math/Curve25519Dalek/CoordinateAddition.lean",
+      "reuse": "Extended minus Niels completed-coordinate formulas",
+      "source_notice": "/-\nCopyright 2025 The Beneficial AI Foundation. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Hoang Le Truong\n-/",
+      "destination_sha256": "04f5a8f0ee6bb4a680dd2231432cfff1baf8667bd536e86d16fc72ec0d90a19a"
+    },
+    {
+      "record_id": "dalek-049",
+      "destination": "Math/Solanalib/Math/Curve25519Dalek/ScalarNafWords.lean",
+      "reuse": "Word-buffer interpretation and cross-word power-of-two arithmetic",
+      "source_notice": "/-\nCopyright 2026 The Beneficial AI Foundation. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Oliver Butterley, Markus Dablander, Hoang Le Truong\n-/",
+      "original_notice": "/-\nCopyright 2026 The Beneficial AI Foundation. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Oliver Butterley, Markus Dablander, Hoang Le Truong\n-/",
+      "destination_sha256": "3958d4de077eb8fe8afe54cd6c15cc96b32c83e2eada8622ca0d183f433f1621"
+    },
+    {
+      "record_id": "dalek-050",
+      "destination": "Math/Solanalib/Math/Curve25519Dalek/ScalarNaf.lean",
+      "reuse": "Carry, zero-tail and weighted-digit invariants specialized to width five",
+      "source_notice": "/-\nCopyright 2026 The Beneficial AI Foundation. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Oliver Butterley, Markus Dablander, Hoang Le Truong\n-/",
+      "original_notice": "/-\nCopyright 2026 The Beneficial AI Foundation. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Oliver Butterley, Markus Dablander, Hoang Le Truong\n-/",
+      "destination_sha256": "f5eead31d8b7465dd272932770ee987cfee0090e8018b4da4eaa41dfa20ef586"
+    },
+    {
+      "record_id": "dalek-051",
+      "destination": "Math/Solanalib/Math/Curve25519Dalek/RistrettoDecodeGeometry.lean",
+      "reuse": "Decompression on-curve geometry",
+      "source_notice": "/-\nCopyright 2026 The Beneficial AI Foundation. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Alessandro D'Angelo, Oliver Butterley, Markus Dablander\n-/",
+      "original_notice": "/-\nCopyright 2026 The Beneficial AI Foundation. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Alessandro D'Angelo, Oliver Butterley, Markus Dablander\n-/",
+      "destination_sha256": "5afe695dce61e540e48dde748ab5e110e02247eeb258872e767a1dc975f4501f"
+    },
+    {
+      "record_id": "dalek-052",
+      "destination": "Math/Solanalib/Math/Curve25519Dalek/RistrettoDecoding.lean",
+      "reuse": "Decompression geometry and membership in the doubling image",
+      "source_notice": "/-\nCopyright 2026 The Beneficial AI Foundation. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Alessandro D'Angelo, Oliver Butterley, Markus Dablander\n-/",
+      "original_notice": "/-\nCopyright 2026 The Beneficial AI Foundation. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Alessandro D'Angelo, Oliver Butterley, Markus Dablander\n-/",
+      "destination_sha256": "2381fded50691ee8344c86cfce71c2fc89f3c13a3f639539367c06c4d0cb6efa"
+    },
+    {
+      "record_id": "dalek-053",
+      "destination": "Math/Solanalib/Math/Curve25519Dalek/RistrettoDecoding.lean",
+      "reuse": "Connecting source field operations and the inverse-root condition to Edwards coordinates",
+      "source_notice": "/-\nCopyright 2026 The Beneficial AI Foundation. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Markus Dablander, Alessandro D'Angelo\n-/",
+      "destination_sha256": "2381fded50691ee8344c86cfce71c2fc89f3c13a3f639539367c06c4d0cb6efa"
+    },
+    {
+      "record_id": "dalek-054",
+      "destination": "Math/Solanalib/Math/Curve25519Dalek/RistrettoDecoding.lean",
+      "reuse": "Successful source guards expose the valid decoded point",
+      "source_notice": "/-\nCopyright 2026 The Beneficial AI Foundation. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Markus Dablander\n-/",
+      "destination_sha256": "2381fded50691ee8344c86cfce71c2fc89f3c13a3f639539367c06c4d0cb6efa"
+    },
+    {
+      "record_id": "dalek-055",
+      "destination": "Math/Solanalib/Math/Curve25519Dalek/ScalarOperations.lean",
+      "destination_sha256": "b6d0608ec9a47baf810a0ba0980956ac5d2f12588047be6a5ceeaab498d15b44",
+      "reuse": "Adapted the addition carry argument to the direct byte and limb operations; proved weaker exact integer-interval hypotheses separately.",
+      "source_notice": "/-\nCopyright 2025 The Beneficial AI Foundation. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Markus Dablander, Liao Zhang, Oliver Butterley, Hoang Le Truong\n-/",
+      "original_notice": "/-\nCopyright 2025 The Beneficial AI Foundation. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Markus Dablander, Liao Zhang, Oliver Butterley, Hoang Le Truong\n-/"
+    },
+    {
+      "record_id": "dalek-056",
+      "destination": "Math/Solanalib/Math/Curve25519Dalek/ScalarOperations.lean",
+      "destination_sha256": "b6d0608ec9a47baf810a0ba0980956ac5d2f12588047be6a5ceeaab498d15b44",
+      "reuse": "Adapted double Montgomery cancellation; the direct stored-byte multiplication theorem is unconditional.",
+      "source_notice": "/-\nCopyright 2025 The Beneficial AI Foundation. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Jinxing Lim\n-/"
+    },
+    {
+      "record_id": "dalek-057",
+      "destination": "Math/Solanalib/Math/Curve25519Dalek/ScalarWideBits.lean",
+      "destination_sha256": "51bf1d0be0d7a76a34601090435e84be09b31da6039f54e843631e7f6c8ce23b",
+      "reuse": "Adapted byte and limb bit slicing to the actual source bit-260 wide split.",
+      "source_notice": "/-\nCopyright 2025 The Beneficial AI Foundation. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Markus Dablander, Alessandro D'Angelo\n-/",
+      "original_notice": "/-\nCopyright 2025 The Beneficial AI Foundation. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Markus Dablander, Alessandro D'Angelo\n-/"
+    },
+    {
+      "record_id": "dalek-058",
+      "destination": "Math/Solanalib/Math/Curve25519Dalek/ScalarWideBits.lean",
+      "destination_sha256": "51bf1d0be0d7a76a34601090435e84be09b31da6039f54e843631e7f6c8ce23b",
+      "reuse": "Adapted the wide byte split and low/high reconstruction arguments.",
+      "source_notice": "/-\nCopyright 2025 The Beneficial AI Foundation. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Markus Dablander, Alessandro D'Angelo\n-/",
+      "original_notice": "/-\nCopyright 2025 The Beneficial AI Foundation. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Markus Dablander, Alessandro D'Angelo\n-/"
+    },
+    {
+      "record_id": "dalek-059",
+      "destination": "Math/Solanalib/Math/Curve25519Dalek/ScalarWide.lean",
+      "destination_sha256": "9f00d1c2eb2906811e0ab5602c7e9ba83fc299188e3cc3fd39578b425a441ad9",
+      "reuse": "Adapted the wide-constructor modular arithmetic to the direct Montgomery operations.",
+      "source_notice": "/-\nCopyright 2025 The Beneficial AI Foundation. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Markus Dablander, Alessandro D'Angelo\n-/",
+      "original_notice": "/-\nCopyright 2025 The Beneficial AI Foundation. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Markus Dablander, Alessandro D'Angelo\n-/"
+    },
+    {
+      "record_id": "dalek-060",
+      "destination": "Math/Solanalib/Math/Curve25519Dalek/ScalarWide.lean",
+      "destination_sha256": "9f00d1c2eb2906811e0ab5602c7e9ba83fc299188e3cc3fd39578b425a441ad9",
+      "reuse": "Adapted wide scalar construction correctness to direct packing and canonicality.",
+      "source_notice": "/-\nCopyright 2026 The Beneficial AI Foundation. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Oliver Butterley, Markus Dablander\n-/"
+    },
+    {
+      "record_id": "dalek-061",
+      "destination": "Math/Solanalib/Math/Curve25519Dalek/FieldSqrtComplete.lean",
+      "destination_sha256": "33f56a68a0fbdfca112a021acb19e7b310dd395968c8a2b81ccc5ea29a5203cc",
+      "reuse": "Specialized the existing power-collection and Euler-criterion argument to numerator one through the direct field-operation bridge; zero is handled separately.",
+      "source_notice": "/-\nCopyright 2026 The Beneficial AI Foundation. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Markus Dablander, Hoang Le Truong, Alessandro D'Angelo\n-/",
+      "original_notice": "/-\nCopyright 2026 The Beneficial AI Foundation. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Markus Dablander, Hoang Le Truong, Alessandro D'Angelo\n-/"
+    },
+    {
+      "record_id": "dalek-062",
+      "destination": "Math/Solanalib/Math/Curve25519Dalek/ScalarRadix16.lean",
+      "destination_sha256": "e2f16b85bc55a0a6ddf7fdf74ebd2964e5d1d447f8279cc174b803090c4e6f77",
+      "reuse": "Adapted nibble decomposition, ascending recentering invariants and signed digit bounds to the exact direct byte/carry operations.",
+      "source_notice": "/-\nCopyright 2026 The Beneficial AI Foundation. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Hoang Le Truong\n-/",
+      "original_notice": "/-\nCopyright 2026 The Beneficial AI Foundation. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Hoang Le Truong\n-/"
+    },
+    {
+      "record_id": "dalek-063",
+      "destination": "Math/Solanalib/Math/Curve25519Dalek/LookupTable.lean",
+      "destination_sha256": "87267f03ec9c0cd58c8b80c962213b6c1e60c23e4d68a05ea85b87f9fd83910d",
+      "reuse": "Adapted the consecutive-multiple table construction invariant to the direct cached-coordinate implementation.",
+      "source_notice": "/-\nCopyright 2026 The Beneficial AI Foundation. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Alessandro D'Angelo\n-/",
+      "original_notice": "/-\nCopyright 2026 The Beneficial AI Foundation. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Alessandro D'Angelo\n-/"
+    },
+    {
+      "record_id": "dalek-064",
+      "destination": "Math/Solanalib/Math/Curve25519Dalek/LookupTable.lean",
+      "destination_sha256": "87267f03ec9c0cd58c8b80c962213b6c1e60c23e4d68a05ea85b87f9fd83910d",
+      "reuse": "Adapted the fixed eight-entry selection invariant to the explicit direct scan, signed casts and conditional cached negation.",
+      "source_notice": "/-\nCopyright 2026 The Beneficial AI Foundation. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Alessandro D'Angelo\n-/",
+      "original_notice": "/-\nCopyright 2026 The Beneficial AI Foundation. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Alessandro D'Angelo\n-/"
+    },
+    {
+      "record_id": "dalek-065",
+      "destination": "Math/Solanalib/Math/Curve25519Dalek/LookupTable.lean",
+      "destination_sha256": "87267f03ec9c0cd58c8b80c962213b6c1e60c23e4d68a05ea85b87f9fd83910d",
+      "reuse": "Adapted the cached-coordinate negation representation proof.",
+      "source_notice": "/-\nCopyright 2025 The Beneficial AI Foundation. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Hoang Le Truong, Alessandro D'Angelo\n-/"
+    },
+    {
+      "record_id": "dalek-066",
+      "destination": "Math/Solanalib/Math/Curve25519Dalek/RistrettoEncodingOps.lean",
+      "destination_sha256": "9db43cc9a5d0c2192c85007c6a1b69dd1d6881db0bd7959acef630371347c334",
+      "reuse": "Adapted the existing proof argument to the direct source operations and the retained Ristretto mathematics.",
+      "source_notice": "/-\nCopyright 2026 The Beneficial AI Foundation. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Markus Dablander, Alessandro D'Angelo\n-/",
+      "original_notice": "/-\nCopyright 2026 The Beneficial AI Foundation. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Markus Dablander, Alessandro D'Angelo\n-/"
+    },
+    {
+      "record_id": "dalek-067",
+      "destination": "Math/Solanalib/Math/Curve25519Dalek/RistrettoEncoding.lean",
+      "destination_sha256": "0b6810d4b2bf952ad55e4d08caf0ceb1b00a6b0e9652329e3ff706b7d38d34d8",
+      "reuse": "Adapted the existing proof argument to the direct source operations and the retained Ristretto mathematics.",
+      "source_notice": "/-\nCopyright 2026 The Beneficial AI Foundation. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Markus Dablander, Alessandro D'Angelo\n-/",
+      "original_notice": "/-\nCopyright 2026 The Beneficial AI Foundation. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Markus Dablander, Alessandro D'Angelo\n-/"
+    },
+    {
+      "record_id": "dalek-068",
+      "destination": "Math/Solanalib/Math/Curve25519Dalek/RistrettoEncodingGeometry.lean",
+      "destination_sha256": "f438b978769e8695ad08008b75fb23c9f047d8a9cc3080468217128dbb08ab83",
+      "reuse": "Adapted the existing proof argument to the direct source operations and the retained Ristretto mathematics.",
+      "source_notice": "/-\nCopyright 2026 The Beneficial AI Foundation. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Alessandro D'Angelo, Oliver Butterley, Markus Dablander\n-/",
+      "original_notice": "/-\nCopyright 2026 The Beneficial AI Foundation. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Alessandro D'Angelo, Oliver Butterley, Markus Dablander\n-/"
+    },
+    {
+      "record_id": "dalek-069",
+      "destination": "Math/Solanalib/Math/Curve25519Dalek/RistrettoRoundtripGeometry.lean",
+      "destination_sha256": "c332c59a1e09d88f266749052dd434f8ddab2814bf54a6c40905c7501611ee04",
+      "reuse": "Adapted the existing proof argument to the direct source operations and the retained Ristretto mathematics.",
+      "source_notice": "/-\nCopyright 2026 The Beneficial AI Foundation. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Alessandro D'Angelo, Oliver Butterley, Markus Dablander\n-/",
+      "original_notice": "/-\nCopyright 2026 The Beneficial AI Foundation. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Alessandro D'Angelo, Oliver Butterley, Markus Dablander\n-/"
+    },
+    {
+      "record_id": "dalek-070",
+      "destination": "Math/Solanalib/Math/Curve25519Dalek/RistrettoEncodingDecode.lean",
+      "destination_sha256": "e8857cab775c7525bbebbb006e3a0d3e0b25c8dc1bcd4522781b5a196df9adcc",
+      "reuse": "Adapted the existing proof argument to the direct source operations and the retained Ristretto mathematics.",
+      "source_notice": "/-\nCopyright 2026 The Beneficial AI Foundation. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Alessandro D'Angelo, Oliver Butterley, Markus Dablander\n-/",
+      "original_notice": "/-\nCopyright 2026 The Beneficial AI Foundation. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Alessandro D'Angelo, Oliver Butterley, Markus Dablander\n-/"
+    },
+    {
+      "record_id": "dalek-071",
+      "destination": "Math/Solanalib/Math/Curve25519Dalek/RistrettoEncodingDecode.lean",
+      "destination_sha256": "e8857cab775c7525bbebbb006e3a0d3e0b25c8dc1bcd4522781b5a196df9adcc",
+      "reuse": "Adapted the existing proof argument to the direct source operations and the retained Ristretto mathematics.",
+      "source_notice": "/-\nCopyright 2026 The Beneficial AI Foundation. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Markus Dablander, Alessandro D'Angelo\n-/"
+    },
+    {
+      "record_id": "dalek-072",
+      "destination": "Math/Solanalib/Math/Curve25519Dalek/ScalarConstructors.lean",
+      "destination_sha256": "07a0fe50a64813934728a1277e2b9b5aa40499f0b87adb969550491ace2b7472",
+      "reuse": "Adapted exact little-endian integer reconstruction to the source zero buffer and eight writes; derived canonicality and field value without caller bounds.",
+      "source_notice": "/-\nCopyright 2026 The Beneficial AI Foundation. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Hoang Le Truong\n-/",
+      "original_notice": "/-\nCopyright 2026 The Beneficial AI Foundation. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Hoang Le Truong\n-/"
+    }
+  ]
+}

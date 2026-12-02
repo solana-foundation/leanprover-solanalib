@@ -14,8 +14,9 @@ Each rule below is marked **checked** when a script or the build rejects a viola
 | Extend the contract vocabulary | `packages/solanalib-contracts`, namespace `Solanalib.Contracts` | Lean core and Std |
 | Model a function of a Rust crate | `packages/solanalib-specs`, namespace `Solanalib.Specs.<Crate>`; shared pieces in `Solanalib.Specs.Core` | Lean core and Std, runtime, contracts, the shared core and registered crate dependencies |
 | Add a scenario test | The matching `SolanalibTest` tree of the same package | The above, plus the test roots of the same package |
+| Reuse Dalek mathematics or connect a direct verifier to its algebra | `Math` and `Token2022Verification`, namespace `Solanalib.Math` | Lean, Std, the pinned Mathlib, the registered mathematical dependencies and the corresponding crate implementation |
 
-- **Checked.** No library imports Mathlib. `just audit` runs the import-tier check.
+- **Checked.** Runtime, contract, crate and sBPF libraries do not import Mathlib or the mathematical proof layer. The separate mathematical libraries may import Mathlib and the corresponding crate implementation. `just audit` runs the import-tier check.
 - **Checked.** Everything is one Lake package, `solanalib`, with one build directory. Do not add a `lakefile` under `packages/` or `tools/`, and do not add Lean sources at the repository root. Every module has exactly one owning library.
 - **Review.** Use the shared `Solanalib.Runtime` types for public keys, accounts and instructions. Do not define a second account or key type.
 - **Review.** Compilers, program logics and proofs about a specific application belong in a separate repository that depends on this one.
@@ -36,6 +37,7 @@ These rules matter more than any style rule. A change that breaks one of them is
 | Introduce a new, named contract when behavior differs between releases. | Weaken an existing contract so that it covers more releases. |
 
 - **Checked.** Runtime, contract and crate proofs depend only on `propext`, `Classical.choice` and `Quot.sound`. `sorry` fails the build. `native_decide` fails the axiom audit. The audits cover every owned declaration, including private and generated ones.
+- **Checked.** The mathematical proof libraries have the same axiom boundary. `just test-math` checks every owned declaration, including the adopted certificate support. Original mathematical definitions and certificate elaborators use their existing Mathlib proof techniques; they are separate from executable crate models.
 - **Review.** A model proof plus a passing native replay supports correspondence with the Rust code. It is not a proof about the Rust implementation, and nothing in the repository should say that it is. Interpretation obligations go in [BINDINGS.md](packages/solanalib-specs/BINDINGS.md), runtime assumptions in [TRUST.md](packages/solanalib-runtime/TRUST.md).
 
 ## Lean code
@@ -67,7 +69,7 @@ namespace Solanalib.Runtime
 end Solanalib.Runtime
 ```
 
-- **Checked.** The first six lines contain the copyright line, the Apache 2.0 line and `Authors: <Project> Contributors`. Keep the notice a file already has; use your own organization for a new file.
+- **Checked.** The first six lines contain the copyright and Apache 2.0 lines. New files use `Authors: <Project> Contributors`. Imported mathematics retains its original notices, including named authors and notices without a separate author line.
 - **Checked.** The `/-! ... -/` module description comes after the imports.
 - **Checked.** Lines are at most 100 characters, except lines with a URL. Write `fun`, not `λ`. Write `<|` or `|>`, not `$`. `autoImplicit` is off.
 - **Review.** Write a module description for every new file: what is modeled, the source it follows, what is not covered, and a link to the source note.

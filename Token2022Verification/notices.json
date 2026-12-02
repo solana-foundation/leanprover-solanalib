@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "entries": [
+    {
+      "path": "Token2022Verification/Solanalib/Math/SolanaZkSdk/BatchedGroupedValidity2.lean",
+      "sha256": "463414ffccd5fdd5800425aaddbaf5f8f1faabb915867dac50eca47bb4a407ee",
+      "notice": "/-\nCopyright (c) 2026 Harmonic. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Solanalib Contributors\n-/\n"
+    },
+    {
+      "path": "Token2022Verification/Solanalib/Math/SolanaZkSdk/BatchedGroupedValidity2Arithmetic.lean",
+      "sha256": "463414ffccd5fdd5800425aaddbaf5f8f1faabb915867dac50eca47bb4a407ee",
+      "notice": "/-\nCopyright (c) 2026 Harmonic. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Solanalib Contributors\n-/\n"
+    },
+    {
+      "path": "Token2022Verification/Solanalib/Math/SolanaZkSdk/BatchedGroupedValidity2Honest.lean",
+      "sha256": "463414ffccd5fdd5800425aaddbaf5f8f1faabb915867dac50eca47bb4a407ee",
+      "notice": "/-\nCopyright (c) 2026 Harmonic. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Solanalib Contributors\n-/\n"
+    },
+    {
+      "path": "Token2022Verification/Solanalib/Math/SolanaZkSdk/BatchedGroupedValidity3.lean",
+      "sha256": "463414ffccd5fdd5800425aaddbaf5f8f1faabb915867dac50eca47bb4a407ee",
+      "notice": "/-\nCopyright (c) 2026 Harmonic. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Solanalib Contributors\n-/\n"
+    },
+    {
+      "path": "Token2022Verification/Solanalib/Math/SolanaZkSdk/BatchedGroupedValidity3Arithmetic.lean",
+      "sha256": "463414ffccd5fdd5800425aaddbaf5f8f1faabb915867dac50eca47bb4a407ee",
+      "notice": "/-\nCopyright (c) 2026 Harmonic. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Solanalib Contributors\n-/\n"
+    },
+    {
+      "path": "Token2022Verification/Solanalib/Math/SolanaZkSdk/BatchedGroupedValidity3Honest.lean",
+      "sha256": "463414ffccd5fdd5800425aaddbaf5f8f1faabb915867dac50eca47bb4a407ee",
+      "notice": "/-\nCopyright (c) 2026 Harmonic. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Solanalib Contributors\n-/\n"
+    },
+    {
+      "path": "Token2022Verification/Solanalib/Math/SolanaZkSdk/CiphertextCiphertextEquality.lean",
+      "sha256": "463414ffccd5fdd5800425aaddbaf5f8f1faabb915867dac50eca47bb4a407ee",
+      "notice": "/-\nCopyright (c) 2026 Harmonic. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Solanalib Contributors\n-/\n"
+    },
+    {
+      "path": "Token2022Verification/Solanalib/Math/SolanaZkSdk/CiphertextCiphertextEqualityDirect.lean",
+      "sha256": "463414ffccd5fdd5800425aaddbaf5f8f1faabb915867dac50eca47bb4a407ee",
+      "notice": "/-\nCopyright (c) 2026 Harmonic. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Solanalib Contributors\n-/\n"
+    },
+    {
+      "path": "Token2022Verification/Solanalib/Math/SolanaZkSdk/CiphertextCiphertextEqualityHonest.lean",
+      "sha256": "463414ffccd5fdd5800425aaddbaf5f8f1faabb915867dac50eca47bb4a407ee",
+      "notice": "/-\nCopyright (c) 2026 Harmonic. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Solanalib Contributors\n-/\n"
+    },
+    {
+      "path": "Token2022Verification/Solanalib/Math/SolanaZkSdk/CiphertextCommitmentEquality.lean",
+      "sha256": "463414ffccd5fdd5800425aaddbaf5f8f1faabb915867dac50eca47bb4a407ee",
+      "notice": "/-\nCopyright (c) 2026 Harmonic. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Solanalib Contributors\n-/\n"
+    },
+    {
+      "path": "Token2022Verification/Solanalib/Math/SolanaZkSdk/CiphertextCommitmentEqualityHonest.lean",
+      "sha256": "463414ffccd5fdd5800425aaddbaf5f8f1faabb915867dac50eca47bb4a407ee",
+      "notice": "/-\nCopyright (c) 2026 Harmonic. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Solanalib Contributors\n-/\n"
+    },
+    {
+      "path": "Token2022Verification/Solanalib/Math/SolanaZkSdk/GroupedValidity2.lean",
+      "sha256": "463414ffccd5fdd5800425aaddbaf5f8f1faabb915867dac50eca47bb4a407ee",
+      "notice": "/-\nCopyright (c) 2026 Harmonic. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Solanalib Contributors\n-/\n"
+    },
+    {
+      "path": "Token2022Verification/Solanalib/Math/SolanaZkSdk/GroupedValidity2Honest.lean",
+      "sha256": "463414ffccd5fdd5800425aaddbaf5f8f1faabb915867dac50eca47bb4a407ee",
+      "notice": "/-\nCopyright (c) 2026 Harmonic. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Solanalib Contributors\n-/\n"
+    },
+    {
+      "path": "Token2022Verification/Solanalib/Math/SolanaZkSdk/GroupedValidity3.lean",
+      "sha256": "463414ffccd5fdd5800425aaddbaf5f8f1faabb915867dac50eca47bb4a407ee",
+      "notice": "/-\nCopyright (c) 2026 Harmonic. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Solanalib Contributors\n-/\n"
+    },
+    {
+      "path": "Token2022Verification/Solanalib/Math/SolanaZkSdk/PercentageWithCapAlgebra.lean",
+      "sha256": "463414ffccd5fdd5800425aaddbaf5f8f1faabb915867dac50eca47bb4a407ee",
+      "notice": "/-\nCopyright (c) 2026 Harmonic. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Solanalib Contributors\n-/\n"
+    },
+    {
+      "path": "Token2022Verification/Solanalib/Math/SolanaZkSdk/PercentageWithCapDirect.lean",
+      "sha256": "463414ffccd5fdd5800425aaddbaf5f8f1faabb915867dac50eca47bb4a407ee",
+      "notice": "/-\nCopyright (c) 2026 Harmonic. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Solanalib Contributors\n-/\n"
+    },
+    {
+      "path": "Token2022Verification/Solanalib/Math/SolanaZkSdk/PercentageWithCapHonest.lean",
+      "sha256": "463414ffccd5fdd5800425aaddbaf5f8f1faabb915867dac50eca47bb4a407ee",
+      "notice": "/-\nCopyright (c) 2026 Harmonic. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Solanalib Contributors\n-/\n"
+    },
+    {
+      "path": "Token2022Verification/Solanalib/Math/SolanaZkSdk/PubkeyBridge.lean",
+      "sha256": "463414ffccd5fdd5800425aaddbaf5f8f1faabb915867dac50eca47bb4a407ee",
+      "notice": "/-\nCopyright (c) 2026 Harmonic. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Solanalib Contributors\n-/\n"
+    },
+    {
+      "path": "Token2022Verification/Solanalib/Math/SolanaZkSdk/PubkeyCompleteness.lean",
+      "sha256": "463414ffccd5fdd5800425aaddbaf5f8f1faabb915867dac50eca47bb4a407ee",
+      "notice": "/-\nCopyright (c) 2026 Harmonic. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Solanalib Contributors\n-/\n"
+    },
+    {
+      "path": "Token2022Verification/Solanalib/Math/SolanaZkSdk/PubkeyCompletenessHonest.lean",
+      "sha256": "463414ffccd5fdd5800425aaddbaf5f8f1faabb915867dac50eca47bb4a407ee",
+      "notice": "/-\nCopyright (c) 2026 Harmonic. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Solanalib Contributors\n-/\n"
+    },
+    {
+      "path": "Token2022Verification/Solanalib/Math/SolanaZkSdk/PubkeyDirect.lean",
+      "sha256": "463414ffccd5fdd5800425aaddbaf5f8f1faabb915867dac50eca47bb4a407ee",
+      "notice": "/-\nCopyright (c) 2026 Harmonic. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Solanalib Contributors\n-/\n"
+    },
+    {
+      "path": "Token2022Verification/Solanalib/Math/SolanaZkSdk/PubkeyValidity.lean",
+      "sha256": "463414ffccd5fdd5800425aaddbaf5f8f1faabb915867dac50eca47bb4a407ee",
+      "notice": "/-\nCopyright (c) 2026 Harmonic. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Solanalib Contributors\n-/\n"
+    },
+    {
+      "path": "Token2022Verification/Solanalib/Math/SolanaZkSdk/SigmaCommon.lean",
+      "sha256": "463414ffccd5fdd5800425aaddbaf5f8f1faabb915867dac50eca47bb4a407ee",
+      "notice": "/-\nCopyright (c) 2026 Harmonic. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Solanalib Contributors\n-/\n"
+    },
+    {
+      "path": "Token2022Verification/Solanalib/Math/SolanaZkSdk/Vandermonde.lean",
+      "sha256": "463414ffccd5fdd5800425aaddbaf5f8f1faabb915867dac50eca47bb4a407ee",
+      "notice": "/-\nCopyright (c) 2026 Harmonic. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Solanalib Contributors\n-/\n"
+    },
+    {
+      "path": "Token2022Verification/Solanalib/Math/SolanaZkSdk/ZeroCiphertextAlgebra.lean",
+      "sha256": "463414ffccd5fdd5800425aaddbaf5f8f1faabb915867dac50eca47bb4a407ee",
+      "notice": "/-\nCopyright (c) 2026 Harmonic. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Solanalib Contributors\n-/\n"
+    },
+    {
+      "path": "Token2022Verification/Solanalib/Math/SolanaZkSdk/ZeroCiphertextConstructor.lean",
+      "sha256": "463414ffccd5fdd5800425aaddbaf5f8f1faabb915867dac50eca47bb4a407ee",
+      "notice": "/-\nCopyright (c) 2026 Harmonic. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Solanalib Contributors\n-/\n"
+    },
+    {
+      "path": "Token2022Verification/Solanalib/Math/SolanaZkSdk/ZeroCiphertextDirect.lean",
+      "sha256": "463414ffccd5fdd5800425aaddbaf5f8f1faabb915867dac50eca47bb4a407ee",
+      "notice": "/-\nCopyright (c) 2026 Harmonic. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Solanalib Contributors\n-/\n"
+    },
+    {
+      "path": "Token2022Verification/Solanalib/Math/SolanaZkSdk/ZeroCiphertextHonest.lean",
+      "sha256": "463414ffccd5fdd5800425aaddbaf5f8f1faabb915867dac50eca47bb4a407ee",
+      "notice": "/-\nCopyright (c) 2026 Harmonic. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Solanalib Contributors\n-/\n"
+    },
+    {
+      "path": "Token2022Verification/Solanalib/Math/SolanaZkSdk.lean",
+      "sha256": "463414ffccd5fdd5800425aaddbaf5f8f1faabb915867dac50eca47bb4a407ee",
+      "notice": "/-\nCopyright (c) 2026 Harmonic. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Solanalib Contributors\n-/\n"
+    }
+  ]
+}

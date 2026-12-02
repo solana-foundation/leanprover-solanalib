@@ -1,0 +1,902 @@
+{
+  "schema_version": 2,
+  "validated_date_pacific": "2026-12-02",
+  "status": "passed",
+  "scope": "Nine direct sigma verifiers from SDK 8.0.1 and the selected serial/u64 Dalek operations used by their implementations.",
+  "target": {
+    "token_2022_version": "11.1.0",
+    "token_2022_revision": "8867f751c0f69367ba03af4f85510b5611989491",
+    "deployment_evidence": "Token2022Verification/Evidence/zk-verifier-deployment-evidence.json",
+    "agave_release": "v4.4.2",
+    "agave_revision": "1def29ed73e3b6ab84dae0a0df02658b412ae67a",
+    "sdk_version": "8.0.1",
+    "sdk_revision": "509d67bb656a61f1be121a66afebb4338401ffb0",
+    "dalek_version": "4.1.3",
+    "proved_dalek_profile": "serial/u64",
+    "merlin_version": "3.0.0",
+    "lean": "Lean (version 4.34.0, x86_64-unknown-linux-gnu, commit 293d5d0c0c3f3dded4688b3ccd6a33939ac5102b, Release)",
+    "native_toolchain": "1.98.1",
+    "lean_toolchain_sha256": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
+    "lake_manifest_sha256": "c5b7df2dfc24a01233fb893ebd297894aa5f0fb5acb5cf380e715ec911ee39c8",
+    "rustc": "rustc 1.98.1 (48a229cea 2026-09-01)\nbinary: rustc\ncommit-hash: 48a229ceaefd4985c50990b14116b6d856af0985\ncommit-date: 2026-09-01\nhost: x86_64-unknown-linux-gnu\nrelease: 1.98.1\nLLVM version: 22.1.8"
+  },
+  "compiler_source_pins": [
+    {
+      "component": "agave",
+      "revision": "1def29ed73e3b6ab84dae0a0df02658b412ae67a",
+      "source_url": "https://github.com/anza-xyz/agave/blob/1def29ed73e3b6ab84dae0a0df02658b412ae67a/rust-toolchain.toml",
+      "sha256": "0bf007546885bfdc84484863a3b2dd936a89627191998d987cd798759e3935f1",
+      "channel": "1.98.1"
+    },
+    {
+      "component": "token-2022",
+      "revision": "8867f751c0f69367ba03af4f85510b5611989491",
+      "source_url": "https://github.com/solana-program/token-2022/blob/8867f751c0f69367ba03af4f85510b5611989491/rust-toolchain.toml",
+      "sha256": "92b454c1ccf330de9b94242f73bc3214370fb420d5152baeec12dc82ceef9dcc",
+      "channel": "1.93.0"
+    },
+    {
+      "component": "zk-elgamal-proof",
+      "revision": "509d67bb656a61f1be121a66afebb4338401ffb0",
+      "source_url": "https://github.com/solana-program/zk-elgamal-proof/blob/509d67bb656a61f1be121a66afebb4338401ffb0/rust-toolchain.toml",
+      "sha256": "b1de581368035db80c693eda64567b0e59252e3584d3749361d837c757b809e7",
+      "channel": "1.93.1"
+    }
+  ],
+  "cargo_compiler_evidence": {
+    "sdk_serial": {
+      "path": ".lake/token2022-rust-1.98.1/sdk_serial-cargo-rustc-info.json",
+      "sha256": "df223147246b8a258c07abc5e744d763209cd5229d868a3a3bbf49ee7ec8b7b9"
+    },
+    "sdk_host": {
+      "path": ".lake/token2022-rust-1.98.1/sdk_host-cargo-rustc-info.json",
+      "sha256": "5aee6852daa75549d4e2ccc0d60123df285744882dd6798e89bb60773a7f3eaa"
+    },
+    "scalars": {
+      "path": ".lake/token2022-rust-1.98.1/scalars-cargo-rustc-info.json",
+      "sha256": "df223147246b8a258c07abc5e744d763209cd5229d868a3a3bbf49ee7ec8b7b9"
+    },
+    "points": {
+      "path": ".lake/token2022-rust-1.98.1/points-cargo-rustc-info.json",
+      "sha256": "ebb613c54d0118d1711e9a9575e04ee5bd336f335de4e2236974527ea853a5d5"
+    },
+    "extended_points": {
+      "path": ".lake/token2022-rust-1.98.1/extended_points-cargo-rustc-info.json",
+      "sha256": "df223147246b8a258c07abc5e744d763209cd5229d868a3a3bbf49ee7ec8b7b9"
+    },
+    "extended_point_binding": {
+      "path": ".lake/token2022-rust-1.98.1/extended_point_binding-cargo-rustc-info.json",
+      "sha256": "9668b95151d1b2c4f91f45ac54c99f5ceebdecbf39129e12fec7075a69ad698a"
+    }
+  },
+  "serial_rustflags": "--cfg curve25519_dalek_backend=\"serial\" --cfg curve25519_dalek_bits=\"64\" -C overflow-checks=off -C debug-assertions=off",
+  "ordinary_host_rustflags": "-C overflow-checks=off -C debug-assertions=off",
+  "mathematical_audit": {
+    "audited_constants": 2596,
+    "audited_theorems": 2062,
+    "adopted_sources": 85,
+    "adopted_files": 59,
+    "modules": 91,
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "receipt": {
+      "path": ".lake/token2022-current-validation/math-audit.json",
+      "sha256": "3c62761ceb81625b2355fb8430bc20fdc8dcc1f9d6278b86b866bf09873e243d"
+    },
+    "command": "python3.12 tools/model-audit/check_math.py --output <fresh-output.json>"
+  },
+  "source_registry_audit": {
+    "scope": "The 35 added Dalek/SDK production modules and 16 registered models, with their immutable source files and API anchors.",
+    "modules": 35,
+    "models": 16,
+    "immutable_source_files": 27,
+    "api_anchors": 16,
+    "receipt": {
+      "path": ".lake/token2022-current-validation/source-registry-audit.json",
+      "sha256": "8671db655cf5fe8193662f1dd218c5f1713c55c805588d22d3a7836a19abcef7"
+    }
+  },
+  "finite_comparisons": {
+    "started_pacific": "2026-12-02T09:58:25.826685-08:00",
+    "finished_pacific": "2026-12-02T10:22:06.854739-08:00",
+    "case_observations": 197131,
+    "counting": "Each input counts once per campaign. Scalar and basic-point baseline and boundary inputs repeat across seeds. Native repetition and ordinary host replay supply additional agreement evidence within these counts.",
+    "counts": {
+      "scalars": 127486,
+      "basic_points": 22396,
+      "extended_points": 17111,
+      "sigma_verifiers": 24138,
+      "proof_parsers": 6000
+    },
+    "distinct_scalar_operation_inputs": 113204,
+    "distinct_basic_point_operation_inputs": 20723,
+    "campaigns": [
+      {
+        "name": "sdk-verifiers",
+        "status": "passed",
+        "cases": 30138,
+        "manifest": {
+          "path": ".lake/token2022-rust-1.98.1/sdk-verifiers/manifest.json",
+          "sha256": "f06cebc0b8622a026695f89acac64c5fba9b813c704c6991bf5dd56b7d5262c1"
+        },
+        "fixtures": {
+          "path": ".lake/token2022-rust-1.98.1/sdk-verifiers/cases.jsonl",
+          "sha256": "d7e42f67de591ec0b802554e3a78545e0f8dc66f20971da34e017c66959177c9"
+        },
+        "observations": {
+          "native-first.stdout": {
+            "path": ".lake/token2022-rust-1.98.1/sdk-verifiers/native-first.stdout",
+            "sha256": "c564e1534e8ec84d037554a175519e8b8ff70351cc3b58926a434c0150aece62"
+          },
+          "native-second.stdout": {
+            "path": ".lake/token2022-rust-1.98.1/sdk-verifiers/native-second.stdout",
+            "sha256": "c564e1534e8ec84d037554a175519e8b8ff70351cc3b58926a434c0150aece62"
+          },
+          "lean-observations.jsonl": {
+            "path": ".lake/token2022-rust-1.98.1/sdk-verifiers/lean-observations.jsonl",
+            "sha256": "bad4ca2a864e9a0fbcbfa3a02eeb07f9fea1f8a34797067527dae20c88a41a5a"
+          },
+          "host-native-first.stdout": {
+            "path": ".lake/token2022-rust-1.98.1/sdk-verifiers/host-native-first.stdout",
+            "sha256": "c564e1534e8ec84d037554a175519e8b8ff70351cc3b58926a434c0150aece62"
+          },
+          "host-native-second.stdout": {
+            "path": ".lake/token2022-rust-1.98.1/sdk-verifiers/host-native-second.stdout",
+            "sha256": "c564e1534e8ec84d037554a175519e8b8ff70351cc3b58926a434c0150aece62"
+          },
+          "merlin-replay.stdout": {
+            "path": ".lake/token2022-rust-1.98.1/sdk-verifiers/merlin-replay.stdout",
+            "sha256": "c742901208f8004441edf090c9718404499d0e05655740804f5141833707aaf7"
+          },
+          "host-merlin-replay.stdout": {
+            "path": ".lake/token2022-rust-1.98.1/sdk-verifiers/host-merlin-replay.stdout",
+            "sha256": "c742901208f8004441edf090c9718404499d0e05655740804f5141833707aaf7"
+          }
+        },
+        "native_runs": 2,
+        "negative_controls": [
+          "changed-result",
+          "changed-entry-stage",
+          "missing-observation",
+          "changed-challenge-byte",
+          "changed-final-transcript"
+        ],
+        "reproduction_command": [
+          "python3.12",
+          "Token2022Verification/Conformance/run-verifiers.py",
+          "--fixtures",
+          ".lake/token2022-rust-1.98.1/sdk-verifiers/cases.jsonl",
+          "--workers",
+          "16",
+          "--host-replay",
+          "--evidence-dir",
+          ".lake/token2022-comparison-check/sdk-verifiers"
+        ]
+      },
+      {
+        "name": "scalars-1",
+        "status": "passed",
+        "cases": 63743,
+        "manifest": {
+          "path": ".lake/token2022-rust-1.98.1/scalars-1/manifest.json",
+          "sha256": "011d5b8d398acbf50e32337622eb62603db56c8cfa2569ee2410a63b955a37a9"
+        },
+        "fixtures": {
+          "path": ".lake/token2022-rust-1.98.1/scalars-1/cases.tsv",
+          "sha256": "9afb80542371fb7a9a7221afadf64dc97f3494c450ca5510072fb4891d280ffd"
+        },
+        "observations": {
+          "native-first.stdout": {
+            "path": ".lake/token2022-rust-1.98.1/scalars-1/native-first.stdout",
+            "sha256": "8a94fecd0d81bcc05d2a399fd85896291e3d6c37fac78b91cb1132464814e01d"
+          },
+          "native-second.stdout": {
+            "path": ".lake/token2022-rust-1.98.1/scalars-1/native-second.stdout",
+            "sha256": "8a94fecd0d81bcc05d2a399fd85896291e3d6c37fac78b91cb1132464814e01d"
+          },
+          "lean-replay.stdout": {
+            "path": ".lake/token2022-rust-1.98.1/scalars-1/lean-replay.stdout",
+            "sha256": "8a94fecd0d81bcc05d2a399fd85896291e3d6c37fac78b91cb1132464814e01d"
+          }
+        },
+        "native_runs": 2,
+        "negative_controls": 7,
+        "reproduction_command": [
+          "python3.12",
+          "Math/Conformance/run-scalars.py",
+          "--random-cases",
+          "64",
+          "--campaign-cases",
+          "60000",
+          "--seed",
+          "1629588440617474",
+          "--evidence-dir",
+          ".lake/token2022-comparison-check/scalars-1"
+        ]
+      },
+      {
+        "name": "scalars-2",
+        "status": "passed",
+        "cases": 63743,
+        "manifest": {
+          "path": ".lake/token2022-rust-1.98.1/scalars-2/manifest.json",
+          "sha256": "06c6fb6d16f7e636397b2e94502a56533bdeb3ecbb240a2724bd64294b08372c"
+        },
+        "fixtures": {
+          "path": ".lake/token2022-rust-1.98.1/scalars-2/cases.tsv",
+          "sha256": "cb6c68a4de3bcdf5b6b33608c08daf15668ca94629c128a5fd6b7b3c6e613c59"
+        },
+        "observations": {
+          "native-first.stdout": {
+            "path": ".lake/token2022-rust-1.98.1/scalars-2/native-first.stdout",
+            "sha256": "bcb592c5eff6817f6a2658c6dad6347db33bbc7bd50e5e97a6e4bfdd63e48a01"
+          },
+          "native-second.stdout": {
+            "path": ".lake/token2022-rust-1.98.1/scalars-2/native-second.stdout",
+            "sha256": "bcb592c5eff6817f6a2658c6dad6347db33bbc7bd50e5e97a6e4bfdd63e48a01"
+          },
+          "lean-replay.stdout": {
+            "path": ".lake/token2022-rust-1.98.1/scalars-2/lean-replay.stdout",
+            "sha256": "bcb592c5eff6817f6a2658c6dad6347db33bbc7bd50e5e97a6e4bfdd63e48a01"
+          }
+        },
+        "native_runs": 2,
+        "negative_controls": 7,
+        "reproduction_command": [
+          "python3.12",
+          "Math/Conformance/run-scalars.py",
+          "--random-cases",
+          "64",
+          "--campaign-cases",
+          "60000",
+          "--seed",
+          "2834326767145474",
+          "--evidence-dir",
+          ".lake/token2022-comparison-check/scalars-2"
+        ]
+      },
+      {
+        "name": "extended-points",
+        "status": "passed",
+        "cases": 17111,
+        "manifest": {
+          "path": ".lake/token2022-rust-1.98.1/extended-points/manifest.json",
+          "sha256": "2f3175b73a480f224f121ad1b10ad73478e377ed34b3dee629080c2992228587"
+        },
+        "fixtures": {
+          "path": ".lake/token2022-rust-1.98.1/extended-points/cases.tsv",
+          "sha256": "961b6a3593943d22491f8416cc8148785dd27cfc04f8bab5213c4c4c4fe2bf10"
+        },
+        "observations": {
+          "native-first.stdout": {
+            "path": ".lake/token2022-rust-1.98.1/extended-points/native-first.stdout",
+            "sha256": "0a11b352d4ce0ee5f5393f43311bf1a0f05336cd165b639645ee14fae815c209"
+          },
+          "native-second.stdout": {
+            "path": ".lake/token2022-rust-1.98.1/extended-points/native-second.stdout",
+            "sha256": "0a11b352d4ce0ee5f5393f43311bf1a0f05336cd165b639645ee14fae815c209"
+          },
+          "binding-first.stdout": {
+            "path": ".lake/token2022-rust-1.98.1/extended-points/binding-first.stdout",
+            "sha256": "39a474be7ba25d0c3d35a5ede20914d364cb2f305bb0d8600e9a573eaef3bc30"
+          },
+          "binding-second.stdout": {
+            "path": ".lake/token2022-rust-1.98.1/extended-points/binding-second.stdout",
+            "sha256": "39a474be7ba25d0c3d35a5ede20914d364cb2f305bb0d8600e9a573eaef3bc30"
+          },
+          "lean-replay.stdout": {
+            "path": ".lake/token2022-rust-1.98.1/extended-points/lean-replay.stdout",
+            "sha256": "3b578b86050c8302fef7c9c2867d7e0340537842220e9fdd4968c06bb77c3b47"
+          }
+        },
+        "native_runs": 2,
+        "negative_controls": 4,
+        "reproduction_command": [
+          "python3.12",
+          "Math/Conformance/run-extended-points.py",
+          "--reuse-corpus",
+          ".lake/token2022-rust-1.98.1/extended-points",
+          "--lean-jobs",
+          "16",
+          "--evidence-dir",
+          ".lake/token2022-comparison-check/extended-points"
+        ]
+      },
+      {
+        "name": "basic_points-1",
+        "status": "passed",
+        "cases": 11198,
+        "manifest": {
+          "path": ".lake/token2022-rust-1.98.1/basic_points-1/manifest.json",
+          "sha256": "e80101873ccab8fdd88fed79ae6d7187e1b660a075d7eeef2aa4316d8a9338dc"
+        },
+        "fixtures": {
+          "path": ".lake/token2022-rust-1.98.1/basic_points-1/cases.tsv",
+          "sha256": "02631fa48403b400620ca2db9714b16383e38bb3a820290aca6afc4606110c81"
+        },
+        "observations": {
+          "native-first.stdout": {
+            "path": ".lake/token2022-rust-1.98.1/basic_points-1/native-first.stdout",
+            "sha256": "974c8b8e4f67ce1ca4cbb5fcf95dc7f66781763177b4bec6c33a3baa4a022c28"
+          },
+          "native-second.stdout": {
+            "path": ".lake/token2022-rust-1.98.1/basic_points-1/native-second.stdout",
+            "sha256": "974c8b8e4f67ce1ca4cbb5fcf95dc7f66781763177b4bec6c33a3baa4a022c28"
+          },
+          "lean-replay.stdout": {
+            "path": ".lake/token2022-rust-1.98.1/basic_points-1/lean-replay.stdout",
+            "sha256": "974c8b8e4f67ce1ca4cbb5fcf95dc7f66781763177b4bec6c33a3baa4a022c28"
+          }
+        },
+        "native_runs": 2,
+        "negative_controls": 7,
+        "reproduction_command": [
+          "python3.12",
+          "Math/Conformance/run-points.py",
+          "--random-cases",
+          "64",
+          "--campaign-cases",
+          "10000",
+          "--seed",
+          "2535092100665858",
+          "--evidence-dir",
+          ".lake/token2022-comparison-check/basic_points-1"
+        ]
+      },
+      {
+        "name": "basic_points-2",
+        "status": "passed",
+        "cases": 11198,
+        "manifest": {
+          "path": ".lake/token2022-rust-1.98.1/basic_points-2/manifest.json",
+          "sha256": "88993fd75d3c7d59177b69c4e46ef68281a3b8ba1cf1ba3980b95d3c6764d9cf"
+        },
+        "fixtures": {
+          "path": ".lake/token2022-rust-1.98.1/basic_points-2/cases.tsv",
+          "sha256": "3f10cefad1e142d8f71e43bce9207cd0cbfbc6eb9145e7fa4ea5e4fc84257727"
+        },
+        "observations": {
+          "native-first.stdout": {
+            "path": ".lake/token2022-rust-1.98.1/basic_points-2/native-first.stdout",
+            "sha256": "1bb8bc7cff2bb868f9593c5b43349f4d2ae508f65acdc1f88379a45d9fcb24b1"
+          },
+          "native-second.stdout": {
+            "path": ".lake/token2022-rust-1.98.1/basic_points-2/native-second.stdout",
+            "sha256": "1bb8bc7cff2bb868f9593c5b43349f4d2ae508f65acdc1f88379a45d9fcb24b1"
+          },
+          "lean-replay.stdout": {
+            "path": ".lake/token2022-rust-1.98.1/basic_points-2/lean-replay.stdout",
+            "sha256": "1bb8bc7cff2bb868f9593c5b43349f4d2ae508f65acdc1f88379a45d9fcb24b1"
+          }
+        },
+        "native_runs": 2,
+        "negative_controls": 7,
+        "reproduction_command": [
+          "python3.12",
+          "Math/Conformance/run-points.py",
+          "--random-cases",
+          "64",
+          "--campaign-cases",
+          "10000",
+          "--seed",
+          "3107757270110722",
+          "--evidence-dir",
+          ".lake/token2022-comparison-check/basic_points-2"
+        ]
+      }
+    ],
+    "sdk_family_counts": {
+      "pubkey": {
+        "verifier_cases": 2673,
+        "parser_cases": 667
+      },
+      "zero": {
+        "verifier_cases": 2678,
+        "parser_cases": 667
+      },
+      "ct-commitment": {
+        "verifier_cases": 2684,
+        "parser_cases": 667
+      },
+      "ct-ciphertext": {
+        "verifier_cases": 2687,
+        "parser_cases": 667
+      },
+      "grouped2": {
+        "verifier_cases": 2681,
+        "parser_cases": 667
+      },
+      "grouped3": {
+        "verifier_cases": 2684,
+        "parser_cases": 667
+      },
+      "batched2": {
+        "verifier_cases": 2681,
+        "parser_cases": 666
+      },
+      "batched3": {
+        "verifier_cases": 2684,
+        "parser_cases": 666
+      },
+      "percentage": {
+        "verifier_cases": 2686,
+        "parser_cases": 666
+      }
+    },
+    "sdk_transcript_inventory": {
+      "families": {
+        "pubkey": {
+          "append_events": 7516,
+          "challenge_events": 2170,
+          "final_probe_comparisons": 3340,
+          "verifier_challenge_counts": {
+            "0": 503,
+            "1": 2170
+          },
+          "parser_returns_without_events": 667
+        },
+        "zero": {
+          "append_events": 12561,
+          "challenge_events": 4042,
+          "final_probe_comparisons": 3345,
+          "verifier_challenge_counts": {
+            "0": 657,
+            "2": 2021
+          },
+          "parser_returns_without_events": 667
+        },
+        "ct-commitment": {
+          "append_events": 21833,
+          "challenge_events": 4114,
+          "final_probe_comparisons": 3351,
+          "verifier_challenge_counts": {
+            "0": 627,
+            "2": 2057
+          },
+          "parser_returns_without_events": 667
+        },
+        "ct-ciphertext": {
+          "append_events": 27154,
+          "challenge_events": 4248,
+          "final_probe_comparisons": 3354,
+          "verifier_challenge_counts": {
+            "0": 563,
+            "2": 2124
+          },
+          "parser_returns_without_events": 667
+        },
+        "grouped2": {
+          "append_events": 24326,
+          "challenge_events": 4640,
+          "final_probe_comparisons": 3348,
+          "verifier_challenge_counts": {
+            "0": 361,
+            "2": 2320
+          },
+          "parser_returns_without_events": 667
+        },
+        "grouped3": {
+          "append_events": 29204,
+          "challenge_events": 4606,
+          "final_probe_comparisons": 3351,
+          "verifier_challenge_counts": {
+            "0": 381,
+            "2": 2303
+          },
+          "parser_returns_without_events": 667
+        },
+        "batched2": {
+          "append_events": 31877,
+          "challenge_events": 7157,
+          "final_probe_comparisons": 3347,
+          "verifier_challenge_counts": {
+            "0": 164,
+            "1": 197,
+            "3": 2320
+          },
+          "parser_returns_without_events": 666
+        },
+        "batched3": {
+          "append_events": 36824,
+          "challenge_events": 7136,
+          "final_probe_comparisons": 3350,
+          "verifier_challenge_counts": {
+            "0": 164,
+            "1": 212,
+            "3": 2308
+          },
+          "parser_returns_without_events": 666
+        },
+        "percentage": {
+          "append_events": 27603,
+          "challenge_events": 3616,
+          "final_probe_comparisons": 3352,
+          "verifier_challenge_counts": {
+            "0": 878,
+            "2": 1808
+          },
+          "parser_returns_without_events": 666
+        }
+      },
+      "append_events": 218898,
+      "challenge_events": 41729,
+      "challenge_bytes": 2670656,
+      "final_probe_comparisons": 30138
+    },
+    "sdk_dependency_authentication": {
+      "release": "v4.4.2",
+      "revision": "1def29ed73e3b6ab84dae0a0df02658b412ae67a",
+      "cargo_lock_sha256": "b1a9d09e8c34be62f0ed88b6b54872138bdcbb2b3820d5100198caf0f0822951",
+      "closure_sha256": "690ebd3d62639c3481ef79ec344b507b7d518b1c068c3e1475c5715adf4374cc",
+      "resolved_sdk_packages": 104,
+      "all_versions_and_archives_match": true
+    },
+    "sdk_ordinary_host_replay": {
+      "native_runs": 2,
+      "cases": 30138,
+      "all_results_challenges_and_final_probes_match": true
+    },
+    "extended_point_coverage": {
+      "registry_public_cases": 9096,
+      "literal_output_coordinate_cases": 17111,
+      "raw_coverage": {
+        "catalog_representatives": 994,
+        "operations_with_raw_inputs": 7946,
+        "operations": {
+          "add": 1152,
+          "ct-canonical": 568,
+          "ct-reduce": 561,
+          "mul-canonical": 1134,
+          "mul-reduce": 1128,
+          "observe": 1122,
+          "straus-canonical": 50,
+          "straus-reduce": 49,
+          "sub": 1152,
+          "vt-canonical": 518,
+          "vt-reduce": 512
+        },
+        "representatives_with_limb_at_least_2pow52": 748,
+        "limbs_at_least_2pow52": 6364,
+        "coordinates_with_limb_at_least_2pow52": 2748,
+        "maximum_limb": 9007199254740991,
+        "maximum_limb_bit_length": 53,
+        "exclusive_bound": 9007199254740992,
+        "independent_extended_curve_nonzero_z_checks": "passed",
+        "ristretto_lift": "each raw point is a nonzero projective scaling and equivalent-limb representation of its recorded source-constructible origin"
+      },
+      "operations": {
+        "add": 1841,
+        "ct-canonical": 1737,
+        "ct-reduce": 1584,
+        "mul-canonical": 3339,
+        "mul-reduce": 1886,
+        "observe": 1531,
+        "straus-canonical": 101,
+        "straus-reduce": 67,
+        "sub": 1842,
+        "vt-canonical": 1665,
+        "vt-reduce": 1518
+      },
+      "msm_lengths": {
+        "ct-canonical:0": 1,
+        "ct-canonical:1": 175,
+        "ct-canonical:10": 211,
+        "ct-canonical:105": 1,
+        "ct-canonical:11": 212,
+        "ct-canonical:110": 1,
+        "ct-canonical:12": 213,
+        "ct-canonical:125": 1,
+        "ct-canonical:127": 2,
+        "ct-canonical:128": 2,
+        "ct-canonical:129": 2,
+        "ct-canonical:13": 214,
+        "ct-canonical:14": 215,
+        "ct-canonical:149": 1,
+        "ct-canonical:15": 2,
+        "ct-canonical:155": 1,
+        "ct-canonical:159": 1,
+        "ct-canonical:16": 2,
+        "ct-canonical:17": 2,
+        "ct-canonical:173": 1,
+        "ct-canonical:181": 1,
+        "ct-canonical:188": 2,
+        "ct-canonical:189": 2,
+        "ct-canonical:190": 2,
+        "ct-canonical:191": 2,
+        "ct-canonical:192": 2,
+        "ct-canonical:195": 1,
+        "ct-canonical:197": 1,
+        "ct-canonical:2": 2,
+        "ct-canonical:203": 1,
+        "ct-canonical:205": 1,
+        "ct-canonical:216": 1,
+        "ct-canonical:22": 1,
+        "ct-canonical:228": 1,
+        "ct-canonical:234": 1,
+        "ct-canonical:235": 1,
+        "ct-canonical:241": 1,
+        "ct-canonical:255": 2,
+        "ct-canonical:256": 2,
+        "ct-canonical:257": 2,
+        "ct-canonical:3": 205,
+        "ct-canonical:31": 2,
+        "ct-canonical:32": 2,
+        "ct-canonical:33": 2,
+        "ct-canonical:341": 1,
+        "ct-canonical:346": 1,
+        "ct-canonical:360": 1,
+        "ct-canonical:376": 1,
+        "ct-canonical:384": 1,
+        "ct-canonical:4": 3,
+        "ct-canonical:42": 1,
+        "ct-canonical:5": 3,
+        "ct-canonical:6": 207,
+        "ct-canonical:61": 1,
+        "ct-canonical:63": 2,
+        "ct-canonical:64": 2,
+        "ct-canonical:65": 3,
+        "ct-canonical:66": 1,
+        "ct-canonical:69": 1,
+        "ct-canonical:7": 2,
+        "ct-canonical:77": 1,
+        "ct-canonical:8": 2,
+        "ct-canonical:9": 2,
+        "ct-canonical:99": 1,
+        "ct-reduce:0": 1,
+        "ct-reduce:1": 167,
+        "ct-reduce:10": 194,
+        "ct-reduce:11": 194,
+        "ct-reduce:110": 1,
+        "ct-reduce:111": 1,
+        "ct-reduce:118": 1,
+        "ct-reduce:12": 194,
+        "ct-reduce:121": 1,
+        "ct-reduce:127": 1,
+        "ct-reduce:128": 1,
+        "ct-reduce:129": 1,
+        "ct-reduce:13": 194,
+        "ct-reduce:14": 194,
+        "ct-reduce:15": 1,
+        "ct-reduce:16": 1,
+        "ct-reduce:17": 1,
+        "ct-reduce:170": 1,
+        "ct-reduce:188": 2,
+        "ct-reduce:189": 1,
+        "ct-reduce:190": 1,
+        "ct-reduce:191": 1,
+        "ct-reduce:192": 1,
+        "ct-reduce:2": 1,
+        "ct-reduce:214": 1,
+        "ct-reduce:224": 1,
+        "ct-reduce:23": 1,
+        "ct-reduce:236": 1,
+        "ct-reduce:243": 1,
+        "ct-reduce:251": 1,
+        "ct-reduce:255": 1,
+        "ct-reduce:256": 1,
+        "ct-reduce:257": 1,
+        "ct-reduce:268": 1,
+        "ct-reduce:273": 1,
+        "ct-reduce:28": 1,
+        "ct-reduce:3": 194,
+        "ct-reduce:31": 1,
+        "ct-reduce:318": 1,
+        "ct-reduce:32": 1,
+        "ct-reduce:327": 1,
+        "ct-reduce:328": 1,
+        "ct-reduce:33": 2,
+        "ct-reduce:345": 1,
+        "ct-reduce:349": 1,
+        "ct-reduce:351": 1,
+        "ct-reduce:353": 1,
+        "ct-reduce:359": 1,
+        "ct-reduce:360": 1,
+        "ct-reduce:370": 1,
+        "ct-reduce:379": 1,
+        "ct-reduce:4": 1,
+        "ct-reduce:46": 1,
+        "ct-reduce:47": 1,
+        "ct-reduce:5": 1,
+        "ct-reduce:6": 194,
+        "ct-reduce:63": 1,
+        "ct-reduce:64": 1,
+        "ct-reduce:65": 1,
+        "ct-reduce:66": 1,
+        "ct-reduce:7": 1,
+        "ct-reduce:70": 1,
+        "ct-reduce:8": 1,
+        "ct-reduce:9": 1,
+        "ct-reduce:92": 1,
+        "straus-canonical:0": 1,
+        "straus-canonical:1": 2,
+        "straus-canonical:10": 2,
+        "straus-canonical:105": 1,
+        "straus-canonical:11": 2,
+        "straus-canonical:110": 1,
+        "straus-canonical:12": 2,
+        "straus-canonical:125": 1,
+        "straus-canonical:127": 2,
+        "straus-canonical:128": 2,
+        "straus-canonical:129": 2,
+        "straus-canonical:13": 2,
+        "straus-canonical:14": 2,
+        "straus-canonical:149": 1,
+        "straus-canonical:15": 2,
+        "straus-canonical:155": 1,
+        "straus-canonical:159": 1,
+        "straus-canonical:16": 2,
+        "straus-canonical:17": 2,
+        "straus-canonical:173": 1,
+        "straus-canonical:181": 1,
+        "straus-canonical:188": 2,
+        "straus-canonical:189": 2,
+        "straus-canonical:190": 2,
+        "straus-canonical:191": 2,
+        "straus-canonical:192": 2,
+        "straus-canonical:195": 1,
+        "straus-canonical:197": 1,
+        "straus-canonical:2": 2,
+        "straus-canonical:203": 1,
+        "straus-canonical:205": 1,
+        "straus-canonical:216": 1,
+        "straus-canonical:22": 1,
+        "straus-canonical:228": 1,
+        "straus-canonical:234": 1,
+        "straus-canonical:235": 1,
+        "straus-canonical:241": 1,
+        "straus-canonical:255": 2,
+        "straus-canonical:256": 2,
+        "straus-canonical:257": 2,
+        "straus-canonical:3": 2,
+        "straus-canonical:31": 2,
+        "straus-canonical:32": 2,
+        "straus-canonical:33": 2,
+        "straus-canonical:341": 1,
+        "straus-canonical:346": 1,
+        "straus-canonical:360": 1,
+        "straus-canonical:376": 1,
+        "straus-canonical:384": 1,
+        "straus-canonical:4": 3,
+        "straus-canonical:42": 1,
+        "straus-canonical:5": 3,
+        "straus-canonical:6": 2,
+        "straus-canonical:61": 1,
+        "straus-canonical:63": 2,
+        "straus-canonical:64": 2,
+        "straus-canonical:65": 3,
+        "straus-canonical:66": 1,
+        "straus-canonical:69": 1,
+        "straus-canonical:7": 2,
+        "straus-canonical:77": 1,
+        "straus-canonical:8": 2,
+        "straus-canonical:9": 2,
+        "straus-canonical:99": 1,
+        "straus-reduce:0": 1,
+        "straus-reduce:1": 1,
+        "straus-reduce:10": 1,
+        "straus-reduce:11": 1,
+        "straus-reduce:110": 1,
+        "straus-reduce:111": 1,
+        "straus-reduce:118": 1,
+        "straus-reduce:12": 1,
+        "straus-reduce:121": 1,
+        "straus-reduce:127": 1,
+        "straus-reduce:128": 1,
+        "straus-reduce:129": 1,
+        "straus-reduce:13": 1,
+        "straus-reduce:14": 1,
+        "straus-reduce:15": 1,
+        "straus-reduce:16": 1,
+        "straus-reduce:17": 1,
+        "straus-reduce:170": 1,
+        "straus-reduce:188": 2,
+        "straus-reduce:189": 1,
+        "straus-reduce:190": 1,
+        "straus-reduce:191": 1,
+        "straus-reduce:192": 1,
+        "straus-reduce:2": 1,
+        "straus-reduce:214": 1,
+        "straus-reduce:224": 1,
+        "straus-reduce:23": 1,
+        "straus-reduce:236": 1,
+        "straus-reduce:243": 1,
+        "straus-reduce:251": 1,
+        "straus-reduce:255": 1,
+        "straus-reduce:256": 1,
+        "straus-reduce:257": 1,
+        "straus-reduce:268": 1,
+        "straus-reduce:273": 1,
+        "straus-reduce:28": 1,
+        "straus-reduce:3": 1,
+        "straus-reduce:31": 1,
+        "straus-reduce:318": 1,
+        "straus-reduce:32": 1,
+        "straus-reduce:327": 1,
+        "straus-reduce:328": 1,
+        "straus-reduce:33": 2,
+        "straus-reduce:345": 1,
+        "straus-reduce:349": 1,
+        "straus-reduce:351": 1,
+        "straus-reduce:353": 1,
+        "straus-reduce:359": 1,
+        "straus-reduce:360": 1,
+        "straus-reduce:370": 1,
+        "straus-reduce:379": 1,
+        "straus-reduce:4": 1,
+        "straus-reduce:46": 1,
+        "straus-reduce:47": 1,
+        "straus-reduce:5": 1,
+        "straus-reduce:6": 1,
+        "straus-reduce:63": 1,
+        "straus-reduce:64": 1,
+        "straus-reduce:65": 1,
+        "straus-reduce:66": 1,
+        "straus-reduce:7": 1,
+        "straus-reduce:70": 1,
+        "straus-reduce:8": 1,
+        "straus-reduce:9": 1,
+        "straus-reduce:92": 1,
+        "vt-canonical:0": 1,
+        "vt-canonical:1": 174,
+        "vt-canonical:10": 210,
+        "vt-canonical:11": 211,
+        "vt-canonical:12": 212,
+        "vt-canonical:127": 1,
+        "vt-canonical:128": 1,
+        "vt-canonical:129": 1,
+        "vt-canonical:13": 213,
+        "vt-canonical:14": 214,
+        "vt-canonical:15": 1,
+        "vt-canonical:16": 1,
+        "vt-canonical:17": 1,
+        "vt-canonical:188": 1,
+        "vt-canonical:189": 1,
+        "vt-canonical:2": 1,
+        "vt-canonical:3": 204,
+        "vt-canonical:31": 1,
+        "vt-canonical:32": 1,
+        "vt-canonical:33": 1,
+        "vt-canonical:4": 1,
+        "vt-canonical:5": 1,
+        "vt-canonical:6": 206,
+        "vt-canonical:63": 1,
+        "vt-canonical:64": 1,
+        "vt-canonical:65": 1,
+        "vt-canonical:7": 1,
+        "vt-canonical:8": 1,
+        "vt-canonical:9": 1,
+        "vt-reduce:0": 1,
+        "vt-reduce:1": 166,
+        "vt-reduce:10": 193,
+        "vt-reduce:11": 193,
+        "vt-reduce:12": 193,
+        "vt-reduce:13": 193,
+        "vt-reduce:14": 193,
+        "vt-reduce:3": 193,
+        "vt-reduce:6": 193
+      }
+    }
+  },
+  "runner_sources": {
+    "Math/Conformance/run-scalars.py": "8c095ae4b4176a7e08f9934cebf302efcdeaf0010bae8c2daecab32604ccd78b",
+    "Math/Conformance/run-points.py": "f52932d7201ad33483222842411d17e03fcde176fd4c12aac631982157fac280",
+    "Math/Conformance/run-extended-points.py": "2731f1ff15e93f57110c21d2de05b65cdede911456b12756a9dacba9080f18cd",
+    "Token2022Verification/Conformance/run-verifiers.py": "05858990f288c39426701bbe44f8531410c06299e8b0d12da5bea3614d44b9f8"
+  },
+  "source_inventory": {
+    "file": "Token2022Verification/Evidence/source-inventory.json",
+    "sha256": "0ab01d90831d22e32462ffe2fb5e9b53590c973d75c224b5206fff84f7d9ef67"
+  },
+  "evidence_storage": "Referenced .lake files are retained local run artifacts identified by their hashes. This receipt records the current commands, source pins, counts and comparison outcomes. Reproduction commands write to fresh evidence directories.",
+  "limits": [
+    "The native compiler and SDK package versions match the assessed Agave 4.4.2 release. The comparison harness uses its recorded feature configuration.",
+    "Formal correctness results apply to the direct Lean definitions under their written premises. The Rust comparisons supply finite evidence of correspondence for the recorded inputs.",
+    "The formal Dalek operation results cover serial/u64 algorithms. SIMD correctness, runtime dispatch and the CPU variant selected by a deployed validator remain additional obligations.",
+    "Merlin/STROBE, generator construction, complete SDK parser correctness, random sampling, full prover security, timing and memory erasure remain external verification obligations.",
+    "Correspondence with the complete validator feature configuration and a deployed executable remains an additional obligation. The deployment record identifies the observed Token-2022 artifact and its third-party source attribution.",
+    "The recorded formal audits and focused builds cover the identified modules. Full-repository CI is outside this validation record."
+  ]
+}

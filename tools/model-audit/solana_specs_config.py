@@ -8,6 +8,8 @@ import tomllib
 COMMON_ROOT = "Solanalib.Specs.Core"
 COMMON_TEST_ROOT = "SolanalibTest.Specs.Core"
 CRATE_ROOTS = {'anchor_lang': 'Solanalib.Specs.AnchorLang', 'anchor_spl': 'Solanalib.Specs.AnchorSpl', 'borsh': 'Solanalib.Specs.Borsh', 'bytemuck': 'Solanalib.Specs.Bytemuck', 'pinocchio': 'Solanalib.Specs.Pinocchio', 'pinocchio_associated_token_account': 'Solanalib.Specs.PinocchioAssociatedTokenAccount', 'pinocchio_system': 'Solanalib.Specs.PinocchioSystem', 'pinocchio_token': 'Solanalib.Specs.PinocchioToken', 'pinocchio_token_2022': 'Solanalib.Specs.PinocchioToken2022', 'pyth_solana_receiver_sdk': 'Solanalib.Specs.PythSolanaReceiverSdk', 'pythnet_sdk': 'Solanalib.Specs.PythnetSdk', 'solana_account_info': 'Solanalib.Specs.SolanaAccountInfo', 'solana_account_view': 'Solanalib.Specs.SolanaAccountView', 'solana_address': 'Solanalib.Specs.SolanaAddress', 'solana_address_lookup_table_interface': 'Solanalib.Specs.SolanaAddressLookupTableInterface', 'solana_borsh': 'Solanalib.Specs.SolanaBorsh', 'solana_curve25519': 'Solanalib.Specs.SolanaCurve25519', 'solana_define_syscall': 'Solanalib.Specs.SolanaDefineSyscall', 'solana_epoch_schedule': 'Solanalib.Specs.SolanaEpochSchedule', 'solana_cpi': 'Solanalib.Specs.SolanaCpi', 'solana_hash': 'Solanalib.Specs.SolanaHash', 'solana_instruction': 'Solanalib.Specs.SolanaInstruction', 'solana_instruction_view': 'Solanalib.Specs.SolanaInstructionView', 'solana_invoke': 'Solanalib.Specs.SolanaInvoke', 'solana_msg': 'Solanalib.Specs.SolanaMsg', 'solana_nullable': 'Solanalib.Specs.SolanaNullable', 'solana_program': 'Solanalib.Specs.SolanaProgram', 'solana_program_error': 'Solanalib.Specs.SolanaProgramError', 'solana_program_option': 'Solanalib.Specs.SolanaProgramOption', 'solana_pubkey': 'Solanalib.Specs.SolanaPubkey', 'solana_rent': 'Solanalib.Specs.SolanaRent', 'solana_sdk_ids': 'Solanalib.Specs.SolanaSdkIds', 'solana_sha256_hasher': 'Solanalib.Specs.SolanaSha256Hasher', 'solana_stake_interface': 'Solanalib.Specs.SolanaStakeInterface', 'solana_system_interface': 'Solanalib.Specs.SolanaSystemInterface', 'solana_sysvar': 'Solanalib.Specs.SolanaSysvar', 'solana_zero_copy': 'Solanalib.Specs.SolanaZeroCopy', 'spl_token_2022': 'Solanalib.Specs.SplToken2022', 'spl_token_2022_interface': 'Solanalib.Specs.SplToken2022Interface', 'spl_token_interface': 'Solanalib.Specs.SplTokenInterface', 'switchboard_on_demand': 'Solanalib.Specs.SwitchboardOnDemand', 'spl_associated_token_account_client': 'Solanalib.Specs.SplAssociatedTokenAccountClient', 'spl_memo': 'Solanalib.Specs.SplMemo', 'spl_token_metadata_interface': 'Solanalib.Specs.SplTokenMetadataInterface', 'pinocchio_log': 'Solanalib.Specs.PinocchioLog', 'solana_program_entrypoint': 'Solanalib.Specs.SolanaProgramEntrypoint', 'spl_pod': 'Solanalib.Specs.SplPod', 'spl_token': 'Solanalib.Specs.SplToken', 'spl_transfer_hook_interface': 'Solanalib.Specs.SplTransferHookInterface', 'anchor_lang_error': 'Solanalib.Specs.AnchorLangError', 'solana_instructions_sysvar': 'Solanalib.Specs.SolanaInstructionsSysvar', 'solana_loader_v3_interface': 'Solanalib.Specs.SolanaLoaderV3Interface', 'spl_associated_token_account_interface': 'Solanalib.Specs.SplAssociatedTokenAccountInterface'}
+CRATE_ROOTS.update({'curve25519_dalek': 'Solanalib.Specs.Curve25519Dalek',
+                    'solana_zk_sdk': 'Solanalib.Specs.SolanaZkSdk'})
 SDK_ROOTS = tuple(CRATE_ROOTS.values())
 
 def test_root(root):
@@ -31,6 +33,25 @@ TEST_ROOTS = (COMMON_TEST_ROOT, *(test_root(root) for root in SDK_ROOTS))
 LIBRARY_ROOTS = (COMMON_ROOT, COMMON_TEST_ROOT,
                  *(name for root in SDK_ROOTS for name in (root, test_root(root))))
 SDK_DEPENDENCIES = {'Solanalib.Specs.AnchorLang': [], 'Solanalib.Specs.AnchorSpl': ['Solanalib.Specs.AnchorLang'], 'Solanalib.Specs.Borsh': [], 'Solanalib.Specs.Bytemuck': [], 'Solanalib.Specs.Pinocchio': [], 'Solanalib.Specs.PinocchioAssociatedTokenAccount': [], 'Solanalib.Specs.PinocchioSystem': [], 'Solanalib.Specs.PinocchioToken': [], 'Solanalib.Specs.PinocchioToken2022': [], 'Solanalib.Specs.PythSolanaReceiverSdk': ['Solanalib.Specs.Borsh', 'Solanalib.Specs.PythnetSdk', 'Solanalib.Specs.SolanaAddress'], 'Solanalib.Specs.PythnetSdk': ['Solanalib.Specs.Borsh'], 'Solanalib.Specs.SolanaAccountInfo': [], 'Solanalib.Specs.SolanaAccountView': [], 'Solanalib.Specs.SolanaAddress': ['Solanalib.Specs.Borsh'], 'Solanalib.Specs.SolanaAddressLookupTableInterface': [], 'Solanalib.Specs.SolanaBorsh': [], 'Solanalib.Specs.SolanaCurve25519': [], 'Solanalib.Specs.SolanaDefineSyscall': [], 'Solanalib.Specs.SolanaEpochSchedule': [], 'Solanalib.Specs.SolanaCpi': [], 'Solanalib.Specs.SolanaHash': [], 'Solanalib.Specs.SolanaInstruction': [], 'Solanalib.Specs.SolanaInstructionView': [], 'Solanalib.Specs.SolanaInvoke': [], 'Solanalib.Specs.SolanaMsg': [], 'Solanalib.Specs.SolanaNullable': [], 'Solanalib.Specs.SolanaProgram': [], 'Solanalib.Specs.SolanaProgramError': [], 'Solanalib.Specs.SolanaProgramOption': [], 'Solanalib.Specs.SolanaPubkey': [], 'Solanalib.Specs.SolanaRent': [], 'Solanalib.Specs.SolanaSdkIds': [], 'Solanalib.Specs.SolanaSha256Hasher': [], 'Solanalib.Specs.SolanaStakeInterface': ['Solanalib.Specs.Borsh', 'Solanalib.Specs.SolanaAddress'], 'Solanalib.Specs.SolanaSystemInterface': [], 'Solanalib.Specs.SolanaSysvar': ['Solanalib.Specs.SolanaRent'], 'Solanalib.Specs.SolanaZeroCopy': [], 'Solanalib.Specs.SplToken2022': ['Solanalib.Specs.SplToken2022Interface'], 'Solanalib.Specs.SplToken2022Interface': [], 'Solanalib.Specs.SplTokenInterface': [], 'Solanalib.Specs.SwitchboardOnDemand': [], 'Solanalib.Specs.SplAssociatedTokenAccountClient': [], 'Solanalib.Specs.SplMemo': [], 'Solanalib.Specs.SplTokenMetadataInterface': [], 'Solanalib.Specs.PinocchioLog': [], 'Solanalib.Specs.SolanaProgramEntrypoint': [], 'Solanalib.Specs.SplPod': [], 'Solanalib.Specs.SplToken': [], 'Solanalib.Specs.SplTransferHookInterface': [], 'Solanalib.Specs.AnchorLangError': [], 'Solanalib.Specs.SolanaInstructionsSysvar': [], 'Solanalib.Specs.SolanaLoaderV3Interface': [], 'Solanalib.Specs.SplAssociatedTokenAccountInterface': []}
+
+SDK_DEPENDENCIES.update({
+    'Solanalib.Specs.Curve25519Dalek': [],
+    'Solanalib.Specs.SolanaZkSdk': ['Solanalib.Specs.Curve25519Dalek'],
+})
+
+
+def source_directory(package: Path, name: str) -> Path:
+    """Locate a public SDK library in the repository or in an isolated fixture."""
+    package = Path(package)
+    repository = package.parents[1]
+    if ((repository / 'lakefile.lean').is_file()
+            and package.resolve() == (repository / 'packages/solanalib-specs').resolve()):
+        production = module_root(name).replace('SolanalibTest.', 'Solanalib.', 1)
+        component = {'Solanalib.Specs.Curve25519Dalek': 'Math',
+                     'Solanalib.Specs.SolanaZkSdk': 'Token2022Verification'}.get(production)
+        if component:
+            return repository / component
+    return package
 
 
 def sdk_root(name: str) -> bool:
@@ -58,7 +79,8 @@ def package_configuration(package: Path) -> dict:
     for library in libraries:
         if library["name"].startswith(("Solanalib.Specs.", "SolanalibTest.Specs.")):
             if (library["package"] != "solanalib"
-                    or Path(library["srcDir"]).resolve() != package.resolve()):
+                    or Path(library["srcDir"]).resolve()
+                    != source_directory(package, library["name"]).resolve()):
                 raise ValueError("Specification library has a different owner or source directory")
             selected.append({**library, "srcDir": "."})
     return {"lean_lib": selected, "_root_libraries": libraries,
@@ -96,13 +118,14 @@ def package_roots(package: Path) -> tuple[tuple[str, ...], tuple[str, ...]]:
         raise ValueError("Default specification targets must cover every library")
     for library in libraries:
         name = library["name"]
+        source = source_directory(package, name)
         globs = library.get("globs", library.get("roots", [name]))
         if library.get("roots", [name]) != [name] or library.get("srcDir", ".") != ".":
             raise ValueError(f"Unexpected specification library source root: {name}")
         # A retained single-file library needs no recursive glob. Once a
         # namespace directory exists, every new child must be covered as well.
-        leaf = (globs == [name] and (package / (name.replace(".", "/") + ".lean")).is_file()
-                and not (package / name.replace(".", "/")).exists())
+        leaf = (globs == [name] and (source / (name.replace(".", "/") + ".lean")).is_file()
+                and not (source / name.replace(".", "/")).exists())
         if (not isinstance(globs, list) or not all(isinstance(glob, str) for glob in globs)
                 or not (leaf or name + ".*" in globs or name in globs and name + ".+" in globs)
                 or any(glob not in {name, name + ".+", name + ".*"} for glob in globs)):

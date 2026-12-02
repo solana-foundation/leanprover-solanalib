@@ -140,6 +140,10 @@ def allowed_imports(path):
             raise ValueError("unregistered contract module: " + path)
         return ["Init", "Std", "Lean", "Solanalib.Contracts"]
     specs = "packages/solanalib-specs/"
+    for component in ('Math/', 'Token2022Verification/'):
+        if path.startswith((component + 'Solanalib/Specs/',
+                            component + 'SolanalibTest/Specs/')):
+            specs = component
     if path.startswith(specs):
         from solana_specs_config import (
             COMMON_ROOT, COMMON_TEST_ROOT, PRODUCTION_ROOTS, TEST_ROOTS,
@@ -165,6 +169,20 @@ def allowed_imports(path):
         if not tests and not has_prefix(parts, "Solanalib.SBPF"):
             raise ValueError("unregistered sBPF module: " + path)
         return ["Init", "Std", "Lean", "Solanalib.SBPF", *(["SolanalibTest.SBPF"] if tests else [])]
+    mathematics = next((component for component in ('Math/', 'Token2022Verification/')
+                        if path.startswith(component + 'Solanalib/Math/')), None)
+    if mathematics is not None:
+        name = path[len(mathematics):].removesuffix(".lean").replace("/", ".")
+        parts = tuple(name.split('.'))
+        dalek = "Solanalib.Math.Curve25519Dalek"
+        sdk = "Solanalib.Math.SolanaZkSdk"
+        allowed = ["Init", "Std", "Lean", "Mathlib", "Qq", dalek,
+                   "Solanalib.Specs.Curve25519Dalek"]
+        if has_prefix(parts, dalek):
+            return allowed
+        if has_prefix(parts, sdk):
+            return [*allowed, sdk, "Solanalib.Specs.SolanaZkSdk"]
+        raise ValueError("unregistered mathematical module: " + path)
     raise ValueError("unregistered package module: " + path)
 
 
@@ -184,7 +202,8 @@ def check(files):
 
 def source_files():
     files = []
-    for package in [ROOT, *sorted((ROOT / "packages").glob("*"))]:
+    for package in [ROOT, ROOT / 'Math', ROOT / 'Token2022Verification',
+                    *sorted((ROOT / "packages").glob("*"))]:
         for name in ("Solanalib", "SolanalibTest"):
             files.extend((package / name).rglob("*.lean"))
             aggregate = package / (name + ".lean")
@@ -198,7 +217,9 @@ def main():
     errors = check({str(p.relative_to(ROOT)): p.read_text() for p in paths})
     for component in (ROOT / "packages/solanalib-runtime", ROOT / "packages/solanalib-contracts",
                       ROOT / "packages/solanalib-specs", ROOT / "packages/solanalib-sbpf",
-                      ROOT / "tools/library-conformance"):
+                      ROOT / 'Math', ROOT / 'Token2022Verification',
+                      ROOT / "tools/library-conformance", ROOT / 'Math/Conformance',
+                      ROOT / 'Token2022Verification/Conformance'):
         if any((component / name).exists() for name in ("lakefile.lean", "lakefile.toml")):
             errors.append(f"{component}: all model libraries must belong to the root package")
     if errors:
