@@ -3,7 +3,7 @@
   "scope": "Nine sigma verifiers and their direct Lean implementations, A–D results and selected Dalek operations.",
   "validation_receipt": {
     "file": "Token2022Verification/Evidence/zk-verifier-validation.json",
-    "sha256": "8ded60f176a550cb12a01a2afe94ec443a39df122f5dc1077c52857e3a67918f"
+    "sha256": "c00fe02202cbd59f6d2016b3435e5c9395746819ff848706c4fc26b075dec701"
   },
   "families": [
     {

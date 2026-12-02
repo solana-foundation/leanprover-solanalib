@@ -353,7 +353,7 @@ def native_sources(metadata, lock_path, evidence):
 
 def comparison_controls(rows, observations_seen, binary, executable, evidence,
                         mutated_row, mutated_expected):
-    """Exercise comparison rejection and both executables' independence from expected data."""
+    """Check comparison rejection and that both executables are independent of expected data."""
     expected = {row[0]: row[4] for row in rows}
     controls = []
     damaged = dict(observations_seen)

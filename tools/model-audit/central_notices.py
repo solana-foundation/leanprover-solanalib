@@ -80,7 +80,7 @@ def load_notices(root, archives=None, *, allow_missing_files=()):
 def copyright_header_line(text):
     """Find a copyright line in leading Lean, Python, or Rust comments.
 
-    Skip a shebang and Lean's optional `module` command. Stop at substantive code,
+    Skip a shebang and the optional Lean `module` command. Stop at substantive code,
     so quoted copyright examples and later documentation remain ordinary content.
     """
     cursor = 0
