@@ -8,15 +8,15 @@ The [regular workflow](../.github/workflows/ci.yml) runs on pull requests, pushe
 | Build | The sBPF exploration and its oracle, the worked example, module roots and unique Lake ownership. | 25 minutes |
 | Runtime | Runtime and scenario builds, authenticated Agave replay, comparator controls, source-correspondence hashes and complete proof dependencies. Local upstream source copies are not supplied, so this job does not check their bytes. | 15 minutes |
 | Contracts | Shared contract vocabulary. | 10 minutes |
-| SDK groups | Six disjoint groups cover all 108 production and scenario libraries, with their complete import closures. | 25 minutes per group |
+| SDK groups | Six disjoint groups cover all registered SDK production and scenario libraries, with their complete import closures. | 25 minutes per group |
 | SDK audit | All SDK libraries, compiled negative controls, generated catalogs and applicability, complete proof dependencies and fetched source bytes. | 30 minutes |
-| Library replay | All 116 libraries, ordinary and dynamic Lean loading, checker registry, authenticated observations, negative controls and compiled selection controls. Exact omissions are recorded separately. | 45 minutes |
+| Library replay | All registered libraries, including the reused mathematics and its complete proof-dependency audit; ordinary and dynamic Lean loading, checker registry, authenticated observations, negative controls and compiled selection controls. Exact omissions are recorded separately. | 45 minutes |
 
 These are workflow settings, not measured hosted-CI runtimes. Hosted setup time, cache transfer, disk performance and peak aggregate memory have not been measured for this branch. The jobs configure four Lean threads; the library replay uses four workers for independent negative controls. Local `just` recipes use the available processors for those controls, with `SOLANALIB_CONTROL_JOBS` as an optional override.
 
 The library runner is serial by default. `--control-jobs` runs independent mutations concurrently. It retains every selected record, mutation and failure assertion, with separate input copies and outputs, synchronized command receipts and deterministic result ordering. Omitted records receive no conformance credit.
 
-Lean jobs cache `.lake/packages` and `.lake/build`. Cache keys include the root Lake configuration, manifest, toolchain and relevant Lean sources; shared-model changes invalidate dependent SDK groups. Lake checks restored artifacts against current inputs. The workflows still fetch the small pinned Mathlib cache for `Mathlib.Tactic.Linter.Style` and `Mathlib.Tactic.Linter.Header`, although no library imports Mathlib.
+Lean jobs cache `.lake/packages` and `.lake/build`. Cache keys include the root Lake configuration, manifest, toolchain and relevant Lean sources; shared-model changes invalidate dependent SDK groups. Checks resolve the committed dependency manifest without updating it, and Lake checks restored artifacts against current inputs. Model jobs fetch the small pinned Mathlib cache for `Mathlib.Tactic.Linter.Style` and `Mathlib.Tactic.Linter.Header`. The separate mathematical proof libraries use Mathlib; `check_math.py --cache` fetches their required cache, checks adopted-source hashes and audits every owned declaration, including private and generated declarations and certificate support.
 
 ## Documentation
 

@@ -1,0 +1,310 @@
+{
+  "schema_version": 1,
+  "entries": [
+    {
+      "path": "Math/Solanalib/Specs/Curve25519Dalek.lean",
+      "sha256": "463414ffccd5fdd5800425aaddbaf5f8f1faabb915867dac50eca47bb4a407ee",
+      "notice": "/-\nCopyright (c) 2026 Harmonic. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Solanalib Contributors\n-/\n"
+    },
+    {
+      "path": "Math/Solanalib/Specs/Curve25519Dalek/Capabilities.lean",
+      "sha256": "463414ffccd5fdd5800425aaddbaf5f8f1faabb915867dac50eca47bb4a407ee",
+      "notice": "/-\nCopyright (c) 2026 Harmonic. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Solanalib Contributors\n-/\n"
+    },
+    {
+      "path": "Math/Solanalib/Specs/Curve25519Dalek/ConstantTimeStraus.lean",
+      "sha256": "463414ffccd5fdd5800425aaddbaf5f8f1faabb915867dac50eca47bb4a407ee",
+      "notice": "/-\nCopyright (c) 2026 Harmonic. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Solanalib Contributors\n-/\n"
+    },
+    {
+      "path": "Math/Solanalib/Specs/Curve25519Dalek/Contracts.lean",
+      "sha256": "463414ffccd5fdd5800425aaddbaf5f8f1faabb915867dac50eca47bb4a407ee",
+      "notice": "/-\nCopyright (c) 2026 Harmonic. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Solanalib Contributors\n-/\n"
+    },
+    {
+      "path": "Math/Solanalib/Specs/Curve25519Dalek/CurveModels.lean",
+      "sha256": "463414ffccd5fdd5800425aaddbaf5f8f1faabb915867dac50eca47bb4a407ee",
+      "notice": "/-\nCopyright (c) 2026 Harmonic. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Solanalib Contributors\n-/\n"
+    },
+    {
+      "path": "Math/Solanalib/Specs/Curve25519Dalek/Field.lean",
+      "sha256": "463414ffccd5fdd5800425aaddbaf5f8f1faabb915867dac50eca47bb4a407ee",
+      "notice": "/-\nCopyright (c) 2026 Harmonic. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Solanalib Contributors\n-/\n"
+    },
+    {
+      "path": "Math/Solanalib/Specs/Curve25519Dalek/FieldElement51.lean",
+      "sha256": "463414ffccd5fdd5800425aaddbaf5f8f1faabb915867dac50eca47bb4a407ee",
+      "notice": "/-\nCopyright (c) 2026 Harmonic. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Solanalib Contributors\n-/\n"
+    },
+    {
+      "path": "Math/Solanalib/Specs/Curve25519Dalek/LookupTable.lean",
+      "sha256": "463414ffccd5fdd5800425aaddbaf5f8f1faabb915867dac50eca47bb4a407ee",
+      "notice": "/-\nCopyright (c) 2026 Harmonic. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Solanalib Contributors\n-/\n"
+    },
+    {
+      "path": "Math/Solanalib/Specs/Curve25519Dalek/NafLookupTable.lean",
+      "sha256": "463414ffccd5fdd5800425aaddbaf5f8f1faabb915867dac50eca47bb4a407ee",
+      "notice": "/-\nCopyright (c) 2026 Harmonic. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Solanalib Contributors\n-/\n"
+    },
+    {
+      "path": "Math/Solanalib/Specs/Curve25519Dalek/Ristretto.lean",
+      "sha256": "463414ffccd5fdd5800425aaddbaf5f8f1faabb915867dac50eca47bb4a407ee",
+      "notice": "/-\nCopyright (c) 2026 Harmonic. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Solanalib Contributors\n-/\n"
+    },
+    {
+      "path": "Math/Solanalib/Specs/Curve25519Dalek/RistrettoMsm.lean",
+      "sha256": "463414ffccd5fdd5800425aaddbaf5f8f1faabb915867dac50eca47bb4a407ee",
+      "notice": "/-\nCopyright (c) 2026 Harmonic. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Solanalib Contributors\n-/\n"
+    },
+    {
+      "path": "Math/Solanalib/Specs/Curve25519Dalek/RistrettoOperations.lean",
+      "sha256": "463414ffccd5fdd5800425aaddbaf5f8f1faabb915867dac50eca47bb4a407ee",
+      "notice": "/-\nCopyright (c) 2026 Harmonic. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Solanalib Contributors\n-/\n"
+    },
+    {
+      "path": "Math/Solanalib/Specs/Curve25519Dalek/Scalar.lean",
+      "sha256": "463414ffccd5fdd5800425aaddbaf5f8f1faabb915867dac50eca47bb4a407ee",
+      "notice": "/-\nCopyright (c) 2026 Harmonic. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Solanalib Contributors\n-/\n"
+    },
+    {
+      "path": "Math/Solanalib/Specs/Curve25519Dalek/Scalar52.lean",
+      "sha256": "463414ffccd5fdd5800425aaddbaf5f8f1faabb915867dac50eca47bb4a407ee",
+      "notice": "/-\nCopyright (c) 2026 Harmonic. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Solanalib Contributors\n-/\n"
+    },
+    {
+      "path": "Math/Solanalib/Specs/Curve25519Dalek/ScalarConstructors.lean",
+      "sha256": "463414ffccd5fdd5800425aaddbaf5f8f1faabb915867dac50eca47bb4a407ee",
+      "notice": "/-\nCopyright (c) 2026 Harmonic. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Solanalib Contributors\n-/\n"
+    },
+    {
+      "path": "Math/Solanalib/Specs/Curve25519Dalek/ScalarNaf.lean",
+      "sha256": "463414ffccd5fdd5800425aaddbaf5f8f1faabb915867dac50eca47bb4a407ee",
+      "notice": "/-\nCopyright (c) 2026 Harmonic. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Solanalib Contributors\n-/\n"
+    },
+    {
+      "path": "Math/Solanalib/Specs/Curve25519Dalek/ScalarRadix16.lean",
+      "sha256": "463414ffccd5fdd5800425aaddbaf5f8f1faabb915867dac50eca47bb4a407ee",
+      "notice": "/-\nCopyright (c) 2026 Harmonic. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Solanalib Contributors\n-/\n"
+    },
+    {
+      "path": "Math/Solanalib/Specs/Curve25519Dalek/Straus.lean",
+      "sha256": "463414ffccd5fdd5800425aaddbaf5f8f1faabb915867dac50eca47bb4a407ee",
+      "notice": "/-\nCopyright (c) 2026 Harmonic. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Solanalib Contributors\n-/\n"
+    },
+    {
+      "path": "Math/Solanalib/Specs/Curve25519Dalek/StrausGeneric.lean",
+      "sha256": "463414ffccd5fdd5800425aaddbaf5f8f1faabb915867dac50eca47bb4a407ee",
+      "notice": "/-\nCopyright (c) 2026 Harmonic. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Solanalib Contributors\n-/\n"
+    },
+    {
+      "path": "Math/Solanalib/Specs/Curve25519Dalek/VariableBase.lean",
+      "sha256": "463414ffccd5fdd5800425aaddbaf5f8f1faabb915867dac50eca47bb4a407ee",
+      "notice": "/-\nCopyright (c) 2026 Harmonic. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Solanalib Contributors\n-/\n"
+    },
+    {
+      "path": "Token2022Verification/Solanalib/Specs/SolanaZkSdk.lean",
+      "sha256": "463414ffccd5fdd5800425aaddbaf5f8f1faabb915867dac50eca47bb4a407ee",
+      "notice": "/-\nCopyright (c) 2026 Harmonic. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Solanalib Contributors\n-/\n"
+    },
+    {
+      "path": "Token2022Verification/Solanalib/Specs/SolanaZkSdk/BatchedGroupedValidity2.lean",
+      "sha256": "463414ffccd5fdd5800425aaddbaf5f8f1faabb915867dac50eca47bb4a407ee",
+      "notice": "/-\nCopyright (c) 2026 Harmonic. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Solanalib Contributors\n-/\n"
+    },
+    {
+      "path": "Token2022Verification/Solanalib/Specs/SolanaZkSdk/BatchedGroupedValidity3.lean",
+      "sha256": "463414ffccd5fdd5800425aaddbaf5f8f1faabb915867dac50eca47bb4a407ee",
+      "notice": "/-\nCopyright (c) 2026 Harmonic. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Solanalib Contributors\n-/\n"
+    },
+    {
+      "path": "Token2022Verification/Solanalib/Specs/SolanaZkSdk/Capabilities.lean",
+      "sha256": "463414ffccd5fdd5800425aaddbaf5f8f1faabb915867dac50eca47bb4a407ee",
+      "notice": "/-\nCopyright (c) 2026 Harmonic. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Solanalib Contributors\n-/\n"
+    },
+    {
+      "path": "Token2022Verification/Solanalib/Specs/SolanaZkSdk/CiphertextCiphertextEquality.lean",
+      "sha256": "463414ffccd5fdd5800425aaddbaf5f8f1faabb915867dac50eca47bb4a407ee",
+      "notice": "/-\nCopyright (c) 2026 Harmonic. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Solanalib Contributors\n-/\n"
+    },
+    {
+      "path": "Token2022Verification/Solanalib/Specs/SolanaZkSdk/CiphertextCommitmentEquality.lean",
+      "sha256": "463414ffccd5fdd5800425aaddbaf5f8f1faabb915867dac50eca47bb4a407ee",
+      "notice": "/-\nCopyright (c) 2026 Harmonic. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Solanalib Contributors\n-/\n"
+    },
+    {
+      "path": "Token2022Verification/Solanalib/Specs/SolanaZkSdk/Contracts.lean",
+      "sha256": "463414ffccd5fdd5800425aaddbaf5f8f1faabb915867dac50eca47bb4a407ee",
+      "notice": "/-\nCopyright (c) 2026 Harmonic. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Solanalib Contributors\n-/\n"
+    },
+    {
+      "path": "Token2022Verification/Solanalib/Specs/SolanaZkSdk/GroupedValidity2.lean",
+      "sha256": "463414ffccd5fdd5800425aaddbaf5f8f1faabb915867dac50eca47bb4a407ee",
+      "notice": "/-\nCopyright (c) 2026 Harmonic. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Solanalib Contributors\n-/\n"
+    },
+    {
+      "path": "Token2022Verification/Solanalib/Specs/SolanaZkSdk/GroupedValidity3.lean",
+      "sha256": "463414ffccd5fdd5800425aaddbaf5f8f1faabb915867dac50eca47bb4a407ee",
+      "notice": "/-\nCopyright (c) 2026 Harmonic. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Solanalib Contributors\n-/\n"
+    },
+    {
+      "path": "Token2022Verification/Solanalib/Specs/SolanaZkSdk/PercentageWithCap.lean",
+      "sha256": "463414ffccd5fdd5800425aaddbaf5f8f1faabb915867dac50eca47bb4a407ee",
+      "notice": "/-\nCopyright (c) 2026 Harmonic. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Solanalib Contributors\n-/\n"
+    },
+    {
+      "path": "Token2022Verification/Solanalib/Specs/SolanaZkSdk/PubkeyValidity.lean",
+      "sha256": "463414ffccd5fdd5800425aaddbaf5f8f1faabb915867dac50eca47bb4a407ee",
+      "notice": "/-\nCopyright (c) 2026 Harmonic. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Solanalib Contributors\n-/\n"
+    },
+    {
+      "path": "Token2022Verification/Solanalib/Specs/SolanaZkSdk/PubkeyValidityDirect.lean",
+      "sha256": "463414ffccd5fdd5800425aaddbaf5f8f1faabb915867dac50eca47bb4a407ee",
+      "notice": "/-\nCopyright (c) 2026 Harmonic. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Solanalib Contributors\n-/\n"
+    },
+    {
+      "path": "Token2022Verification/Solanalib/Specs/SolanaZkSdk/SigmaCommon.lean",
+      "sha256": "463414ffccd5fdd5800425aaddbaf5f8f1faabb915867dac50eca47bb4a407ee",
+      "notice": "/-\nCopyright (c) 2026 Harmonic. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Solanalib Contributors\n-/\n"
+    },
+    {
+      "path": "Token2022Verification/Solanalib/Specs/SolanaZkSdk/SigmaContracts.lean",
+      "sha256": "463414ffccd5fdd5800425aaddbaf5f8f1faabb915867dac50eca47bb4a407ee",
+      "notice": "/-\nCopyright (c) 2026 Harmonic. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Solanalib Contributors\n-/\n"
+    },
+    {
+      "path": "Token2022Verification/Solanalib/Specs/SolanaZkSdk/ZeroCiphertextDirect.lean",
+      "sha256": "463414ffccd5fdd5800425aaddbaf5f8f1faabb915867dac50eca47bb4a407ee",
+      "notice": "/-\nCopyright (c) 2026 Harmonic. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Solanalib Contributors\n-/\n"
+    },
+    {
+      "path": "Math/SolanalibTest/Specs/Curve25519Dalek.lean",
+      "sha256": "463414ffccd5fdd5800425aaddbaf5f8f1faabb915867dac50eca47bb4a407ee",
+      "notice": "/-\nCopyright (c) 2026 Harmonic. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Solanalib Contributors\n-/\n"
+    },
+    {
+      "path": "Math/SolanalibTest/Specs/Curve25519Dalek/Scalar.lean",
+      "sha256": "463414ffccd5fdd5800425aaddbaf5f8f1faabb915867dac50eca47bb4a407ee",
+      "notice": "/-\nCopyright (c) 2026 Harmonic. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Solanalib Contributors\n-/\n"
+    },
+    {
+      "path": "Token2022Verification/SolanalibTest/Specs/SolanaZkSdk.lean",
+      "sha256": "463414ffccd5fdd5800425aaddbaf5f8f1faabb915867dac50eca47bb4a407ee",
+      "notice": "/-\nCopyright (c) 2026 Harmonic. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Solanalib Contributors\n-/\n"
+    },
+    {
+      "path": "Token2022Verification/SolanalibTest/Specs/SolanaZkSdk/PubkeyValidity.lean",
+      "sha256": "463414ffccd5fdd5800425aaddbaf5f8f1faabb915867dac50eca47bb4a407ee",
+      "notice": "/-\nCopyright (c) 2026 Harmonic. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Solanalib Contributors\n-/\n"
+    },
+    {
+      "path": "tools/model-audit/central_notices.py",
+      "sha256": "170f681104738801a0cfa6a3410c9d86cf316b05234775a169724c796011b137",
+      "notice": "# Copyright (c) 2026 Harmonic. All rights reserved.\n# Released under Apache 2.0 license as described in the file LICENSE.\n# Authors: Solanalib Contributors\n"
+    },
+    {
+      "path": "tools/model-audit/check_math.py",
+      "sha256": "170f681104738801a0cfa6a3410c9d86cf316b05234775a169724c796011b137",
+      "notice": "# Copyright (c) 2026 Harmonic. All rights reserved.\n# Released under Apache 2.0 license as described in the file LICENSE.\n# Authors: Solanalib Contributors\n"
+    },
+    {
+      "path": "tools/model-audit/test_math_notices.py",
+      "sha256": "170f681104738801a0cfa6a3410c9d86cf316b05234775a169724c796011b137",
+      "notice": "# Copyright (c) 2026 Harmonic. All rights reserved.\n# Released under Apache 2.0 license as described in the file LICENSE.\n# Authors: Solanalib Contributors\n"
+    },
+    {
+      "path": "Math/Conformance/SolanalibTest/Conformance/ZkExtendedPointsMain.lean",
+      "sha256": "463414ffccd5fdd5800425aaddbaf5f8f1faabb915867dac50eca47bb4a407ee",
+      "notice": "/-\nCopyright (c) 2026 Harmonic. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Solanalib Contributors\n-/\n"
+    },
+    {
+      "path": "Math/Conformance/SolanalibTest/Conformance/ZkPointsMain.lean",
+      "sha256": "463414ffccd5fdd5800425aaddbaf5f8f1faabb915867dac50eca47bb4a407ee",
+      "notice": "/-\nCopyright (c) 2026 Harmonic. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Solanalib Contributors\n-/\n"
+    },
+    {
+      "path": "Math/Conformance/SolanalibTest/Conformance/ZkScalarsMain.lean",
+      "sha256": "463414ffccd5fdd5800425aaddbaf5f8f1faabb915867dac50eca47bb4a407ee",
+      "notice": "/-\nCopyright (c) 2026 Harmonic. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Solanalib Contributors\n-/\n"
+    },
+    {
+      "path": "Token2022Verification/Conformance/SolanalibTest/Conformance/ZkVerifiersMain.lean",
+      "sha256": "463414ffccd5fdd5800425aaddbaf5f8f1faabb915867dac50eca47bb4a407ee",
+      "notice": "/-\nCopyright (c) 2026 Harmonic. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Solanalib Contributors\n-/\n"
+    },
+    {
+      "path": "Math/Conformance/run-extended-points.py",
+      "sha256": "170f681104738801a0cfa6a3410c9d86cf316b05234775a169724c796011b137",
+      "notice": "# Copyright (c) 2026 Harmonic. All rights reserved.\n# Released under Apache 2.0 license as described in the file LICENSE.\n# Authors: Solanalib Contributors\n"
+    },
+    {
+      "path": "Math/Conformance/run-points.py",
+      "sha256": "170f681104738801a0cfa6a3410c9d86cf316b05234775a169724c796011b137",
+      "notice": "# Copyright (c) 2026 Harmonic. All rights reserved.\n# Released under Apache 2.0 license as described in the file LICENSE.\n# Authors: Solanalib Contributors\n"
+    },
+    {
+      "path": "Math/Conformance/run-scalars.py",
+      "sha256": "170f681104738801a0cfa6a3410c9d86cf316b05234775a169724c796011b137",
+      "notice": "# Copyright (c) 2026 Harmonic. All rights reserved.\n# Released under Apache 2.0 license as described in the file LICENSE.\n# Authors: Solanalib Contributors\n"
+    },
+    {
+      "path": "Token2022Verification/Conformance/run-verifiers.py",
+      "sha256": "170f681104738801a0cfa6a3410c9d86cf316b05234775a169724c796011b137",
+      "notice": "# Copyright (c) 2026 Harmonic. All rights reserved.\n# Released under Apache 2.0 license as described in the file LICENSE.\n# Authors: Solanalib Contributors\n"
+    },
+    {
+      "path": "Math/Conformance/rust-extended-points/raw-binding.rs",
+      "sha256": "4f518df80f5d1401f76fe450811dbbb1cc3bca06fa9c604a43158018775b3e5b",
+      "notice": "// Copyright (c) 2026 Harmonic. All rights reserved.\n// Released under Apache 2.0 license as described in the file LICENSE.\n// Authors: Solanalib Contributors\n"
+    },
+    {
+      "path": "Math/Conformance/rust-extended-points/src/main.rs",
+      "sha256": "4f518df80f5d1401f76fe450811dbbb1cc3bca06fa9c604a43158018775b3e5b",
+      "notice": "// Copyright (c) 2026 Harmonic. All rights reserved.\n// Released under Apache 2.0 license as described in the file LICENSE.\n// Authors: Solanalib Contributors\n"
+    },
+    {
+      "path": "Math/Conformance/rust-points/src/main.rs",
+      "sha256": "7eaefc43ef60793a42652e2f9846c3dae7a5be38d4b4ec29f75cc6e79abab635",
+      "notice": "// Copyright (c) 2026 Harmonic. All rights reserved.\n// Released under Apache 2.0 license as described in the file LICENSE.\n// Authors: Solanalib Contributors\n\n"
+    },
+    {
+      "path": "Token2022Verification/Conformance/rust-verifiers/build.rs",
+      "sha256": "8dba8033d85520ac038fceda578b2bd83e20d3c1c9f27eabb8a55a0e5351c0e9",
+      "notice": "// Copyright (c) 2026 Harmonic. All rights reserved.\n// Released under Apache 2.0 license as described in the file LICENSE.\n\n"
+    },
+    {
+      "path": "Token2022Verification/Conformance/rust-verifiers/src/advanced_fixtures.rs",
+      "sha256": "8dba8033d85520ac038fceda578b2bd83e20d3c1c9f27eabb8a55a0e5351c0e9",
+      "notice": "// Copyright (c) 2026 Harmonic. All rights reserved.\n// Released under Apache 2.0 license as described in the file LICENSE.\n\n"
+    },
+    {
+      "path": "Token2022Verification/Conformance/rust-verifiers/src/basic_fixtures.rs",
+      "sha256": "8dba8033d85520ac038fceda578b2bd83e20d3c1c9f27eabb8a55a0e5351c0e9",
+      "notice": "// Copyright (c) 2026 Harmonic. All rights reserved.\n// Released under Apache 2.0 license as described in the file LICENSE.\n\n"
+    },
+    {
+      "path": "Token2022Verification/Conformance/rust-verifiers/src/campaign.rs",
+      "sha256": "8dba8033d85520ac038fceda578b2bd83e20d3c1c9f27eabb8a55a0e5351c0e9",
+      "notice": "// Copyright (c) 2026 Harmonic. All rights reserved.\n// Released under Apache 2.0 license as described in the file LICENSE.\n\n"
+    },
+    {
+      "path": "Token2022Verification/Conformance/rust-verifiers/src/fixture.rs",
+      "sha256": "8dba8033d85520ac038fceda578b2bd83e20d3c1c9f27eabb8a55a0e5351c0e9",
+      "notice": "// Copyright (c) 2026 Harmonic. All rights reserved.\n// Released under Apache 2.0 license as described in the file LICENSE.\n\n"
+    },
+    {
+      "path": "Token2022Verification/Conformance/rust-verifiers/src/main.rs",
+      "sha256": "8dba8033d85520ac038fceda578b2bd83e20d3c1c9f27eabb8a55a0e5351c0e9",
+      "notice": "// Copyright (c) 2026 Harmonic. All rights reserved.\n// Released under Apache 2.0 license as described in the file LICENSE.\n\n"
+    },
+    {
+      "path": "Token2022Verification/Conformance/rust-verifiers/src/transcript_recording.rs",
+      "sha256": "8dba8033d85520ac038fceda578b2bd83e20d3c1c9f27eabb8a55a0e5351c0e9",
+      "notice": "// Copyright (c) 2026 Harmonic. All rights reserved.\n// Released under Apache 2.0 license as described in the file LICENSE.\n\n"
+    },
+    {
+      "path": "Math/Conformance/rust/src/main.rs",
+      "sha256": "7eaefc43ef60793a42652e2f9846c3dae7a5be38d4b4ec29f75cc6e79abab635",
+      "notice": "// Copyright (c) 2026 Harmonic. All rights reserved.\n// Released under Apache 2.0 license as described in the file LICENSE.\n// Authors: Solanalib Contributors\n\n"
+    }
+  ]
+}

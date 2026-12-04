@@ -12,7 +12,8 @@
     "Bytemuck",
     "PythnetSdk",
     "PythSolanaReceiverSdk",
-    "SwitchboardOnDemand"
+    "SwitchboardOnDemand",
+    "Curve25519Dalek"
   ],
   "pinocchio": [
     "Pinocchio",
@@ -51,7 +52,8 @@
     "SolanaZeroCopy",
     "SolanaProgramEntrypoint",
     "SolanaInstructionsSysvar",
-    "SolanaLoaderV3Interface"
+    "SolanaLoaderV3Interface",
+    "SolanaZkSdk"
   ],
   "spl": [
     "SplToken2022",

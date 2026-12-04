@@ -37,6 +37,10 @@ test-specs:
     lake --wfail build Solanalib.Contracts
     {{python}} scripts/ci-sdk-groups.py --build all
 
+# Build reused Dalek mathematics and direct-verifier bridges; audit every owned declaration.
+test-math:
+    {{python}} tools/model-audit/check_math.py --cache
+
 # Replay the authenticated Agave recording with model and comparison controls.
 replay-runtime: test-runtime
     {{python}} -B tools/runtime-conformance/run.py --model-only --evidence-dir "$(mktemp -d "${TMPDIR:-/tmp}/solanalib-runtime.XXXXXX")"
@@ -62,7 +66,7 @@ audit-runtime:
     {{python}} tools/model-audit/check_runtime.py
 
 # Complete source/proof/generator audits and compiled negative controls.
-audit: build test-sbpf test-examples test-runtime test-specs lint audit-runtime check-generated
+audit: build test-sbpf test-examples test-runtime test-specs test-math lint audit-runtime check-generated
     {{python}} -B -m unittest discover -s scripts -p 'test_*.py'
     SOLANA_SPECS_INTEGRATION_TESTS=1 {{python}} -B -m unittest discover -s tools/model-audit -p 'test_*.py'
     just audit-specs

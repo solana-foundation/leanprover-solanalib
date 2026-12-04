@@ -94,6 +94,23 @@ class PackageBoundaries(unittest.TestCase):
     def test_root_source_directories_are_not_registered(self):
         self.assertTrue(check({"Solanalib/Example.lean": "import Init\n"}))
 
+    def test_math_layer_does_not_open_model_imports(self):
+        math = "Math/Solanalib/Math/Curve25519Dalek/Basic.lean"
+        self.assertEqual(check({math: "import Mathlib.Algebra.Field.ZMod\n"}), [])
+        self.assertEqual(check({math: "import Solanalib.Specs.Curve25519Dalek.Scalar\n"}), [])
+        for model in ("packages/solanalib-runtime/Solanalib/Runtime/Basic.lean",
+                      "packages/solanalib-contracts/Solanalib/Contracts.lean",
+                      "Math/Solanalib/Specs/Curve25519Dalek/Scalar.lean"):
+            for dependency in ("Mathlib", "Solanalib.Math.Curve25519Dalek", "Qq"):
+                with self.subTest(model=model, dependency=dependency):
+                    self.assertTrue(check({model: f"import {dependency}\n"}))
+
+    def test_dalek_mathematics_cannot_import_verifier_proofs(self):
+        path = "Math/Solanalib/Math/Curve25519Dalek/Basic.lean"
+        self.assertTrue(check({path: "import Solanalib.Math.SolanaZkSdk\n"}))
+        self.assertTrue(check({path: "import Solanalib.Specs.SolanaZkSdk\n"}))
+        self.assertTrue(check({path: "import UnregisteredDependency\n"}))
+
     def test_unknown_owned_module_is_rejected(self):
         self.assertTrue(check({"packages/solanalib-runtime/Unknown.lean": "import Init\n"}))
 

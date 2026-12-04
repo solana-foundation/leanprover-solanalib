@@ -262,6 +262,37 @@ class Discovery(unittest.TestCase):
                 checker.audit(self.package, modules)
             lean.assert_not_called()
 
+    def relocate_sources(self):
+        temporary = tempfile.TemporaryDirectory(prefix="solanalib-specs-component-")
+        self.addCleanup(temporary.cleanup)
+        component = Path(temporary.name)
+        roots = package_roots(self.package)
+        for namespace in ("Solanalib", "SolanalibTest"):
+            shutil.move(self.package / namespace, component / namespace)
+        for name, value in (("package_roots", roots), ("source_directory", component)):
+            patched = patch.object(checker, name, return_value=value)
+            patched.start()
+            self.addCleanup(patched.stop)
+        return component
+
+    def test_relocated_modules_reject_duplicate_sources_in_the_previous_directory(self):
+        component = self.relocate_sources()
+        relative = Path(FIXTURE_ROOT.replace(".", "/") + ".lean")
+        self.assertEqual(checker.discover(self.package)[FIXTURE_ROOT], component / relative)
+        duplicate = self.package / relative
+        duplicate.parent.mkdir(parents=True)
+        duplicate.write_bytes((component / relative).read_bytes())
+        with self.assertRaisesRegex(ValueError, "Unregistered specification source"):
+            checker.discover(self.package)
+
+    def test_relocated_modules_reject_a_linked_namespace_ancestor(self):
+        component = self.relocate_sources()
+        self.assertIn(FIXTURE_ROOT, checker.discover(self.package))
+        (component / "Solanalib").rename(component / "LinkedTarget")
+        (component / "Solanalib").symlink_to(component / "LinkedTarget", target_is_directory=True)
+        with self.assertRaisesRegex(ValueError, "linked specification root"):
+            checker.discover(self.package)
+
 
 class ModelEvidence(unittest.TestCase):
     def setUp(self):

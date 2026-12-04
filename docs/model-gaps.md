@@ -2,7 +2,7 @@
 
 Generated from the existing source registries, recorded release census and conformance policies by `python3.12 tools/model-audit/generate_gap_index.py`. Edit the underlying record, review changed inputs in [gap-review.json](gap-review.json), then regenerate. This index adds no model, source proof or native-test credit.
 
-Last index review: **2026-11-24**. Review of model limitations, the release census, test records, links and classifications, including runtime types and transfer conservation; the pinned source reviews provide the per-model arguments.
+Last index review: **2026-12-02**. Review of model limitations, the release census, test records, links and classifications, including runtime types and transfer conservation; the pinned source reviews provide the per-model arguments. The added review covers all nine direct non-Bulletproof sigma verifiers at authenticated SDK 8.0.1 selected by Agave 4.4.2, the separate mainnet Token-2022 11.1.0 deployment attribution, proved direct Dalek 4.1.3 serial operations on the extended 53-bit point domain, exact honest acceptance conditions, explicit transcript/generator and representation boundaries, disabled source-call profiles and pending authenticated shared checkers. The standalone SDK repository lock still selects Dalek 4.2.0; the assessed Agave lock selects 4.1.3. Broader native development comparisons do not close Rust source bindings, prove SIMD correctness or attest every validator binary; prior unrelated source reviews remain unchanged.
 
 The [authoring standard](model-standard.md) distinguishes intentional model scope, implementation bindings and missing test evidence. Assumptions are not classified as defects merely because a theorem uses them. The machine-readable `--json` output retains exact declarations, immutable source records, build-profile references, tests, status and resolution criteria; this page is their readable index.
 
@@ -83,6 +83,22 @@ The canonical model role, omitted behavior and remaining requirements limit the 
 | `sdk-model:anchor-lang::accounts::account_loader::AccountLoader::load_init_observation` | `Solanalib.Specs.AnchorLang.accounts.account_loader.AccountLoader.load_init_observation_contract` | [source record](../packages/solanalib-specs/source-map.json) |
 | `sdk-model:solana-program::program::invoke_forwarded_inputs` | `Solanalib.Specs.SolanaProgram.program.invoke_forwarded_inputs_contract` | [source record](../packages/solanalib-specs/source-map.json) |
 | `sdk-model:solana-program::program::invoke_signed_forwarded_inputs` | `Solanalib.Specs.SolanaProgram.program.invoke_signed_forwarded_inputs_contract` | [source record](../packages/solanalib-specs/source-map.json) |
+| `sdk-model:curve25519-dalek::scalar::Scalar::from_bytes_mod_order` | `Solanalib.Specs.Curve25519Dalek.Scalar.from_bytes_mod_order_contract` | [source record](../packages/solanalib-specs/source-map.json) |
+| `sdk-model:curve25519-dalek::scalar::Scalar::from_bytes_mod_order_wide` | `Solanalib.Specs.Curve25519Dalek.Scalar.from_bytes_mod_order_wide_contract` | [source record](../packages/solanalib-specs/source-map.json) |
+| `sdk-model:curve25519-dalek::scalar::Scalar::from_canonical_bytes` | `Solanalib.Specs.Curve25519Dalek.Scalar.from_canonical_bytes_contract` | [source record](../packages/solanalib-specs/source-map.json) |
+| `sdk-model:curve25519-dalek::scalar::Scalar::add` | `Solanalib.Specs.Curve25519Dalek.Scalar.add_contract` | [source record](../packages/solanalib-specs/source-map.json) |
+| `sdk-model:curve25519-dalek::scalar::Scalar::sub` | `Solanalib.Specs.Curve25519Dalek.Scalar.sub_contract` | [source record](../packages/solanalib-specs/source-map.json) |
+| `sdk-model:curve25519-dalek::scalar::Scalar::mul` | `Solanalib.Specs.Curve25519Dalek.Scalar.mul_contract` | [source record](../packages/solanalib-specs/source-map.json) |
+| `sdk-model:curve25519-dalek::scalar::Scalar::neg` | `Solanalib.Specs.Curve25519Dalek.Scalar.neg_contract` | [source record](../packages/solanalib-specs/source-map.json) |
+| `sdk-model:solana-zk-sdk::sigma_proofs::pubkey_validity::PubkeyValidityProof::verify` | `Solanalib.Specs.SolanaZkSdk.PubkeyValidityProof.verify_contract` | [source record](../packages/solanalib-specs/source-map.json) |
+| `sdk-model:solana-zk-sdk::sigma_proofs::zero_ciphertext::ZeroCiphertextProof::verify` | `Solanalib.Specs.SolanaZkSdk.ZeroCiphertextProof.verify_contract` | [source record](../packages/solanalib-specs/source-map.json) |
+| `sdk-model:solana-zk-sdk::sigma_proofs::ciphertext_commitment_equality::CiphertextCommitmentEqualityProof::verify` | `Solanalib.Specs.SolanaZkSdk.CiphertextCommitmentEqualityProof.verify_contract` | [source record](../packages/solanalib-specs/source-map.json) |
+| `sdk-model:solana-zk-sdk::sigma_proofs::ciphertext_ciphertext_equality::CiphertextCiphertextEqualityProof::verify` | `Solanalib.Specs.SolanaZkSdk.CiphertextCiphertextEqualityProof.verify_contract` | [source record](../packages/solanalib-specs/source-map.json) |
+| `sdk-model:solana-zk-sdk::sigma_proofs::grouped_ciphertext_validity::handles_2::GroupedCiphertext2HandlesValidityProof::verify` | `Solanalib.Specs.SolanaZkSdk.GroupedValidity2.verify_contract` | [source record](../packages/solanalib-specs/source-map.json) |
+| `sdk-model:solana-zk-sdk::sigma_proofs::grouped_ciphertext_validity::handles_3::GroupedCiphertext3HandlesValidityProof::verify` | `Solanalib.Specs.SolanaZkSdk.GroupedValidity3.verify_contract` | [source record](../packages/solanalib-specs/source-map.json) |
+| `sdk-model:solana-zk-sdk::sigma_proofs::batched_grouped_ciphertext_validity::handles_2::BatchedGroupedCiphertext2HandlesValidityProof::verify` | `Solanalib.Specs.SolanaZkSdk.BatchedGroupedValidity2.verify_contract` | [source record](../packages/solanalib-specs/source-map.json) |
+| `sdk-model:solana-zk-sdk::sigma_proofs::batched_grouped_ciphertext_validity::handles_3::BatchedGroupedCiphertext3HandlesValidityProof::verify` | `Solanalib.Specs.SolanaZkSdk.BatchedGroupedValidity3.verify_contract` | [source record](../packages/solanalib-specs/source-map.json) |
+| `sdk-model:solana-zk-sdk::sigma_proofs::percentage_with_cap::PercentageWithCapProof::verify` | `Solanalib.Specs.SolanaZkSdk.PercentageWithCapProof.verify_contract` | [source record](../packages/solanalib-specs/source-map.json) |
 
 ## Rust implementation bindings
 
@@ -92,7 +108,7 @@ Closed reference-correctness, satisfiability and execution witnesses establish m
 
 | Stable ID | Affected declarations or selection | Canonical record |
 | --- | --- | --- |
-| `sdk:rust-implementation-bindings` | 560 source-facing models; 791 API records | [source record](../packages/solanalib-specs/source-map.json) |
+| `sdk:rust-implementation-bindings` | 576 source-facing models; 807 API records | [source record](../packages/solanalib-specs/source-map.json) |
 
 ## Pending release applicability reviews
 
@@ -114,6 +130,22 @@ The named helper has mathematical scenarios and no standalone native entry point
 | Stable ID | Affected declarations or selection | Canonical record |
 | --- | --- | --- |
 | `native-test:shared-owned-array::construction` | `Solanalib.Specs.Core.Owned.Array.construction_contract` | [source record](../tools/library-conformance/not-tested.toml) |
+| `native-test:curve25519-dalek::scalar::Scalar::from_bytes_mod_order` | `Solanalib.Specs.Curve25519Dalek.Scalar.from_bytes_mod_order_contract` | [source record](../tools/library-conformance/not-tested.toml) |
+| `native-test:curve25519-dalek::scalar::Scalar::from_bytes_mod_order_wide` | `Solanalib.Specs.Curve25519Dalek.Scalar.from_bytes_mod_order_wide_contract` | [source record](../tools/library-conformance/not-tested.toml) |
+| `native-test:curve25519-dalek::scalar::Scalar::from_canonical_bytes` | `Solanalib.Specs.Curve25519Dalek.Scalar.from_canonical_bytes_contract` | [source record](../tools/library-conformance/not-tested.toml) |
+| `native-test:curve25519-dalek::scalar::Scalar::add` | `Solanalib.Specs.Curve25519Dalek.Scalar.add_contract` | [source record](../tools/library-conformance/not-tested.toml) |
+| `native-test:curve25519-dalek::scalar::Scalar::sub` | `Solanalib.Specs.Curve25519Dalek.Scalar.sub_contract` | [source record](../tools/library-conformance/not-tested.toml) |
+| `native-test:curve25519-dalek::scalar::Scalar::mul` | `Solanalib.Specs.Curve25519Dalek.Scalar.mul_contract` | [source record](../tools/library-conformance/not-tested.toml) |
+| `native-test:curve25519-dalek::scalar::Scalar::neg` | `Solanalib.Specs.Curve25519Dalek.Scalar.neg_contract` | [source record](../tools/library-conformance/not-tested.toml) |
+| `native-test:solana-zk-sdk::sigma_proofs::pubkey_validity::PubkeyValidityProof::verify` | `Solanalib.Specs.SolanaZkSdk.PubkeyValidityProof.verify_contract` | [source record](../tools/library-conformance/not-tested.toml) |
+| `native-test:solana-zk-sdk::sigma_proofs::zero_ciphertext::ZeroCiphertextProof::verify` | `Solanalib.Specs.SolanaZkSdk.ZeroCiphertextProof.verify_contract` | [source record](../tools/library-conformance/not-tested.toml) |
+| `native-test:solana-zk-sdk::sigma_proofs::ciphertext_commitment_equality::CiphertextCommitmentEqualityProof::verify` | `Solanalib.Specs.SolanaZkSdk.CiphertextCommitmentEqualityProof.verify_contract` | [source record](../tools/library-conformance/not-tested.toml) |
+| `native-test:solana-zk-sdk::sigma_proofs::ciphertext_ciphertext_equality::CiphertextCiphertextEqualityProof::verify` | `Solanalib.Specs.SolanaZkSdk.CiphertextCiphertextEqualityProof.verify_contract` | [source record](../tools/library-conformance/not-tested.toml) |
+| `native-test:solana-zk-sdk::sigma_proofs::grouped_ciphertext_validity::handles_2::GroupedCiphertext2HandlesValidityProof::verify` | `Solanalib.Specs.SolanaZkSdk.GroupedValidity2.verify_contract` | [source record](../tools/library-conformance/not-tested.toml) |
+| `native-test:solana-zk-sdk::sigma_proofs::grouped_ciphertext_validity::handles_3::GroupedCiphertext3HandlesValidityProof::verify` | `Solanalib.Specs.SolanaZkSdk.GroupedValidity3.verify_contract` | [source record](../tools/library-conformance/not-tested.toml) |
+| `native-test:solana-zk-sdk::sigma_proofs::batched_grouped_ciphertext_validity::handles_2::BatchedGroupedCiphertext2HandlesValidityProof::verify` | `Solanalib.Specs.SolanaZkSdk.BatchedGroupedValidity2.verify_contract` | [source record](../tools/library-conformance/not-tested.toml) |
+| `native-test:solana-zk-sdk::sigma_proofs::batched_grouped_ciphertext_validity::handles_3::BatchedGroupedCiphertext3HandlesValidityProof::verify` | `Solanalib.Specs.SolanaZkSdk.BatchedGroupedValidity3.verify_contract` | [source record](../tools/library-conformance/not-tested.toml) |
+| `native-test:solana-zk-sdk::sigma_proofs::percentage_with_cap::PercentageWithCapProof::verify` | `Solanalib.Specs.SolanaZkSdk.PercentageWithCapProof.verify_contract` | [source record](../tools/library-conformance/not-tested.toml) |
 
 ## Open checker preconditions
 

@@ -4,6 +4,7 @@ from contextlib import redirect_stdout
 from copy import deepcopy
 import importlib.util
 import io
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -31,7 +32,8 @@ class CapabilityGenerationTests(unittest.TestCase):
     def setUp(self):
         temporary = tempfile.TemporaryDirectory()
         self.addCleanup(temporary.cleanup)
-        self.package = Path(temporary.name)
+        self.repo = Path(temporary.name)
+        self.package = self.repo / 'packages/solanalib-specs'
         self.module = self.package / "Solanalib/Specs/ExampleSdk" / "Contract.lean"
         self.module.parent.mkdir(parents=True)
         self.module.write_text("\n".join([
@@ -59,6 +61,7 @@ class CapabilityGenerationTests(unittest.TestCase):
                                     "example::Value::<'a>::call_inherent"]}],
         }
         self.enterContext(patch.object(generator, "PACKAGE", self.package))
+        self.enterContext(patch.object(generator, "REPO", self.repo))
         self.enterContext(patch.object(generator, "load_source_map",
                                        return_value=self.source_map))
 
@@ -70,6 +73,52 @@ class CapabilityGenerationTests(unittest.TestCase):
         self.assertIn("Example.reference_correct index", text)
         self.assertNotIn("Example.sample", text)
         self.assertNotIn("Capabilities.single", text)
+
+    def register_catalog_notice(self):
+        path = self.package / 'Solanalib/Specs/ExampleSdk/Capabilities.lean'
+        notice = generator.HEADER
+        entry = {'path': path.relative_to(self.repo).as_posix(), 'notice': notice,
+                 'sha256': hashlib.sha256(notice.encode()).hexdigest()}
+        (self.repo / 'notices.json').write_text(json.dumps({'schema_version': 1, 'entries': [entry]}))
+        (self.repo / 'NOTICE.md').write_text(notice)
+        return path
+
+    def test_only_explicitly_registered_catalogs_omit_the_header(self):
+        [(path, ordinary)] = generator.generated_files()
+        self.assertTrue(ordinary.startswith(generator.HEADER))
+        self.assertEqual(self.register_catalog_notice(), path)
+        [(registered_path, central)] = generator.generated_files()
+        self.assertEqual(registered_path, path)
+        self.assertEqual(central, ordinary.removeprefix(generator.HEADER))
+        self.assertNotIn('Copyright', central)
+        # Regeneration may recreate a deleted registered output.
+        self.assertFalse(path.exists())
+        with patch('sys.argv', ['generate_capabilities.py']), redirect_stdout(io.StringIO()):
+            generator.main()
+        self.assertEqual(path.read_text(), central)
+        with patch('sys.argv', ['generate_capabilities.py', '--check']), redirect_stdout(io.StringIO()):
+            generator.main()
+
+    def test_registration_for_another_file_does_not_remove_the_catalog_header(self):
+        self.register_catalog_notice()
+        archive = self.repo / 'notices.json'
+        data = json.loads(archive.read_text())
+        data['entries'][0]['path'] = self.module.relative_to(self.repo).as_posix()
+        archive.write_text(json.dumps(data))
+        [(_, text)] = generator.generated_files()
+        self.assertTrue(text.startswith(generator.HEADER))
+
+    def test_generator_rejects_corrupted_notice_without_writing(self):
+        path = self.register_catalog_notice()
+        path.write_text('Existing catalog bytes\n')
+        archive = self.repo / 'notices.json'
+        data = json.loads(archive.read_text())
+        data['entries'][0]['notice'] = generator.HEADER.replace('Harmonic', 'Someone Else')
+        archive.write_text(json.dumps(data))
+        with patch('sys.argv', ['generate_capabilities.py']):
+            with self.assertRaisesRegex(ValueError, 'Central notice hash changed'):
+                generator.main()
+        self.assertEqual(path.read_text(), 'Existing catalog bytes\n')
 
     def test_rust_identities_come_from_the_api_source_and_names(self):
         [(_, text)] = generator.generated_files()

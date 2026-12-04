@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "reviewed_on": "2026-11-24",
-  "scope": "Review of model limitations, the release census, test records, links and classifications, including runtime types and transfer conservation; the pinned source reviews provide the per-model arguments.",
+  "reviewed_on": "2026-12-02",
+  "scope": "Review of model limitations, the release census, test records, links and classifications, including runtime types and transfer conservation; the pinned source reviews provide the per-model arguments. The added review covers all nine direct non-Bulletproof sigma verifiers at authenticated SDK 8.0.1 selected by Agave 4.4.2, the separate mainnet Token-2022 11.1.0 deployment attribution, proved direct Dalek 4.1.3 serial operations on the extended 53-bit point domain, exact honest acceptance conditions, explicit transcript/generator and representation boundaries, disabled source-call profiles and pending authenticated shared checkers. The standalone SDK repository lock still selects Dalek 4.2.0; the assessed Agave lock selects 4.1.3. Broader native development comparisons do not close Rust source bindings, prove SIMD correctness or attest every validator binary; prior unrelated source reviews remain unchanged.",
   "inputs": {
     "docs/release-census.json": "f0ec356362f782e064a9a05712a08a3f4d34e246106c86c9e8a2931647872ae5",
     "packages/solanalib-runtime/Solanalib/Runtime/Exec.lean": "0e4ca653257dc9590331f6538898cfd564ba4ae428746848cc29f570bac23d9b",
@@ -19,6 +19,7 @@
     "packages/solanalib-specs/source-map/borsh.json": "2457ddd9d2af4e81dd159f21e0ad076e653a875fbf909651db838306ea3f0179",
     "packages/solanalib-specs/source-map/bytemuck.json": "b6a0c26783c6ead7c9117ec1fae630ed6ef6ce7354d1eec87df902cccb47ba83",
     "packages/solanalib-specs/source-map/core.json": "f569f48c4b3d40e43968264371168d710de3ef4a5be7d7ebdef2b1f1f6144524",
+    "packages/solanalib-specs/source-map/curve25519-dalek.json": "ae8c9e16966b4a9b6672d2ed5a348401a98ebd46088b833bfb1e966dd884f3aa",
     "packages/solanalib-specs/source-map/mpl-token-metadata.json": "73f85c50f75d14a595a3dd26cb19d8a0dbdf33bef14728d3d617892a4b71b42c",
     "packages/solanalib-specs/source-map/pinocchio-associated-token-account.json": "86d9a12f84729891e2b777db50db5b586add63352adef55300cbb4fc4cdd70de",
     "packages/solanalib-specs/source-map/pinocchio-log.json": "19bca2508ec1ad63ba339632dd9245ec51a829a8656aea60c602aed34459c001",
@@ -64,6 +65,7 @@
     "packages/solanalib-specs/source-map/solana-sysvar.json": "98255a654ea9511408ad51741d8077777ffa9eeac27c4081ba807bbfe8b7d913",
     "packages/solanalib-specs/source-map/solana-zero-copy.json": "7883f0b24db54ac1dcba68e0307213ec6cd0c66b0ef39160be379fc15fe26aa2",
     "packages/solanalib-specs/source-map/solana-zk-sdk-pod.json": "ec9d95a322f274ca1be0f8a60250dd7cb4e94baed2199b68efe16ae808b572fb",
+    "packages/solanalib-specs/source-map/solana-zk-sdk.json": "cbcb0df3f800090b2ffe7fc6dd3a0bdeee6c7b7b061ff82a2b9a2c9faf9b7c21",
     "packages/solanalib-specs/source-map/spl-associated-token-account-client.json": "e5ffab2ec53a868a7bae4cd98d42f3e42ef50f538226a8f85287241b9e0d06e7",
     "packages/solanalib-specs/source-map/spl-associated-token-account-interface.json": "9a3d2bc61d153f8fe799389a1b3b12d10abf6a9faffd36f1e5be4f5f3b988830",
     "packages/solanalib-specs/source-map/spl-discriminator.json": "ebb0fadd7e644b4c24a4b7dce9bb1e8e88cd903719bea191f467381dcbe57b09",
@@ -79,8 +81,8 @@
     "packages/solanalib-specs/source-map/spl-transfer-hook-interface.json": "ba112a922213670797600aa75e91e10a4336da1d551c82b92ef39d20030f5da7",
     "packages/solanalib-specs/source-map/spl-type-length-value.json": "d415c9c8601ea81c01b7082be53c848ed1cd5d059d92973a68b245fce6a8b771",
     "packages/solanalib-specs/source-map/switchboard-on-demand.json": "ff35cd4691f43f6dc6d8e14c036022dba6d5bcdbc0c85de49dc685512f849d36",
-    "packages/solanalib-specs/source-map/texts.json": "b0ba93714e119480971ac987c233c29f0b64e4e2d3c4b9b6972262150aa0e5a2",
-    "packages/solanalib-specs/source-map.json": "3c6944a632c5e129e279341f563af2356ac4b6064f72ec4bdbbae995f8969b2f",
+    "packages/solanalib-specs/source-map/texts.json": "999cda3a7794bb3d3257f983154a7d55b2d43e3776f820eb0e31f8a28500696d",
+    "packages/solanalib-specs/source-map.json": "87fe7c5e6240117945e0a5fb4fee05bab0f935776fe060251bf84ec354f407c4",
     "packages/solanalib-specs/source-notes/account-info-3.1.1.md": "b9b6a0034b0e2ffa0f212635f4bbb186e697a2c157663ff0048b6f4af714af2a",
     "packages/solanalib-specs/source-notes/account-view.md": "77792dc7f4c7b1391115250711a68fe180ebf099f111fb32ab9a457fd0e791ab",
     "packages/solanalib-specs/source-notes/address-profiles.md": "75deefaad40a7479756ec1bb72de810ad027e697e09ce6c7834b7f2bb1a58de2",
@@ -91,6 +93,7 @@
     "packages/solanalib-specs/source-notes/bytemuck-views.md": "de05d66d239041d0c2eb2725b2a9190716ef6265fa84ce207b8d115e54ad7c11",
     "packages/solanalib-specs/source-notes/entry-deserialize.md": "22d873110d8bfb18e66ea3757129936754bfef4168a4ebfb9bc7f3f1a6aae0f0",
     "packages/solanalib-specs/source-notes/error-nullable.md": "afcd347bf87d0fa5dc2fe7a76a714dac20fd3d93804e5a29f9007509248731a0",
+    "packages/solanalib-specs/source-notes/functional-zk-verifiers.md": "f36aaea4c0393421023069afcfcc6b417ba83abdb4d21959f9dd0fbdf1be23d1",
     "packages/solanalib-specs/source-notes/hash-helpers.md": "e5399a8c7fb7e0c5991148382486a5fca334fc50d468f7a2b749eeb0a3300d25",
     "packages/solanalib-specs/source-notes/other-sdk-functions.md": "9ba3ea489370e52e51a727e437058602add1f601b1d4b390f9a4498713fec678",
     "packages/solanalib-specs/source-notes/owned-dependencies.md": "2ca1d0b41061fa05e724b88661024699b6b96ecf8d7e1e2f87e2fb5597305822",
@@ -110,7 +113,7 @@
     "packages/solanalib-specs/source-notes/value-request-instruction.md": "1f35b1b846898b25e1427023d0d5828eb324d3b04bfc6cf933f77942586d53d1",
     "packages/solanalib-specs/source-notes/value-request-system.md": "70f30c91bc7a38f7bb0785ba5e9e83cb492193f93a24359e80dedca3af43fdd3",
     "tools/library-conformance/checker_selection.py": "d701677d2da1e5460aa5c92fc55bc6ce0703716f12d84792ed52ee8a1443c5f8",
-    "tools/library-conformance/not-tested.toml": "37f2d4579715c263f2c8bb9b4a6a4801d1f8a365f1cefe3ee29e1dc95b9f2d9b",
+    "tools/library-conformance/not-tested.toml": "8386f029199719ed2b51223d1e663866b2c9106311325c2e24a445c563a00c39",
     "tools/library-conformance/requires-open.toml": "cc9ec2370935f22735b25c0f487c4a73f024a7ba4a1124a0c7a0bbf9fc503988"
   },
   "policies": {

@@ -58,7 +58,7 @@ jobs:
             ~/.elan
             .lake/packages
             .lake/build
-          key: lake-docs-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lakefile.lean', 'lake-manifest.json', 'lean-toolchain') }}-${{ hashFiles('packages/**/Solanalib/**/*.lean') }}
+          key: lake-docs-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lakefile.lean', 'lake-manifest.json', 'lean-toolchain') }}-${{ hashFiles('packages/**/Solanalib/**/*.lean', 'Math/Solanalib/**/*.lean', 'Token2022Verification/Solanalib/**/*.lean') }}
           restore-keys: |
             lake-docs-${{ runner.os }}-
             lake-${{ runner.os }}-
@@ -66,13 +66,15 @@ jobs:
       - uses: ./.github/actions/setup-lean
 
       # Re-elaborate the conditional dependency even after a normal cached build.
-      # Pulls the pinned doc-gen4 into the manifest.
+      # Loads the pinned doc-gen4 from the committed manifest.
       - name: Resolve dependencies with -Kenv=dev
-        run: lake -R -Kenv=dev update
+        run: lake -R -Kenv=dev env lean --version
 
       # Downloads pre-built Mathlib oleans so we don't compile Mathlib from scratch.
       - name: Fetch pre-built Mathlib oleans
-        run: lake exe cache get Mathlib.Tactic.Linter.Style Mathlib.Tactic.Linter.Header
+        run: |
+          lake exe cache get Mathlib.Tactic.Linter.Style Mathlib.Tactic.Linter.Header
+          python3 tools/model-audit/check_math.py --cache
 
       - name: Build documentation site
         run: just --set python python3 docs

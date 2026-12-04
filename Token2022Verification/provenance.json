@@ -1,0 +1,84 @@
+{
+  "schema_version": 2,
+  "scope": "Adopted mathematical arguments, retained attribution and reviewed destination files.",
+  "destination_lean": "leanprover/lean4:v4.34.0",
+  "files": [
+    {
+      "record_id": "verifier-001",
+      "destination": "Token2022Verification/Solanalib/Math/SolanaZkSdk/PubkeyValidity.lean",
+      "destination_sha256": "d44edcc7d7fe8e427c140d62222252ae68e5d56328ed8e559f8943871ecfad9f"
+    },
+    {
+      "record_id": "verifier-002",
+      "destination": "Token2022Verification/Solanalib/Math/SolanaZkSdk/Vandermonde.lean",
+      "destination_sha256": "973985f2af97167c4c5e0c69cc3585d71895d4b01fa4014ec67234c51c785d2e",
+      "reuse": "Reused the four matrix-inverse and module coefficient-recovery proofs with namespace, field, import and formatting adaptations."
+    },
+    {
+      "record_id": "verifier-003",
+      "destination": "Token2022Verification/Solanalib/Math/SolanaZkSdk/ZeroCiphertextAlgebra.lean",
+      "destination_sha256": "2012567f7e89bf207332207665a865e188207df2cbeb0d5af04eac099a7739a4",
+      "reuse": "Adapted the existing protocol equations, witness completeness or folding argument to the direct verifier and the retained scalar field and Ristretto group."
+    },
+    {
+      "record_id": "verifier-004",
+      "destination": "Token2022Verification/Solanalib/Math/SolanaZkSdk/GroupedValidity2.lean",
+      "destination_sha256": "d797ef6a93ea5a27c6b342e348328f8391aeb2466791bb559e317283caea413c",
+      "reuse": "Adapted the existing protocol equations, witness completeness or folding argument to the direct verifier and the retained scalar field and Ristretto group."
+    },
+    {
+      "record_id": "verifier-005",
+      "destination": "Token2022Verification/Solanalib/Math/SolanaZkSdk/GroupedValidity2.lean",
+      "destination_sha256": "d797ef6a93ea5a27c6b342e348328f8391aeb2466791bb559e317283caea413c",
+      "reuse": "Adapted the existing protocol equations, witness completeness or folding argument to the direct verifier and the retained scalar field and Ristretto group."
+    },
+    {
+      "record_id": "verifier-006",
+      "destination": "Token2022Verification/Solanalib/Math/SolanaZkSdk/GroupedValidity3.lean",
+      "destination_sha256": "8abe144a65c055e44ebef686fd9487fbb91476c6c6bd3b35cbb596862448b020",
+      "reuse": "Adapted the existing protocol equations, witness completeness or folding argument to the direct verifier and the retained scalar field and Ristretto group."
+    },
+    {
+      "record_id": "verifier-007",
+      "destination": "Token2022Verification/Solanalib/Math/SolanaZkSdk/GroupedValidity3.lean",
+      "destination_sha256": "8abe144a65c055e44ebef686fd9487fbb91476c6c6bd3b35cbb596862448b020",
+      "reuse": "Adapted the existing protocol equations, witness completeness or folding argument to the direct verifier and the retained scalar field and Ristretto group."
+    },
+    {
+      "record_id": "verifier-008",
+      "destination": "Token2022Verification/Solanalib/Math/SolanaZkSdk/BatchedGroupedValidity2.lean",
+      "destination_sha256": "9f9b6b93aa7d9372d87dff479ed7449fc84660b121ac6a5b151f8d037eef4b62",
+      "reuse": "Adapted the corresponding two- or three-handle accepts definition and component-witness batching proof; the implementation, arithmetic and honest-classification proofs are new."
+    },
+    {
+      "record_id": "verifier-009",
+      "destination": "Token2022Verification/Solanalib/Math/SolanaZkSdk/BatchedGroupedValidity3.lean",
+      "destination_sha256": "8027717497d3ee50e325349a194c6afc2abf87ee210317da499b429ec36e4b5c",
+      "reuse": "Adapted the corresponding two- or three-handle accepts definition and component-witness batching proof; the implementation, arithmetic and honest-classification proofs are new."
+    },
+    {
+      "record_id": "verifier-010",
+      "destination": "Token2022Verification/Solanalib/Math/SolanaZkSdk/PercentageWithCapAlgebra.lean",
+      "destination_sha256": "de225caaf23ef2ed7ddc6781059d4cbe1bd580c94d1b9d6838d12874d1705e44",
+      "reuse": "Adapted the existing protocol equations, witness completeness or folding argument to the direct verifier and the retained scalar field and Ristretto group."
+    },
+    {
+      "record_id": "verifier-011",
+      "destination": "Token2022Verification/Solanalib/Math/SolanaZkSdk/CiphertextCommitmentEquality.lean",
+      "destination_sha256": "37d2a5462e436983920fc3e8ee5b7bbcfc005386805a78423a6461ae809009e1",
+      "reuse": "Adapted the existing protocol equations, witness completeness or folding argument to the direct verifier and the retained scalar field and Ristretto group."
+    },
+    {
+      "record_id": "verifier-012",
+      "destination": "Token2022Verification/Solanalib/Math/SolanaZkSdk/CiphertextCommitmentEquality.lean",
+      "destination_sha256": "37d2a5462e436983920fc3e8ee5b7bbcfc005386805a78423a6461ae809009e1",
+      "reuse": "Adapted the existing protocol equations, witness completeness or folding argument to the direct verifier and the retained scalar field and Ristretto group."
+    },
+    {
+      "record_id": "verifier-013",
+      "destination": "Token2022Verification/Solanalib/Math/SolanaZkSdk/CiphertextCiphertextEquality.lean",
+      "destination_sha256": "15ee62a65edefd183e8efd7ee874ec37c234d7f7f95039694deca707242f83ec",
+      "reuse": "Adapted the existing protocol equations, witness completeness or folding argument to the direct verifier and the retained scalar field and Ristretto group."
+    }
+  ]
+}

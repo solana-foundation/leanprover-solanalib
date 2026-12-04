@@ -9,6 +9,7 @@ from pathlib import Path
 from review_seals import module_digest, write_json
 from registry_data import record_file
 from solana_source_map import read_json
+from solana_specs_config import source_directory
 
 ROOT = Path(__file__).resolve().parents[2] / 'packages/solanalib-specs'
 
@@ -25,7 +26,7 @@ def refresh(identifier, root=ROOT):
                 name == 'Solanalib.Contracts' or name.startswith('Solanalib.Contracts.')):
             hashes[name] = module_digest(root.parent / 'solanalib-contracts', name, 'Solanalib.Contracts')
         else:
-            hashes[name] = module_digest(root, name, 'Solanalib.Specs')
+            hashes[name] = module_digest(source_directory(root, name), name, 'Solanalib.Specs')
     row['modules'] = hashes
     write_json(path, data, compact=True)
     return len(modules)

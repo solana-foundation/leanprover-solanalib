@@ -1142,7 +1142,27 @@ class PinsAndDeclarations(unittest.TestCase):
     def test_not_tested_listing_is_validated_and_its_table_is_current(self):
         models = run.source_map()
         ids = [e["id"] for e in run.load_not_tested(models=models)]
-        self.assertEqual(sorted(ids), ["shared-owned-array::construction"])
+        # The Dalek and sigma-verifier models use the separate comparison runners
+        # under Math/Conformance and Token2022Verification/Conformance.
+        self.assertEqual(sorted(ids), sorted([
+            "shared-owned-array::construction",
+            "curve25519-dalek::scalar::Scalar::from_bytes_mod_order",
+            "curve25519-dalek::scalar::Scalar::from_bytes_mod_order_wide",
+            "curve25519-dalek::scalar::Scalar::from_canonical_bytes",
+            "curve25519-dalek::scalar::Scalar::add",
+            "curve25519-dalek::scalar::Scalar::sub",
+            "curve25519-dalek::scalar::Scalar::mul",
+            "curve25519-dalek::scalar::Scalar::neg",
+            "solana-zk-sdk::sigma_proofs::pubkey_validity::PubkeyValidityProof::verify",
+            "solana-zk-sdk::sigma_proofs::zero_ciphertext::ZeroCiphertextProof::verify",
+            "solana-zk-sdk::sigma_proofs::ciphertext_commitment_equality::CiphertextCommitmentEqualityProof::verify",
+            "solana-zk-sdk::sigma_proofs::ciphertext_ciphertext_equality::CiphertextCiphertextEqualityProof::verify",
+            "solana-zk-sdk::sigma_proofs::grouped_ciphertext_validity::handles_2::GroupedCiphertext2HandlesValidityProof::verify",
+            "solana-zk-sdk::sigma_proofs::grouped_ciphertext_validity::handles_3::GroupedCiphertext3HandlesValidityProof::verify",
+            "solana-zk-sdk::sigma_proofs::batched_grouped_ciphertext_validity::handles_2::BatchedGroupedCiphertext2HandlesValidityProof::verify",
+            "solana-zk-sdk::sigma_proofs::batched_grouped_ciphertext_validity::handles_3::BatchedGroupedCiphertext3HandlesValidityProof::verify",
+            "solana-zk-sdk::sigma_proofs::percentage_with_cap::PercentageWithCapProof::verify",
+        ]))
         self.assertTrue(run.generate_not_tested_table(write=False), "run run.py --generate-registry")
         tmp = Path(tempfile.mkdtemp())
         self.addCleanup(shutil.rmtree, tmp)

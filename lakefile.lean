@@ -6,10 +6,10 @@ open Lake DSL
 
 Lean models of the Solana runtime and of the Rust crates Solana programs are built on.
 Every library below belongs to this one package; its sources live under `packages/`,
-`tools/` and `examples/`.
+`Math/`, `Token2022Verification/`, `tools/` and `examples/`.
 
 Dependencies:
-* Mathlib — pinned for the package; no library here imports it.
+* Mathlib — used by the separate mathematical proof layer.
 * doc-gen4 — gated behind `-Kenv=dev` so casual builds don't pay its cost.
 -/
 
@@ -69,6 +69,36 @@ lean_lib SolanalibTest.Specs.Core where
   srcDir := "packages/solanalib-specs"
   roots := #[`SolanalibTest.Specs.Core]
   globs := #[.andSubmodules `SolanalibTest.Specs.Core]
+
+lean_lib Solanalib.Specs.Curve25519Dalek where
+  srcDir := "Math"
+  roots := #[`Solanalib.Specs.Curve25519Dalek]
+  globs := #[.andSubmodules `Solanalib.Specs.Curve25519Dalek]
+
+lean_lib SolanalibTest.Specs.Curve25519Dalek where
+  srcDir := "Math"
+  roots := #[`SolanalibTest.Specs.Curve25519Dalek]
+  globs := #[.andSubmodules `SolanalibTest.Specs.Curve25519Dalek]
+
+lean_lib Solanalib.Specs.SolanaZkSdk where
+  srcDir := "Token2022Verification"
+  roots := #[`Solanalib.Specs.SolanaZkSdk]
+  globs := #[.andSubmodules `Solanalib.Specs.SolanaZkSdk]
+
+lean_lib SolanalibTest.Specs.SolanaZkSdk where
+  srcDir := "Token2022Verification"
+  roots := #[`SolanalibTest.Specs.SolanaZkSdk]
+  globs := #[.andSubmodules `SolanalibTest.Specs.SolanaZkSdk]
+
+lean_lib Solanalib.Math.Curve25519Dalek where
+  srcDir := "Math"
+  roots := #[`Solanalib.Math.Curve25519Dalek]
+  globs := #[.andSubmodules `Solanalib.Math.Curve25519Dalek]
+
+lean_lib Solanalib.Math.SolanaZkSdk where
+  srcDir := "Token2022Verification"
+  roots := #[`Solanalib.Math.SolanaZkSdk]
+  globs := #[.andSubmodules `Solanalib.Math.SolanaZkSdk]
 
 lean_lib Solanalib.Specs.AnchorLang where
   srcDir := "packages/solanalib-specs"
@@ -615,6 +645,26 @@ lean_exe «solanalib-selection-control» where
   srcDir := "tools/library-conformance"
   root := `SolanalibTest.Conformance.SelectionMain
   leanOptions := #[⟨`autoImplicit, true⟩]
+
+/-- Compare concrete scalar arithmetic with the pinned native Dalek implementation. -/
+lean_exe «solanalib-zk-scalar-replay» where
+  srcDir := "Math/Conformance"
+  root := `SolanalibTest.Conformance.ZkScalarsMain
+
+/-- Compare concrete Ristretto operations with the pinned serial Dalek implementation. -/
+lean_exe «solanalib-zk-point-replay» where
+  srcDir := "Math/Conformance"
+  root := `SolanalibTest.Conformance.ZkPointsMain
+
+/-- Compare extended direct point operations with pinned serial Dalek. -/
+lean_exe «solanalib-zk-extended-point-replay» where
+  srcDir := "Math/Conformance"
+  root := `SolanalibTest.Conformance.ZkExtendedPointsMain
+
+/-- Compare direct sigma verifiers and transcript traces with the pinned native SDK. -/
+lean_exe «solanalib-zk-verifier-replay» where
+  srcDir := "Token2022Verification/Conformance"
+  root := `SolanalibTest.Conformance.ZkVerifiersMain
 
 -- The sBPF machine model is an exploration, separate from the runtime and SDK models.
 lean_lib Solanalib.SBPF where

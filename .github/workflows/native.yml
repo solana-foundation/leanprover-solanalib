@@ -27,12 +27,13 @@ jobs:
       - uses: ./.github/actions/setup-lean
       - name: Build all owned Lean from source, with only the public Mathlib cache
         run: |
-          lake update
+          lake env lean --version
           lake exe cache get Mathlib.Tactic.Linter.Style Mathlib.Tactic.Linter.Header
           lake --wfail build Solanalib.SBPF SolanalibTest.SBPF SolanalibTest.Examples sbpf-oracle
           lake --wfail build Solanalib.Runtime SolanalibTest.Runtime SolanalibTest.Conformance.Runtime
           lake --wfail build Solanalib.Contracts
           python3 scripts/ci-sdk-groups.py --build all
+          python3 tools/model-audit/check_math.py --cache
           python3 tools/library-conformance/run.py --model-only --registered-checkers --control-jobs 4 --evidence-dir "$RUNNER_TEMP/cold-library-replay"
           python3 scripts/check-module-ownership.py
           python3 scripts/check-lean-loading.py

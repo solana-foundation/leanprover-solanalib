@@ -15,7 +15,9 @@ PUBLIC_ROOTS = {'Solanalib', 'SolanalibTest'}
 def source_inventory(root, names):
     """Check all source directories, including files outside the declared globs."""
     source_roots = [root, root / 'examples', *sorted((root / 'packages').glob('*')),
-                    root / 'tools/runtime-conformance', root / 'tools/library-conformance']
+                    root / 'tools/runtime-conformance', root / 'tools/library-conformance',
+                    root / 'Math', root / 'Token2022Verification',
+                    root / 'Math/Conformance', root / 'Token2022Verification/Conformance']
     source_roots.sort(key=lambda path: len(path.parts), reverse=True)
     modules = {}
     for name in names:

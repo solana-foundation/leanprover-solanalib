@@ -18,7 +18,8 @@ import tempfile
 import tomllib
 import urllib.request
 
-from solana_specs_config import COMMON_ROOT, package_roots, package_configuration, module_root, crate_root
+from solana_specs_config import (COMMON_ROOT, package_roots, package_configuration,
+                                module_root, crate_root, source_directory)
 from solana_source_map import (load_source_map, rust_item_path, source_map_digest,
                                source_map_files, source_map_hashes)
 from solana_applicability import normalized_applicability
@@ -63,32 +64,41 @@ def discover(package):
     roots = (*production, *tests)
     result = {}
     for root in roots:
-        if (package / root.replace(".", "/")).is_symlink() or not (package / (root.replace(".", "/") + ".lean")).is_file():
+        source = source_directory(package, root)
+        components = root.split(".")
+        namespace = source.joinpath(*components)
+        aggregate = namespace.with_suffix(".lean")
+        ancestors = [source.joinpath(*components[:length]) for length in range(len(components) + 1)]
+        if any(path.is_symlink() for path in ancestors) or not aggregate.is_file():
             raise ValueError(f"Missing or linked specification root: {root}")
-        paths = [package / (root.replace(".", "/") + ".lean"), *(package / root.replace(".", "/")).rglob("*")]
+        paths = [aggregate, *namespace.rglob("*")]
         for path in paths:
             if path.is_symlink():
                 raise ValueError(f"Linked specification source: {path}")
             if not path.is_file() or path.suffix != ".lean":
                 continue
-            components = path.relative_to(package).with_suffix("").parts
+            components = path.relative_to(source).with_suffix("").parts
             if not all(re.fullmatch(r"[A-Za-z_][A-Za-z_0-9]*", part) for part in components):
                 raise ValueError(f"Unsupported specification module name: {path}")
             result[".".join(components)] = path
     # A missing library registration must not turn a new source into unaudited
     # code. Ignore build output, but inspect all source directories, including
     # unstaged files in a worktree under active development.
-    for directory, directories, files in os.walk(package):
-        directories[:] = [name for name in directories if name not in {".lake", ".git"}]
-        for name in directories:
-            if (Path(directory) / name).is_symlink():
-                raise ValueError(f"Linked specification source directory: {Path(directory) / name}")
-        for filename in files:
-            if filename.endswith(".lean"):
-                path = Path(directory) / filename
-                module = ".".join(path.relative_to(package).with_suffix("").parts)
-                if module not in result:
-                    raise ValueError(f"Unregistered specification source: {path}")
+    scans = [(package, package)]
+    for source in sorted({source_directory(package, root) for root in roots} - {package}):
+        scans += [(source / public / 'Specs', source) for public in ('Solanalib', 'SolanalibTest')]
+    for scan, source in scans:
+        for directory, directories, files in os.walk(scan):
+            directories[:] = [name for name in directories if name not in {".lake", ".git"}]
+            for name in directories:
+                if (Path(directory) / name).is_symlink():
+                    raise ValueError(f"Linked specification source directory: {Path(directory) / name}")
+            for filename in files:
+                if filename.endswith(".lean"):
+                    path = Path(directory) / filename
+                    module = ".".join(path.relative_to(source).with_suffix("").parts)
+                    if result.get(module) != path:
+                        raise ValueError(f"Unregistered specification source: {path}")
     for name, path in result.items():
         for line, target in header_imports(path.read_text()):
             imported = module_path(target)
