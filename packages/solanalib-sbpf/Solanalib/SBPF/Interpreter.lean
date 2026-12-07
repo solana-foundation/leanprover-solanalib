@@ -43,6 +43,15 @@ def sndOp64 (sop : SndOp) (rs : RegMap) : U64 :=
   | .imm i => i.signExtend 64
   | .reg r => rs r
 
+/-- The second operand as a 64-bit value with an immediate zero-extended, or
+the source register verbatim. The unsigned `PQR` operations (`udiv`, `urem`,
+`uhmul`) read their immediate this way (`insn.imm as u32 as u64` in
+`anza-xyz/sbpf`); every other 64-bit operation sign-extends it (`sndOp64`). -/
+def sndOp64Unsigned (sop : SndOp) (rs : RegMap) : U64 :=
+  match sop with
+  | .imm i => i.setWidth 64
+  | .reg r => rs r
+
 /-! ## ALU -/
 
 /-- 32-bit ALU (`eval_alu32`). Add/sub/mul sign-extend the 32-bit result;
@@ -192,13 +201,17 @@ def evalPqr32 (pop : Pqrop) (dst : BpfIReg) (sop : SndOp) (rs : RegMap)
     | .udiv => pqrDivResult sop (setReg rs dst ((dv / sv).setWidth 64)) (sv = 0)
     | .urem => pqrDivResult sop (setReg rs dst ((dv % sv).setWidth 64)) (sv = 0)
 
-/-- 64-bit PQR (`eval_pqr64`). `v2`-only. -/
+/-- 64-bit PQR (`eval_pqr64`). `v2`-only. An immediate operand is
+zero-extended for `udiv`/`urem` and sign-extended for `lmul`/`sdiv`/`srem`. -/
 def evalPqr64 (pop : Pqrop) (dst : BpfIReg) (sop : SndOp) (rs : RegMap)
     (isV1 : Bool) : RegOutcome :=
   if isV1 then .okn
   else
     let dv : U64 := rs dst
-    let sv : U64 := sndOp64 sop rs
+    let sv : U64 :=
+      match pop with
+      | .udiv | .urem => sndOp64Unsigned sop rs
+      | .lmul | .sdiv | .srem => sndOp64 sop rs
     match pop with
     | .lmul => .oks (setReg rs dst (dv * sv))
     | .udiv => pqrDivResult sop (setReg rs dst (dv / sv)) (sv = 0)
@@ -212,14 +225,15 @@ The standard high-multiply semantics: widen both operands to 128 bits (zero-
 extend for `uhmul`, sign-extend for `shmul`), multiply, and take the high 64
 bits. (`Interpreter.thy`'s `eval_pqr64_2` appears to mis-source its signed
 operand from `dst`; we implement the intended semantics and let differential
-testing against the reference VM adjudicate.) -/
+testing against the reference VM adjudicate.) An immediate is zero-extended for
+`uhmul` and sign-extended for `shmul` before widening, as in `anza-xyz/sbpf`. -/
 def evalPqr64_2 (pop : Pqrop2) (dst : BpfIReg) (sop : SndOp) (rs : RegMap)
     (isV1 : Bool) : RegOutcome :=
   if isV1 then .okn
   else
     match pop with
     | .uhmul =>
-        let p := (rs dst).setWidth 128 * (sndOp64 sop rs).setWidth 128
+        let p := (rs dst).setWidth 128 * (sndOp64Unsigned sop rs).setWidth 128
         .oks (setReg rs dst ((p >>> 64).setWidth 64))
     | .shmul =>
         let p := (rs dst).signExtend 128 * (sndOp64 sop rs).signExtend 128

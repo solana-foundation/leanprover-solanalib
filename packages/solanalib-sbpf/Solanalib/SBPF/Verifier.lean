@@ -91,6 +91,10 @@ def verifyInstr (ins : BpfInstruction) (sv : SBPFV) : Bool :=
 @[simp] theorem signExtend64_eq_zero (i : U32) : i.signExtend 64 = 0 ↔ i = 0 := by
   bv_decide
 
+/-- Zero-extending to 64 bits is zero exactly when the source is. -/
+@[simp] theorem setWidth64_eq_zero (i : U32) : i.setWidth 64 = 0 ↔ i = 0 := by
+  bv_decide
+
 /-- A non-`nok` ALU result keeps `step` out of the `err` state. -/
 theorem stepRegOutcome_ne_err {o : RegOutcome} {pc : U64} {m : Mem} {ss : StackState}
     {sv : SBPFV} {fm : FuncMap} {cur remain : U64} (h : o ≠ .nok) :
@@ -133,11 +137,12 @@ theorem evalPqr64_ne_nok {pop : Pqrop} {dst : BpfIReg} {sop : SndOp} {rs : RegMa
     {isV1 : Bool} (h : verifyPqr pop sop = true) :
     evalPqr64 pop dst sop rs isV1 ≠ .nok := by
   cases pop <;> cases sop <;> cases isV1 <;>
-    delta evalPqr64 sndOp64 <;>
+    delta evalPqr64 sndOp64 sndOp64Unsigned <;>
     simp_all [verifyPqr, checkImmNonzero, pqrDivResult, bne_iff_ne] <;>
     (repeat' split) <;>
     first
     | exact fun hz => h ((signExtend64_eq_zero _).mp hz)
+    | exact fun hz => h ((setWidth64_eq_zero _).mp hz)
     | simp_all
 
 /-! ## Safety -/
