@@ -10,7 +10,8 @@ import Solanalib.SBPF.Interpreter
 
 End-to-end execution of small hand-assembled sBPF programs through `bpfInterp`,
 pinning the final `BPF_Success` return value. Exercises 64-bit move/add, the
-32-bit sign-extending add quirk, and a taken conditional branch.
+32-bit sign-extending add quirk, a taken conditional branch, and the
+`DivideOverflow` fault of signed division and remainder.
 -/
 
 namespace SolanalibTest.SBPF.Interpreter
@@ -22,6 +23,13 @@ def run (prog : BpfBin) : Option U64 :=
   match bpfInterp 64 prog (initBpfState initRegMap initMem 64 .v2) true 0x100000000 with
   | .success v => some v
   | _ => none
+
+/-- Run a byte program from the initial state and report whether it stops on a
+runtime fault (`eflag`), as opposed to success or a malformed instruction. -/
+def runsToFault (prog : BpfBin) : Bool :=
+  match bpfInterp 64 prog (initBpfState initRegMap initMem 64 .v2) true 0x100000000 with
+  | .eflag => true
+  | _ => false
 
 /-! ## Basic arithmetic -/
 
@@ -78,5 +86,105 @@ example :
     run [0xb7, 0x00, 0, 0, 0, 0, 0, 0,
          0x04, 0x00, 0, 0, 0x00, 0x00, 0x00, 0x80,
          0x95, 0, 0, 0, 0, 0, 0, 0] = some 0xFFFFFFFF80000000 := by native_decide
+
+/-! ## Signed division overflow
+
+The reference VM raises `DivideOverflow` when the dividend is the minimum
+signed value and the divisor is `-1`, for `sdiv` and `srem`, at both widths,
+with an immediate or a register divisor. -/
+
+/-- `mov64 r0, 1; lsh64 r0, 63; mov64 r1, -1; sdiv64 r0, r1; exit`
+faults: `i64::MIN / -1`
+raises `DivideOverflow` (the reproducer of issue #4). -/
+example :
+    runsToFault [0xb7, 0, 0, 0, 1, 0, 0, 0,
+                 0x67, 0, 0, 0, 0x3f, 0, 0, 0,
+                 0xb7, 1, 0, 0, 0xff, 0xff, 0xff, 0xff,
+                 0xde, 0x10, 0, 0, 0, 0, 0, 0,
+                 0x95, 0, 0, 0, 0, 0, 0, 0] = true := by native_decide
+
+/-- `mov64 r0, 1; lsh64 r0, 63; sdiv64 r0, -1; exit`
+faults: `i64::MIN / -1`
+raises `DivideOverflow`. -/
+example :
+    runsToFault [0xb7, 0, 0, 0, 1, 0, 0, 0,
+                 0x67, 0, 0, 0, 0x3f, 0, 0, 0,
+                 0xd6, 0, 0, 0, 0xff, 0xff, 0xff, 0xff,
+                 0x95, 0, 0, 0, 0, 0, 0, 0] = true := by native_decide
+
+/-- `mov64 r0, 1; lsh64 r0, 31; mov64 r1, -1; sdiv32 r0, r1; exit`
+faults: `i32::MIN / -1`
+raises `DivideOverflow`. -/
+example :
+    runsToFault [0xb7, 0, 0, 0, 1, 0, 0, 0,
+                 0x67, 0, 0, 0, 0x1f, 0, 0, 0,
+                 0xb7, 1, 0, 0, 0xff, 0xff, 0xff, 0xff,
+                 0xce, 0x10, 0, 0, 0, 0, 0, 0,
+                 0x95, 0, 0, 0, 0, 0, 0, 0] = true := by native_decide
+
+/-- `mov64 r0, 1; lsh64 r0, 31; sdiv32 r0, -1; exit`
+faults: `i32::MIN / -1`
+raises `DivideOverflow`. -/
+example :
+    runsToFault [0xb7, 0, 0, 0, 1, 0, 0, 0,
+                 0x67, 0, 0, 0, 0x1f, 0, 0, 0,
+                 0xc6, 0, 0, 0, 0xff, 0xff, 0xff, 0xff,
+                 0x95, 0, 0, 0, 0, 0, 0, 0] = true := by native_decide
+
+/-- `mov64 r0, 1; lsh64 r0, 63; mov64 r1, -1; srem64 r0, r1; exit`
+faults: `i64::MIN % -1`
+raises `DivideOverflow`. -/
+example :
+    runsToFault [0xb7, 0, 0, 0, 1, 0, 0, 0,
+                 0x67, 0, 0, 0, 0x3f, 0, 0, 0,
+                 0xb7, 1, 0, 0, 0xff, 0xff, 0xff, 0xff,
+                 0xfe, 0x10, 0, 0, 0, 0, 0, 0,
+                 0x95, 0, 0, 0, 0, 0, 0, 0] = true := by native_decide
+
+/-- `mov64 r0, 1; lsh64 r0, 63; srem64 r0, -1; exit`
+faults: `i64::MIN % -1`
+raises `DivideOverflow`. -/
+example :
+    runsToFault [0xb7, 0, 0, 0, 1, 0, 0, 0,
+                 0x67, 0, 0, 0, 0x3f, 0, 0, 0,
+                 0xf6, 0, 0, 0, 0xff, 0xff, 0xff, 0xff,
+                 0x95, 0, 0, 0, 0, 0, 0, 0] = true := by native_decide
+
+/-- `mov64 r0, 1; lsh64 r0, 31; mov64 r1, -1; srem32 r0, r1; exit`
+faults: `i32::MIN % -1`
+raises `DivideOverflow`. -/
+example :
+    runsToFault [0xb7, 0, 0, 0, 1, 0, 0, 0,
+                 0x67, 0, 0, 0, 0x1f, 0, 0, 0,
+                 0xb7, 1, 0, 0, 0xff, 0xff, 0xff, 0xff,
+                 0xee, 0x10, 0, 0, 0, 0, 0, 0,
+                 0x95, 0, 0, 0, 0, 0, 0, 0] = true := by native_decide
+
+/-- `mov64 r0, 1; lsh64 r0, 31; srem32 r0, -1; exit`
+faults: `i32::MIN % -1`
+raises `DivideOverflow`. -/
+example :
+    runsToFault [0xb7, 0, 0, 0, 1, 0, 0, 0,
+                 0x67, 0, 0, 0, 0x1f, 0, 0, 0,
+                 0xe6, 0, 0, 0, 0xff, 0xff, 0xff, 0xff,
+                 0x95, 0, 0, 0, 0, 0, 0, 0] = true := by native_decide
+
+/-- `mov64 r0, 1; lsh64 r0, 63; mov64 r1, 1; sdiv64 r0, r1; exit`
+returns `i64::MIN`: a divisor other than `-1` does not fault. -/
+example :
+    run [0xb7, 0, 0, 0, 1, 0, 0, 0,
+         0x67, 0, 0, 0, 0x3f, 0, 0, 0,
+         0xb7, 1, 0, 0, 1, 0, 0, 0,
+         0xde, 0x10, 0, 0, 0, 0, 0, 0,
+         0x95, 0, 0, 0, 0, 0, 0, 0] = some 0x8000000000000000 := by
+  native_decide
+
+/-- `mov64 r0, 1; lsh64 r0, 30; sdiv32 r0, -1; exit`
+returns `-2^30` as a `u32`, zero-extended: a dividend other than `i32::MIN` does not fault. -/
+example :
+    run [0xb7, 0, 0, 0, 1, 0, 0, 0,
+         0x67, 0, 0, 0, 0x1e, 0, 0, 0,
+         0xc6, 0, 0, 0, 0xff, 0xff, 0xff, 0xff,
+         0x95, 0, 0, 0, 0, 0, 0, 0] = some 0xC0000000 := by native_decide
 
 end SolanalibTest.SBPF.Interpreter

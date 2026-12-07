@@ -120,13 +120,20 @@ theorem evalAlu64_ne_nok {bop : Binop} {dst : BpfIReg} {sop : SndOp} {rs : RegMa
     | exact fun hz => h ((signExtend64_eq_zero _).mp hz)
     | simp_all
 
+/-- The signed guard steps to `err` only for a zero immediate divisor: the
+`DivideOverflow` case is always a runtime fault. -/
+theorem pqrSDivResult_eq_nok_iff {sop : SndOp} {rs' : RegMap} {zero overflow : Bool} :
+    pqrSDivResult sop rs' zero overflow = .nok ↔ (∃ i, sop = .imm i) ∧ zero = true := by
+  unfold pqrSDivResult pqrDivResult
+  cases sop <;> cases zero <;> cases overflow <;> simp
+
 /-- The 32-bit PQR never faults to `err` on a verified instruction. -/
 theorem evalPqr32_ne_nok {pop : Pqrop} {dst : BpfIReg} {sop : SndOp} {rs : RegMap}
     {isV1 : Bool} (h : verifyPqr pop sop = true) :
     evalPqr32 pop dst sop rs isV1 ≠ .nok := by
   cases pop <;> cases sop <;>
     simp_all [evalPqr32, verifyPqr, checkImmNonzero, pqrDivResult, bne_iff_ne] <;>
-    (repeat' split) <;> simp_all
+    (repeat' split) <;> simp_all [pqrSDivResult_eq_nok_iff]
 
 /-- The 64-bit PQR never faults to `err` on a verified instruction. -/
 theorem evalPqr64_ne_nok {pop : Pqrop} {dst : BpfIReg} {sop : SndOp} {rs : RegMap}
@@ -134,7 +141,7 @@ theorem evalPqr64_ne_nok {pop : Pqrop} {dst : BpfIReg} {sop : SndOp} {rs : RegMa
     evalPqr64 pop dst sop rs isV1 ≠ .nok := by
   cases pop <;> cases sop <;> cases isV1 <;>
     delta evalPqr64 sndOp64 <;>
-    simp_all [verifyPqr, checkImmNonzero, pqrDivResult, bne_iff_ne] <;>
+    simp_all [verifyPqr, checkImmNonzero, pqrSDivResult_eq_nok_iff, pqrDivResult, bne_iff_ne] <;>
     (repeat' split) <;>
     first
     | exact fun hz => h ((signExtend64_eq_zero _).mp hz)
