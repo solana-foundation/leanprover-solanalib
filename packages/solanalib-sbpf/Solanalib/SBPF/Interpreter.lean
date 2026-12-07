@@ -178,6 +178,15 @@ operand (verifier should reject) and `okn` for a register operand. -/
 def pqrDivResult (sop : SndOp) (rs' : RegMap) (zero : Bool) : RegOutcome :=
   if zero then (match sop with | .imm _ => .nok | .reg _ => .okn) else .oks rs'
 
+/-- A signed division/remainder guard. A zero divisor is handled as in
+`pqrDivResult`. A dividend equal to the minimum signed value with a divisor of
+`-1` faults as `okn` (`DivideOverflow`) for both operand forms: the verifier
+rejects only a zero immediate, so the overflow is a runtime fault. The zero
+check comes first, as in the `SDIV`/`SREM` arms of `Interpreter::step` in
+`anza-xyz/sbpf`. -/
+def pqrSDivResult (sop : SndOp) (rs' : RegMap) (zero overflow : Bool) : RegOutcome :=
+  if zero then pqrDivResult sop rs' true else if overflow then .okn else .oks rs'
+
 /-- 32-bit PQR (`eval_pqr32`). `v2`-only. -/
 def evalPqr32 (pop : Pqrop) (dst : BpfIReg) (sop : SndOp) (rs : RegMap)
     (isV1 : Bool) : RegOutcome :=
@@ -187,8 +196,10 @@ def evalPqr32 (pop : Pqrop) (dst : BpfIReg) (sop : SndOp) (rs : RegMap)
     let sv : U32 := sndOp32 sop rs
     match pop with
     | .lmul => .oks (setReg rs dst ((dv * sv).setWidth 64))
-    | .sdiv => pqrDivResult sop (setReg rs dst ((dv.sdiv sv).setWidth 64)) (sv = 0)
-    | .srem => pqrDivResult sop (setReg rs dst ((dv.srem sv).setWidth 64)) (sv = 0)
+    | .sdiv => pqrSDivResult sop (setReg rs dst ((dv.sdiv sv).setWidth 64)) (sv = 0)
+        (dv = BitVec.intMin 32 ∧ sv = -1)
+    | .srem => pqrSDivResult sop (setReg rs dst ((dv.srem sv).setWidth 64)) (sv = 0)
+        (dv = BitVec.intMin 32 ∧ sv = -1)
     | .udiv => pqrDivResult sop (setReg rs dst ((dv / sv).setWidth 64)) (sv = 0)
     | .urem => pqrDivResult sop (setReg rs dst ((dv % sv).setWidth 64)) (sv = 0)
 
@@ -203,8 +214,10 @@ def evalPqr64 (pop : Pqrop) (dst : BpfIReg) (sop : SndOp) (rs : RegMap)
     | .lmul => .oks (setReg rs dst (dv * sv))
     | .udiv => pqrDivResult sop (setReg rs dst (dv / sv)) (sv = 0)
     | .urem => pqrDivResult sop (setReg rs dst (dv % sv)) (sv = 0)
-    | .sdiv => pqrDivResult sop (setReg rs dst (dv.sdiv sv)) (sv = 0)
-    | .srem => pqrDivResult sop (setReg rs dst (dv.srem sv)) (sv = 0)
+    | .sdiv => pqrSDivResult sop (setReg rs dst (dv.sdiv sv)) (sv = 0)
+        (dv = BitVec.intMin 64 ∧ sv = -1)
+    | .srem => pqrSDivResult sop (setReg rs dst (dv.srem sv)) (sv = 0)
+        (dv = BitVec.intMin 64 ∧ sv = -1)
 
 /-- High-half multiply (`eval_pqr64_2`). `v2`-only.
 
