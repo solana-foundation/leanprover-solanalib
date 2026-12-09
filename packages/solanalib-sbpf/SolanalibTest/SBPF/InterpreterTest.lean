@@ -10,7 +10,8 @@ import Solanalib.SBPF.Interpreter
 
 End-to-end execution of small hand-assembled sBPF programs through `bpfInterp`,
 pinning the final `BPF_Success` return value. Exercises 64-bit move/add, the
-32-bit sign-extending add quirk, and a taken conditional branch.
+32-bit sign-extending add quirk, a taken conditional branch, and internal
+calls (many in sequence, nested, and unbounded recursion).
 -/
 
 namespace SolanalibTest.SBPF.Interpreter
@@ -78,5 +79,58 @@ example :
     run [0xb7, 0x00, 0, 0, 0, 0, 0, 0,
          0x04, 0x00, 0, 0, 0x00, 0x00, 0x00, 0x80,
          0x95, 0, 0, 0, 0, 0, 0, 0] = some 0xFFFFFFFF80000000 := by native_decide
+
+/-! ## Calls
+
+The call stack is bounded by nesting depth, not by how many calls a program
+makes. -/
+
+/-- `run` with a caller-chosen step budget. -/
+def runFuel (fuel : Nat) (prog : BpfBin) : Option U64 :=
+  match bpfInterp fuel prog (initBpfState initRegMap initMem (BitVec.ofNat 64 fuel) .v2)
+      true 0x100000000 with
+  | .success v => some v
+  | _ => none
+
+/-- `mov64 r6, 0; call 5; add64 r6, 1; jne r6, n, -3; exit; mov64 r0, 7; exit`:
+calls the function at pc 5 `n` times, one after another, then returns `7`. -/
+def seqCalls (n : U8) : BpfBin :=
+  [0xb7, 0x06, 0, 0, 0, 0, 0, 0,
+   0x85, 0x10, 0, 0, 5, 0, 0, 0,
+   0x07, 0x06, 0, 0, 1, 0, 0, 0,
+   0x55, 0x06, 0xfd, 0xff, n, 0, 0, 0,
+   0x95, 0, 0, 0, 0, 0, 0, 0,
+   0xb7, 0x00, 0, 0, 7, 0, 0, 0,
+   0x95, 0, 0, 0, 0, 0, 0, 0]
+
+/-- Ten sequential calls return `7`. -/
+example : runFuel 1000 (seqCalls 10) = some 7 := by native_decide
+
+/-- More sequential calls than `maxCallDepth` still return `7`: each call
+returns before the next, so the depth never exceeds one. -/
+example : runFuel 1000 (seqCalls 70) = some 7 := by native_decide
+example : runFuel 2000 (seqCalls 200) = some 7 := by native_decide
+
+/-- Nested calls restore the caller's `r6`: main sets `r6 = 5` and calls a
+function that sets `r6 = 9` and calls another that sets `r6 = 1`; back in main
+`mov64 r0, r6` yields `5`. -/
+example :
+    runFuel 64
+      [0xb7, 0x06, 0, 0, 5, 0, 0, 0,
+       0x85, 0x10, 0, 0, 4, 0, 0, 0,
+       0xbf, 0x60, 0, 0, 0, 0, 0, 0,
+       0x95, 0, 0, 0, 0, 0, 0, 0,
+       0xb7, 0x06, 0, 0, 9, 0, 0, 0,
+       0x85, 0x10, 0, 0, 8, 0, 0, 0,
+       0x95, 0, 0, 0, 0, 0, 0, 0,
+       0x95, 0, 0, 0, 0, 0, 0, 0,
+       0xb7, 0x06, 0, 0, 1, 0, 0, 0,
+       0x95, 0, 0, 0, 0, 0, 0, 0] = some 5 := by native_decide
+
+/-- Unbounded recursion (`call 0` at pc 0) is still stopped by the depth limit. -/
+example :
+    runFuel 1000
+      [0x85, 0x10, 0, 0, 0, 0, 0, 0,
+       0x95, 0, 0, 0, 0, 0, 0, 0] = none := by native_decide
 
 end SolanalibTest.SBPF.Interpreter
