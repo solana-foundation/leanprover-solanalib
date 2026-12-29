@@ -321,8 +321,10 @@ def evalCallImm (pc : U64) (src : BpfIReg) (imm : U32) (rs : RegMap)
 def popFrame (ss : StackState) : CallFrame :=
   ss.callFrames.getD (ss.callDepth - 1).toNat emptyFrame
 
-/-- Return from the current frame, restoring saved registers (`eval_exit`). -/
-def evalExit (rs : RegMap) (ss : StackState) (isV1 : Bool) :
+/-- Return from the current frame, restoring saved registers (`eval_exit`).
+The stack pointer moves back by exactly the amount `pushFrame` advanced it:
+two frames with stack-frame gaps enabled, one frame without. -/
+def evalExit (rs : RegMap) (ss : StackState) (isV1 : Bool) (gaps : Bool) :
     U64 × RegMap × StackState :=
   let frame := popFrame ss
   let rs' :=
@@ -332,7 +334,10 @@ def evalExit (rs : RegMap) (ss : StackState) (isV1 : Bool) :
       .br8 (frame.callerSavedRegisters.getD 2 0))
       .br7 (frame.callerSavedRegisters.getD 1 0))
       .br6 (frame.callerSavedRegisters.getD 0 0)
-  let sp' := if isV1 then ss.stackPointer - 2 * stackFrameSize else ss.stackPointer
+  let sp' :=
+    if isV1 then
+      ss.stackPointer - (if gaps then 2 * stackFrameSize else stackFrameSize)
+    else ss.stackPointer
   (frame.targetPc, rs',
    { callDepth := ss.callDepth - 1, stackPointer := sp', callFrames := ss.callFrames.dropLast })
 
@@ -396,7 +401,7 @@ def step (pc : U64) (ins : BpfInstruction) (rs : RegMap) (m : Mem) (ss : StackSt
       if ss.callDepth = 0 then
         if curCu.toNat > remainCu.toNat then .eflag else .success (rs .br0)
       else
-        let (pc', rs', ss') := evalExit rs ss isV1
+        let (pc', rs', ss') := evalExit rs ss isV1 gaps
         .ok pc' rs' m ss' sv fm (curCu + 1) remainCu
 
 /-- Run the program under a fuel bound (`bpf_interp`). Each step is gated on PC
