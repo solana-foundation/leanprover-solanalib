@@ -79,4 +79,38 @@ example :
          0x04, 0x00, 0, 0, 0x00, 0x00, 0x00, 0x80,
          0x95, 0, 0, 0, 0, 0, 0, 0] = some 0xFFFFFFFF80000000 := by native_decide
 
+/-! ## Call frames and the stack pointer
+
+`call 3; call 3; exit; mov64 r0, r10; exit` returns the frame pointer of the
+second call. A call/return pair must leave the stack pointer where it started,
+so the second callee sees the same `r10` as the first: the initial stack
+pointer (`mmStackStart + 64 * stackFrameSize`) plus one frame without
+stack-frame gaps, or two frames with them. -/
+
+/-- Run a byte program as sBPF `v1` with the given stack-frame-gap setting. -/
+def runV1 (gaps : Bool) (prog : BpfBin) : Option U64 :=
+  match bpfInterp 64 prog (initBpfState initRegMap initMem 64 .v1) gaps 0x100000000 with
+  | .success v => some v
+  | _ => none
+
+/-- Without gaps, the frame pointer of the second call is one frame above
+the initial stack pointer, exactly as for the first call. -/
+example :
+    runV1 false
+      [0x85, 0x10, 0, 0, 3, 0, 0, 0,
+       0x85, 0x10, 0, 0, 3, 0, 0, 0,
+       0x95, 0, 0, 0, 0, 0, 0, 0,
+       0xbf, 0xa0, 0, 0, 0, 0, 0, 0,
+       0x95, 0, 0, 0, 0, 0, 0, 0] = some 0x200041000 := by native_decide
+
+/-- With gaps, the frame pointer of the second call is two frames above
+the initial stack pointer, exactly as for the first call. -/
+example :
+    runV1 true
+      [0x85, 0x10, 0, 0, 3, 0, 0, 0,
+       0x85, 0x10, 0, 0, 3, 0, 0, 0,
+       0x95, 0, 0, 0, 0, 0, 0, 0,
+       0xbf, 0xa0, 0, 0, 0, 0, 0, 0,
+       0x95, 0, 0, 0, 0, 0, 0, 0] = some 0x200042000 := by native_decide
+
 end SolanalibTest.SBPF.Interpreter
