@@ -20,8 +20,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       - uses: ./.github/actions/setup-lean
@@ -38,7 +38,7 @@ jobs:
           python3 scripts/check-module-ownership.py
           python3 scripts/check-lean-loading.py
           python3 tools/runtime-conformance/run.py --model-only --evidence-dir "$RUNNER_TEMP/cold-runtime-replay"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: cold-library-replay
@@ -48,8 +48,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       - uses: ./.github/actions/setup-lean
@@ -62,7 +62,7 @@ jobs:
         run: |
           curl --fail --location https://codeload.github.com/anza-xyz/agave/tar.gz/a203300045b405f86c9c84308b2eae76af69ac3b --output "$RUNNER_TEMP/agave.tar.gz"
           python3 tools/runtime-conformance/run.py --source-archive "$RUNNER_TEMP/agave.tar.gz" --evidence-dir "$RUNNER_TEMP/native-runtime" --jobs 4 --timeout 3600
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: native-runtime
@@ -79,8 +79,8 @@ jobs:
     outputs:
       matrix: ${{ steps.groups.outputs.matrix }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       - id: groups
@@ -112,8 +112,8 @@ jobs:
       max-parallel: 4
       matrix: ${{ fromJSON(needs.library-groups.outputs.matrix) }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       - name: Install the separate frozen compiler of the library oracle
@@ -149,7 +149,7 @@ jobs:
           (evidence / 'committed-comparison.json').write_text(json.dumps({'drivers': selected, 'corpora': compared, 'complete_bytes_equal': True}, indent=2) + '\n')
           print(f'{compared} fresh native corpora equal the authenticated recordings replayed in PR CI')
           PY
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: native-library-${{ matrix.workspace }}
